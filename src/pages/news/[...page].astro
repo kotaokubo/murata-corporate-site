@@ -29,7 +29,7 @@ const pageNumbers = Array.from({ length: page.lastPage }, (_, i) => i + 1);
 // サイトの URL は末尾に / を付ける形にそろえる
 const withSlash = (url: string) => (url.endsWith('/') ? url : `${url}/`);
 ---
-<BaseLayout title={t.meta.title} description={t.meta.description}>
+<BaseLayout title={t.meta.title} description={t.meta.description} contactBg={{ sp: 'white' }}>
   <PageHero
     title={t.pageHero.title}
     titleSp={t.pageHero.sp?.title}
@@ -37,14 +37,6 @@ const withSlash = (url: string) => (url.endsWith('/') ? url : `${url}/`);
     image={heroImg}
     imageAlt=""
   />
-
-  <nav class="breadcrumbs" aria-label="パンくずリスト">
-    <div class="inner breadcrumbs-inner">
-      <a href="/" class="crumb-home">{t.breadcrumb.home}</a>
-      <span class="crumb-sep" aria-hidden="true">/</span>
-      <span class="crumb-current">{t.breadcrumb.current}</span>
-    </div>
-  </nav>
 
   <section class="news-section">
     <div class="inner">
@@ -107,38 +99,6 @@ const withSlash = (url: string) => (url.endsWith('/') ? url : `${url}/`);
   .inner {
     width: min(100% - 48px, var(--content-width));
     margin-inline: auto;
-  }
-
-  .breadcrumbs {
-    background: var(--color-bg);
-  }
-
-  .breadcrumbs-inner {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 24px 0;
-    font-family: var(--font-jp);
-    font-size: 13px;
-    line-height: 1.4;
-  }
-
-  .crumb-home {
-    color: var(--color-muted-on-navy);
-    text-decoration: none;
-  }
-
-  .crumb-home:hover {
-    text-decoration: underline;
-  }
-
-  .crumb-sep {
-    font-family: var(--font-en-serif);
-    color: var(--color-muted-on-navy);
-  }
-
-  .crumb-current {
-    color: var(--color-navy);
   }
 
   .news-section {
@@ -302,18 +262,9 @@ const withSlash = (url: string) => (url.endsWith('/') ? url : `${url}/`);
       width: min(100% - 48px, var(--sp-content-width));
     }
 
-    .breadcrumbs {
-      background: var(--color-bg-soft);
-    }
-
-    .breadcrumbs-inner {
-      padding: 16px 0;
-      font-size: 11px;
-      letter-spacing: 0.6px;
-    }
-
     .news-section {
       padding: 40px 0 80px;
+      background: var(--color-bg-soft);
     }
 
     .news-row {

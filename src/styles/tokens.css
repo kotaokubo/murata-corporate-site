@@ -5,13 +5,15 @@
 :root {
   --color-navy: #031655;
   --color-navy-deep: #080f32;
-  --color-gold: #b08d57;
+  --color-gold: #b58a4a;
   --color-sub: #2c2c2e;
-  --color-ink: #2c2c2e;
+  --color-ink: #252525;
   --color-muted: #6b6b6b;
   --color-muted-on-navy: #8a8fa3; /* メニューの言語表示（Figma） */
-  --color-bg: #fdfcf9;
-  --color-bg-soft: #f7f4ee;
+  --color-bg: #ffffff;
+  --color-bg-soft: #f8f6f1;
+  /* 紺の上の明るい文字（Figma の Spring Wood） */
+  --color-text-light: #f7f4ee;
   --color-bg-cream: #eceadf;
   --color-line: #e3ded3;
   --color-white: #ffffff;
@@ -22,9 +24,15 @@
   --color-navy-07: rgba(3, 22, 85, 0.07);
   --color-white-16: rgba(255, 255, 255, 0.16);
   --color-gold-soft: #ac7f5e;
-  /* RECRUIT 左帯。Figma は GRADIENT_LINEAR のみで停止色なし → 仕様のフォールバック */
-  --color-recruit-grad-from: #000c2e;
-  --color-recruit-grad-to: #00061a;
+  /* ヘッダー、フッター、SP の採用欄の紺のグラデーション
+     Figma：上 rgba(3,22,85,0.9) → 下 #031655 に、全体の不透明度 95% を掛けたもの */
+  --gradient-navy: linear-gradient(180deg, rgba(3, 22, 85, 0.855) 0%, rgba(3, 22, 85, 0.95) 100%);
+  /* SP の採用欄（Figma：上 90% → 下 100%。不透明度の指定なし） */
+  --gradient-navy-sp: linear-gradient(180deg, rgba(3, 22, 85, 0.9) 0%, #031655 100%);
+  /* PC の採用欄（Figma：上 85% → 下 95%） */
+  /* 事業内容の「一貫してお任せください」と、採用のエントリー案内の帯 */
+  --gradient-navy-band: linear-gradient(180deg, rgba(3, 22, 85, 0.8) 0%, rgba(3, 22, 85, 0.9) 45%, #031655 100%);
+  --gradient-navy-recruit: linear-gradient(180deg, rgba(3, 22, 85, 0.85) 0%, rgba(3, 22, 85, 0.95) 100%);
   --bp-pc: 1100px;
 
   --font-jp: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;

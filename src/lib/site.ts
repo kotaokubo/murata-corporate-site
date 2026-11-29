@@ -34,11 +34,13 @@ export const nav = [
   { href: '/recruit/', label: '採用情報', en: 'Recruit' },
 ];
 
-// PC フッター（Figma の並び）
-export const footerNavPc = [
+// フッターの並び（Figma。PC と SP で同じ並び）
+const footerNav = [
   { href: '/company/', label: '会社概要' },
+  { href: '/business/', label: '事業内容' },
   // 【要確認】TJC の URL。HTTPS 化（DSplit 作業）が済んだら https に変える
   { href: 'http://mns.murata-ibrain.jp/', label: 'オンラインショップ', external: true },
+  { href: '/news/', label: 'お知らせ' },
   { href: '/recruit/', label: '採用情報' },
   { href: '/#faq', label: 'FAQ' },
   { href: '#contact', label: 'お問い合わせ' },
@@ -46,19 +48,11 @@ export const footerNavPc = [
   { href: '/privacy/', label: 'プライバシーポリシー' },
 ];
 
-// SP フッター（Figma の並び）
-export const footerNavSp = [
-  { href: '/company/', label: '会社概要' },
-  { href: '/business/', label: '事業内容' },
-  // 【要確認】TJC の URL。HTTPS 化（DSplit 作業）が済んだら https に変える
-  { href: 'http://mns.murata-ibrain.jp/', label: 'オンラインショップ', external: true },
-  { href: '/news/', label: 'お知らせ' },
-  { href: '/recruit/', label: '採用情報' },
-  { href: '/partners/', label: '新規取引をご希望の方' },
-  { href: '/#faq', label: 'FAQ' },
-  { href: '#contact', label: 'お問い合わせ' },
-  { href: '/privacy/', label: 'プライバシーポリシー' },
-];
+// PC フッター
+export const footerNavPc = footerNav;
+
+// SP フッター
+export const footerNavSp = footerNav;
 
 export const sns = [
   { name: 'Instagram', href: 'https://www.instagram.com/muratajewelry/' },

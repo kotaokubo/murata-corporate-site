@@ -16,9 +16,8 @@ import {
   untranslatedSuffix,
 } from '../../lib/i18n';
 
-import heroPc from '../../assets/images/top/hero-pc.png';
-import heroSp from '../../assets/images/top/hero-sp.png';
-import heroSpArt from '../../assets/images/top/hero-sp-art.png';
+import heroPc from '../../assets/images/top/hero-main-pc.jpg';
+import heroSp from '../../assets/images/top/hero-main-sp.jpg';
 import concept1 from '../../assets/images/top/concept-1.jpg';
 import concept2 from '../../assets/images/top/concept-2.jpg';
 import aboutImg from '../../assets/images/top/about.jpg';
@@ -29,7 +28,6 @@ import iconSearch from '../../assets/brand/icons/search.svg';
 import iconStar from '../../assets/brand/icons/star.svg';
 import iconPackage from '../../assets/brand/icons/package.svg';
 import iconWrench from '../../assets/brand/icons/wrench.svg';
-import iconTruck from '../../assets/brand/icons/truck.svg';
 
 interface Props {
   lang?: Lang;
@@ -50,7 +48,7 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10).replace(/-/g, '.');
 const shopUrl = nav.find((n) => n.label === 'オンラインショップ')?.href ?? '';
 const instagramUrl = sns.find((s) => s.name === 'Instagram')?.href ?? '';
 
-const stepIcons = [iconGlobe, iconSearch, iconStar, iconPackage, iconWrench, iconTruck];
+const stepIcons = [iconGlobe, iconStar, iconSearch, iconPackage, iconWrench];
 const instagramImages = page.instagram.images;
 
 const faqVisible = page.faq.items.filter((item) => item.answer.trim().length > 0);
@@ -71,12 +69,11 @@ const recruitCardLink = (label: string) => labelWithUntranslatedSuffix(label, '/
 
 const alternates = alternatesFor('/', Astro.site!);
 
-// HERO: PC / SP を picture で排他選択（元画像幅を超えない widths）
-const heroPcImage = await getImage({ src: heroPc, widths: [692, 1385] });
-const heroSpImage = await getImage({ src: heroSp, widths: [384, 768] });
-const heroSpArtImage = await getImage({ src: heroSpArt, widths: [390, 780, 1200] });
-// PC では source が選ばれないため、フォールバックは 1x1 にして重い画像を取らない
-const heroSpArtPlaceholder = await getImage({ src: heroSpArt, width: 1, height: 1 });
+// HERO（Figma：PC は中央 1472×600 の画像と左右 200 幅の「のぞき」、SP は 390×420）
+// 写真は今は1枚。左右ののぞきにも同じ写真を出す（Figma のとおり）
+const heroPcImage = await getImage({ src: heroPc, widths: [960, 1472, 2000] });
+const heroSpImage = await getImage({ src: heroSp, widths: [390, 780] });
+const heroPeekImage = await getImage({ src: heroPc, width: 800 });
 
 const heroAlt = i18n(lang, 'heroAlt');
 ---
@@ -84,50 +81,46 @@ const heroAlt = i18n(lang, 'heroAlt');
   <!-- HERO -->
   <section class="hero" aria-label={i18n(lang, "heroAria")}>
     <h1 class="visually-hidden">{i18n(lang, "companyName")}</h1>
-    <picture class="hero-picture">
-      <source
-        media="(min-width: 1100px)"
-        srcset={heroPcImage.srcSet.attribute}
-        sizes="min(100vw, 1440px)"
-        width={heroPc.width}
-        height={heroPc.height}
-      />
+    <div class="hero-stage">
       <img
-        src={heroSpImage.src}
-        srcset={heroSpImage.srcSet.attribute}
-        sizes="100vw"
-        width={heroSp.width}
-        height={heroSp.height}
-        alt={heroAlt}
-        class="hero-main-img"
-        loading="eager"
-        fetchpriority="high"
+        src={heroPeekImage.src}
+        width={heroPeekImage.attributes.width}
+        height={heroPeekImage.attributes.height}
+        alt=""
+        class="hero-peek hero-peek--left"
+        loading="lazy"
         decoding="async"
       />
-    </picture>
-    <div class="hero-sp-ui">
-      <div class="hero-sp-art-wrap">
-        <picture>
-          <source
-            media="(max-width: 1099px)"
-            srcset={heroSpArtImage.srcSet.attribute}
-            sizes="100vw"
-          />
-          <img
-            src={heroSpArtPlaceholder.src}
-            alt=""
-            class="hero-sp-art"
-            width={heroSpArt.width}
-            height={heroSpArt.height}
-            decoding="async"
-          />
-        </picture>
-      </div>
-      <p class="hero-catch">{page.hero.catchphrase}</p>
-      <div class="hero-scroll" aria-hidden="true">
-        <span>{page.hero.scroll}</span>
-        <span class="hero-scroll-dot"></span>
-      </div>
+      <picture class="hero-main">
+        <source
+          media="(min-width: 1100px)"
+          srcset={heroPcImage.srcSet.attribute}
+          sizes="min(100vw - 448px, 1472px)"
+          width={heroPc.width}
+          height={heroPc.height}
+        />
+        <img
+          src={heroSpImage.src}
+          srcset={heroSpImage.srcSet.attribute}
+          sizes="100vw"
+          width={heroSp.width}
+          height={heroSp.height}
+          alt={heroAlt}
+          class="hero-main-img"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+      <img
+        src={heroPeekImage.src}
+        width={heroPeekImage.attributes.width}
+        height={heroPeekImage.attributes.height}
+        alt=""
+        class="hero-peek hero-peek--right"
+        loading="lazy"
+        decoding="async"
+      />
     </div>
   </section>
 
@@ -161,7 +154,8 @@ const heroAlt = i18n(lang, 'heroAlt');
           titleClass="ob-title-pc"
         />
         <h2 class="ob-title-sp">{page.ourBusiness.sp?.title ?? page.ourBusiness.title}</h2>
-        <p class="body ob-body">{page.ourBusiness.body}</p>
+        <p class="body ob-body ob-body-pc">{page.ourBusiness.body}</p>
+        <p class="body ob-body ob-body-sp">{page.ourBusiness.sp?.body ?? page.ourBusiness.body}</p>
       </div>
 
       <ol class="ob-flow-pc">
@@ -241,8 +235,7 @@ const heroAlt = i18n(lang, 'heroAlt');
 
   <!-- RECRUIT -->
   <section class="recruit">
-    <div class="recruit-band" aria-hidden="true"></div>
-    <div class="inner recruit-grid">
+        <div class="inner recruit-grid">
       <div class="recruit-left">
         <SectionHeading eyebrow={page.recruit.eyebrow} title={page.recruit.title} dark titleClass="recruit-title" />
         <p class="recruit-lead recruit-lead-pc">{page.recruit.lead}</p>
@@ -390,31 +383,42 @@ const heroAlt = i18n(lang, 'heroAlt');
 
   /* ===== HERO ===== */
   .hero {
-    background: var(--color-navy-deep);
+    background: var(--color-bg);
+    padding-bottom: 40px;
+  }
+
+  .hero-stage {
     position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 24px;
     overflow: hidden;
   }
 
-  .hero-picture {
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
-    height: 765px;
-    max-height: min(765px, calc(100vw * 765 / 1920));
-    min-height: 420px;
-    background: var(--color-navy-deep);
+  .hero-main {
+    flex: 0 1 1472px;
+    display: block;
+    aspect-ratio: 1472 / 600;
+    max-height: 600px;
   }
 
   .hero-main-img {
-    width: min(100%, 1440px);
+    width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
     display: block;
   }
 
-  .hero-sp-ui {
-    display: none;
+  .hero-peek {
+    flex: 0 0 200px;
+    width: 200px;
+    height: auto;
+    align-self: stretch;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.6;
+    display: block;
   }
 
   /* ===== CONCEPT ===== */
@@ -468,7 +472,7 @@ const heroAlt = i18n(lang, 'heroAlt');
 
   /* ===== OUR BUSINESS ===== */
   .our-business {
-    background: var(--color-bg);
+    background: var(--color-bg-soft);
     padding: 120px 0;
   }
 
@@ -491,6 +495,10 @@ const heroAlt = i18n(lang, 'heroAlt');
     line-height: 30px;
     letter-spacing: 0.6px;
     text-align: center;
+  }
+
+  .ob-body-sp {
+    display: none;
   }
 
   .ob-flow-pc {
@@ -518,7 +526,7 @@ const heroAlt = i18n(lang, 'heroAlt');
     flex-direction: column;
     align-items: center;
     gap: 16px;
-    width: 133px;
+    width: 100%;
   }
 
   .ob-icon {
@@ -559,13 +567,15 @@ const heroAlt = i18n(lang, 'heroAlt');
     text-align: center;
   }
 
+  /* 前の丸の右 16px から、この丸の左 16px まで（Figma：幅 208 の列で長さ 112、金 40%） */
   .ob-connector {
     position: absolute;
-    left: -30px;
-    top: 32px;
-    width: 60px;
-    height: 1.5px;
+    right: calc(50% + 48px);
+    top: 31px;
+    width: calc(100% - 96px);
+    height: 1px;
     background: var(--color-gold);
+    opacity: 0.4;
   }
 
   .ob-step:first-child .ob-connector {
@@ -636,26 +646,11 @@ const heroAlt = i18n(lang, 'heroAlt');
 
   /* ===== RECRUIT ===== */
   .recruit {
-    background: var(--color-navy);
+    background: var(--gradient-navy-recruit);
     color: var(--color-white);
     padding: 0;
     position: relative;
     overflow: hidden;
-  }
-
-  .recruit-band {
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: min(960px, 50%);
-    background: linear-gradient(
-      135deg,
-      var(--color-recruit-grad-from) 0%,
-      var(--color-recruit-grad-to) 100%
-    );
-    pointer-events: none;
-    z-index: 0;
   }
 
   .recruit-grid {
@@ -676,7 +671,7 @@ const heroAlt = i18n(lang, 'heroAlt');
 
   .recruit-left :global(.recruit-title) {
     font-size: 20px;
-    font-weight: 400;
+    font-weight: 600;
     line-height: 35px;
     letter-spacing: 0.96px;
     color: var(--color-white);
@@ -689,14 +684,15 @@ const heroAlt = i18n(lang, 'heroAlt');
     font-size: 28px;
     line-height: 2.47;
     letter-spacing: 3px;
-    color: var(--color-bg-soft);
+    color: var(--color-text-light);
     white-space: pre-line;
   }
 
+  /* Figma：幅 450 の枠の中央にボタン */
   .recruit-cta-pc {
     display: flex;
     justify-content: center;
-    width: 100%;
+    width: 450px;
   }
 
   .recruit-lead-sp,
@@ -737,7 +733,7 @@ const heroAlt = i18n(lang, 'heroAlt');
     font-size: 20px;
     line-height: 1.73;
     letter-spacing: 0.96px;
-    color: var(--color-bg-soft);
+    color: var(--color-text-light);
   }
 
   .recruit-card-link {
@@ -751,7 +747,7 @@ const heroAlt = i18n(lang, 'heroAlt');
   /* ===== NEWS ===== */
   .news {
     padding: 160px 0;
-    background: var(--color-bg);
+    background: var(--color-bg-soft);
   }
 
   .news-grid {
@@ -802,7 +798,7 @@ const heroAlt = i18n(lang, 'heroAlt');
     font-family: var(--font-en-serif);
     font-style: italic;
     font-size: 14.4px;
-    color: var(--color-bg-soft);
+    color: var(--color-text-light);
     background: var(--color-navy);
   }
 
@@ -916,7 +912,7 @@ const heroAlt = i18n(lang, 'heroAlt');
   /* ===== INSTAGRAM ===== */
   .instagram {
     padding: 160px 0;
-    background: var(--color-bg);
+    background: var(--color-bg-soft);
   }
 
   .ig-head {
@@ -990,101 +986,26 @@ const heroAlt = i18n(lang, 'heroAlt');
     }
 
     .hero {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      min-height: 640px;
-      height: 640px;
-      padding: 66px 24px 30px;
-      box-sizing: border-box;
+      padding-bottom: 34px;
     }
 
-    .hero-picture {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      height: 100%;
+    .hero-stage {
+      gap: 0;
+    }
+
+    .hero-peek {
+      display: none;
+    }
+
+    .hero-main {
+      flex: 1 1 auto;
+      aspect-ratio: auto;
+      height: 420px;
       max-height: none;
-      min-height: 0;
     }
 
     .hero-main-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .hero-sp-ui {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
-
-    .hero-sp-art-wrap {
-      position: absolute;
-      top: 66px;
-      left: 0;
-      right: 0;
-      z-index: 1;
-      width: 100%;
-      height: 389px;
-      pointer-events: none;
-    }
-
-    .hero-sp-art {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-    }
-
-    .hero-catch {
-      position: relative;
-      z-index: 2;
-      margin: 0 0 24px;
-      font-family: var(--font-jp);
-      font-size: 20px;
-      line-height: 32px;
-      letter-spacing: 3px;
-      color: var(--color-white);
-      text-align: center;
-      white-space: pre-line;
-      pointer-events: auto;
-    }
-
-    /* 英語は日本語より文字数が多く、1行に収めるため字間と大きさを詰める */
-    :global(html[lang='en']) .hero-catch {
-      font-size: 17px;
-      letter-spacing: 0.5px;
-    }
-
-    .hero-scroll {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-en-sans);
-      font-size: 10px;
-      letter-spacing: 2px;
-      color: var(--color-white-70);
-      pointer-events: auto;
-    }
-
-    .hero-scroll-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--color-white);
+      object-position: 50% 26%;
     }
 
     .concept,
@@ -1165,7 +1086,16 @@ const heroAlt = i18n(lang, 'heroAlt');
     .ob-body {
       text-align: left;
       font-size: 14px;
-      line-height: 1.7;
+      line-height: 24px;
+      letter-spacing: 0.5px;
+    }
+
+    .ob-body-pc {
+      display: none;
+    }
+
+    .ob-body-sp {
+      display: block;
     }
 
     .ob-flow-pc {
@@ -1308,13 +1238,51 @@ const heroAlt = i18n(lang, 'heroAlt');
       justify-content: center;
     }
 
-    .recruit {
-      background: var(--color-navy-deep);
-      padding: 80px 0;
+    /* Figma：見出し → 写真 → 本文 → ボタン の順 */
+    .about-grid {
+      display: flex;
+      flex-direction: column;
     }
 
-    .recruit-band {
-      display: none;
+    .about-copy {
+      display: contents;
+    }
+
+    .eyebrow-sp {
+      order: 1;
+      font-size: 14px;
+      line-height: 23px;
+      letter-spacing: 3.84px;
+    }
+
+    .about-title-sp {
+      order: 2;
+      margin-top: -18px;
+      color: var(--color-navy);
+    }
+
+    .about-photo-sp {
+      order: 3;
+    }
+
+    .about-body-sp {
+      order: 4;
+    }
+
+    .about-cta-sp {
+      order: 5;
+    }
+
+    .concept-body-sp,
+    .about-body-sp {
+      font-size: 14px;
+      line-height: 26px;
+      letter-spacing: 0;
+    }
+
+    .recruit {
+      background: var(--gradient-navy-sp);
+      padding: 80px 0;
     }
 
     .recruit-grid {
@@ -1505,11 +1473,6 @@ const heroAlt = i18n(lang, 'heroAlt');
 
     .recruit-right {
       padding: 80px 40px;
-    }
-
-    .ob-connector {
-      width: 40px;
-      left: -20px;
     }
 
     .ob-flow-pc {

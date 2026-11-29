@@ -69,10 +69,6 @@ const homePage = defineCollection({
   schema: ({ image }) =>
     obj({
       meta: metaSchema,
-      hero: obj({
-        catchphrase: nonEmpty,
-        scroll: nonEmpty,
-      }),
       concept: obj({
         eyebrow: nonEmpty,
         title: nonEmpty,
@@ -94,9 +90,10 @@ const homePage = defineCollection({
               ja: nonEmpty,
             }),
           )
-          .length(6),
+          .length(5),
         sp: obj({
           title: nonEmpty,
+          body: nonEmpty.optional(),
         }).optional(),
       }),
       about: obj({
@@ -626,10 +623,6 @@ const newsPage = defineCollection({
       sp: obj({
         title: nonEmpty,
       }).optional(),
-    }),
-    breadcrumb: obj({
-      home: nonEmpty,
-      current: nonEmpty,
     }),
   }),
 });
