@@ -75,7 +75,7 @@ const wholesaleStepsSp = t.wholesale.sp?.steps ?? t.wholesale.steps;
 const repairSlidesPc = t.repair.slides;
 const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
 ---
-<BaseLayout title={t.meta.title} description={t.meta.description} lang={lang} alternates={alternates}>
+<BaseLayout title={t.meta.title} description={t.meta.description} lang={lang} alternates={alternates} contactBg={{ pc: 'white' }}>
   <PageHero
     title={t.hero.title}
     eyebrow={t.hero.eyebrow}
@@ -164,7 +164,6 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
         <div class="repair-body-sp">
           <p class="body">{t.repair.sp?.lead ?? t.repair.body}</p>
           <p class="body repair-services">{t.repair.sp?.services}</p>
-          <p class="body">{t.repair.sp?.closing}</p>
         </div>
       </div>
       <ImageCarousel label={i18n(lang, 'repairCarousel')} class="repair-carousel" lang={lang} slideWidthPc={520}>
@@ -186,6 +185,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
           </figure>
         ))}
       </ImageCarousel>
+      {t.repair.sp?.closing && <p class="body repair-closing-sp">{t.repair.sp.closing}</p>}
     </div>
   </section>
 
@@ -241,8 +241,11 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
         <div class="tokyo-copy">
           <SectionHeading eyebrow={t.tokyo.eyebrow} title={t.tokyo.title} />
           <div class="tokyo-address">
-            <p class="tokyo-company">{t.tokyo.company}</p>
-            <p class="tokyo-branch">{t.tokyo.branch}</p>
+            <div class="tokyo-group">
+              <p class="tokyo-company">{t.tokyo.company}</p>
+              <p class="tokyo-branch">{t.tokyo.branch}</p>
+            </div>
+            <div class="tokyo-group">
             {lang !== 'en' ? (
               <>
                 <p class="tokyo-line">{t.tokyo.postal}</p>
@@ -256,6 +259,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
                 <p class="tokyo-line">{t.tokyo.address} {t.tokyo.postal}</p>
               </>
             )}
+            </div>
             <p class="tokyo-tel">
               <a href={t.tokyo.telHref}>{t.tokyo.telLabel}</a>
             </p>
@@ -329,7 +333,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   .divider {
     display: flex;
     justify-content: center;
-    background: rgba(176, 141, 87, 0.4);
+    background: rgba(181, 138, 74, 0.4);
     height: 1px;
   }
 
@@ -337,7 +341,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     display: block;
     width: min(1120px, 100%);
     height: 1px;
-    background: rgba(176, 141, 87, 0.35);
+    background: rgba(181, 138, 74, 0.35);
   }
 
   .body {
@@ -388,7 +392,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     right: calc(100% / 12);
     top: 54px;
     height: 1px;
-    background: rgba(176, 141, 87, 0.35);
+    background: rgba(181, 138, 74, 0.35);
   }
 
   .flow-pc-item {
@@ -476,7 +480,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     font-size: 13px;
     line-height: 1.6;
     letter-spacing: 0.8px;
-    color: #6b7280;
+    color: var(--color-ink);
   }
 
   .caption-sp {
@@ -550,7 +554,8 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     gap: 20px;
   }
 
-  .repair-body-sp {
+  .repair-body-sp,
+  .repair-closing-sp {
     display: none;
   }
 
@@ -560,7 +565,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
 
   /* ===== END TO END ===== */
   .section-e2e {
-    background: var(--color-navy);
+    background: var(--gradient-navy-band);
     padding: 160px 0;
   }
 
@@ -583,7 +588,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     font-size: 32px;
     line-height: 48px;
     letter-spacing: 2px;
-    color: var(--color-bg-soft);
+    color: var(--color-text-light);
     white-space: pre-line;
   }
 
@@ -694,6 +699,11 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     gap: 4px;
   }
 
+  /* PC は行を等間隔に並べる。SP は社名と住所をまとまりにする */
+  .tokyo-group {
+    display: contents;
+  }
+
   .tokyo-company,
   .tokyo-branch,
   .tokyo-line,
@@ -740,7 +750,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   }
 
   .tokyo-map:hover {
-    background: rgba(176, 141, 87, 0.08);
+    background: rgba(181, 138, 74, 0.08);
   }
 
   .tokyo-map-badge {
@@ -924,6 +934,15 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       padding: 80px 0;
     }
 
+    /* SP は、背景の白と薄い色の割り当てが PC と違う（Figma どおり） */
+    .section-tokyo {
+      background: var(--color-bg-soft);
+    }
+
+    .section-online {
+      background: var(--color-bg);
+    }
+
     .intro {
       margin-top: 30px;
       font-size: 16px;
@@ -976,7 +995,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     .flow-sp-line {
       width: 1px;
       flex: 1;
-      background: rgba(176, 141, 87, 0.35);
+      background: rgba(181, 138, 74, 0.35);
       margin-top: 0;
     }
 
@@ -1008,13 +1027,42 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       margin-top: 30px;
     }
 
+    .slide {
+      gap: 8px;
+      padding-bottom: 23px;
+    }
+
     .slide-img-wrap {
-      aspect-ratio: 342 / 240;
+      aspect-ratio: 342 / 220;
       border-radius: 8px 8px 0 0;
+    }
+
+    .slide-caption {
+      padding: 0;
+      font-size: 14px;
+      line-height: 23px;
     }
 
     .craft-copy {
       max-width: none;
+      gap: 30px;
+    }
+
+    .craft-steps {
+      padding: 0;
+      gap: 12px;
+    }
+
+    .craft-step {
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(3, 22, 85, 0.07);
+    }
+
+    .craft-num,
+    .craft-label {
+      font-size: 14px;
+      line-height: 23px;
+      letter-spacing: 0;
     }
 
     .repair-grid {
@@ -1029,7 +1077,12 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     .repair-body-sp {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 30px;
+    }
+
+    /* Figma の SP では、締めの文は写真の下 */
+    .repair-closing-sp {
+      display: block;
     }
 
     .repair-services {
@@ -1045,7 +1098,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     }
 
     .section-e2e {
-      background: var(--color-sub);
+      background: var(--color-bg-soft);
     }
 
     .e2e-inner {
@@ -1065,7 +1118,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       font-family: var(--font-en-serif);
       font-size: 14px;
       line-height: 23px;
-      letter-spacing: 3.84px;
+      letter-spacing: 2px;
       color: var(--color-gold);
     }
 
@@ -1078,9 +1131,9 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
 
     .e2e-title {
       font-size: 20px;
-      line-height: 1.45;
-      letter-spacing: 0;
-      color: var(--color-white);
+      line-height: 34px;
+      letter-spacing: 1px;
+      color: var(--color-navy);
       text-align: left;
     }
 
@@ -1090,9 +1143,10 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
 
     .e2e-body-sp {
       display: block;
-      color: var(--color-white-70);
+      color: var(--color-ink);
       font-size: 14px;
-      line-height: 24px;
+      line-height: 28px;
+      letter-spacing: 0.5px;
       text-align: left;
     }
 
@@ -1100,22 +1154,45 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       margin-bottom: 30px;
     }
 
+    .section-strength {
+      background: var(--color-bg);
+    }
+
     .strength-grid {
       grid-template-columns: 1fr;
-      gap: 30px;
+      gap: 24px;
+    }
+
+    /* Figma の SP では、白い札に写真と文を入れる */
+    .strength-card {
+      gap: 12px;
+      padding: 16px;
+      background: var(--color-white);
+      border: 1px solid rgba(3, 22, 85, 0.07);
+      border-radius: 8px;
     }
 
     .strength-img-wrap {
-      aspect-ratio: 342 / 160;
+      height: 160px;
+      aspect-ratio: auto;
+      border: 0;
+      border-radius: 4px;
+    }
+
+    .strength-text {
+      gap: 12px;
     }
 
     .strength-title {
-      font-size: 18px;
+      font-size: 14px;
+      line-height: 23px;
+      letter-spacing: 0;
     }
 
     .strength-body {
       font-size: 14px;
-      line-height: 24px;
+      line-height: 23px;
+      letter-spacing: 0;
     }
 
     .tokyo-top,
@@ -1131,6 +1208,12 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       border-radius: 8px;
       background: var(--color-white);
       gap: 16px;
+    }
+
+    .tokyo-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .tokyo-company {
@@ -1169,8 +1252,22 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       gap: 30px;
     }
 
+    /* Figma の SP では、見出し、写真、文、ボタンの順 */
+    .online-copy {
+      display: contents;
+    }
+
+    .online-visual {
+      order: 1;
+    }
+
+    .online-copy > .body {
+      order: 2;
+    }
+
     .online-actions {
-      margin-top: 10px;
+      order: 3;
+      margin-top: 0;
     }
 
     .section-online :global(.online-cta) {

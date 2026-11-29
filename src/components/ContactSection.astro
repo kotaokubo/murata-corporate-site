@@ -3,15 +3,23 @@
 import { company } from '../lib/site';
 import { type Lang, t } from '../lib/i18n';
 
+// 背景の色。指定が無ければ PC も SP も薄い色（--color-bg-soft）
+export type ContactBg = { pc?: 'soft' | 'white'; sp?: 'soft' | 'white' };
+
 interface Props {
   lang?: Lang;
+  bg?: ContactBg;
 }
-const { lang = 'ja' } = Astro.props;
+const { lang = 'ja', bg = {} } = Astro.props;
 
 const telHref = (tel: string) => `tel:${tel.replace(/-/g, '')}`;
 const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchTokyo')];
 ---
-<section id="contact" class="contact" data-testid="contact-section">
+<section
+  id="contact"
+  class:list={['contact', { 'contact--pc-white': bg.pc === 'white', 'contact--sp-white': bg.sp === 'white' }]}
+  data-testid="contact-section"
+>
   <div class="contact-inner">
     <div class="contact-heading">
       <p class="eyebrow">CONTACT</p>
@@ -47,12 +55,24 @@ const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchT
 
 <style>
   .contact {
-    background: var(--color-sub);
-    color: var(--color-white);
+    background: var(--color-bg-soft);
+    color: var(--color-ink);
     scroll-margin-top: var(--header-height-pc);
     min-height: 460px;
     display: flex;
     align-items: center;
+  }
+
+  @media (min-width: 1100px) {
+    .contact--pc-white {
+      background: var(--color-bg);
+    }
+  }
+
+  @media (max-width: 1099px) {
+    .contact--sp-white {
+      background: var(--color-bg);
+    }
   }
 
   .contact-inner {
@@ -64,9 +84,9 @@ const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchT
   .contact-heading {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: 14px;
-    margin-bottom: 48px;
+    margin-bottom: 20px;
   }
 
   .eyebrow {
@@ -78,7 +98,7 @@ const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchT
     letter-spacing: 3.84px;
     text-transform: uppercase;
     line-height: 22px;
-    text-align: center;
+    text-align: left;
   }
 
   .eyebrow-line {
@@ -106,7 +126,7 @@ const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchT
     font-family: var(--font-jp);
     font-weight: 600;
     font-size: 28px;
-    color: var(--color-bg-soft);
+    color: var(--color-navy);
     letter-spacing: 3px;
     line-height: 48px;
   }
@@ -116,7 +136,7 @@ const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchT
     font-family: var(--font-jp);
     font-weight: 400;
     font-size: 16px;
-    color: var(--color-white-78);
+    color: var(--color-ink);
     letter-spacing: 0.61px;
     line-height: 27px;
   }
@@ -141,7 +161,7 @@ const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchT
     font-family: var(--font-jp);
     font-weight: 600;
     font-size: 16px;
-    color: var(--color-bg);
+    color: var(--color-ink);
     letter-spacing: 1px;
     white-space: nowrap;
   }
@@ -209,7 +229,7 @@ const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchT
       font-family: var(--font-jp);
       font-weight: 600;
       font-size: 20px;
-      color: var(--color-white);
+      color: var(--color-navy);
       letter-spacing: 0.04em;
       line-height: 1.4;
     }
@@ -225,7 +245,7 @@ const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchT
       font-family: var(--font-jp);
       font-weight: 400;
       font-size: 14px;
-      color: var(--color-white-70);
+      color: var(--color-ink);
       line-height: 24px;
     }
 
@@ -249,7 +269,7 @@ const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchT
       width: 100%;
       font-weight: 400;
       font-size: 14px;
-      color: var(--color-white-45);
+      color: var(--color-ink);
       letter-spacing: normal;
       line-height: 23px;
       text-align: center;

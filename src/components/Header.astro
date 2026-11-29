@@ -313,7 +313,8 @@ const langItems = langs.map((code) => ({
     position: sticky;
     top: 0;
     z-index: 20;
-    background: var(--color-navy);
+    background: var(--gradient-navy);
+    border-bottom: 1px solid var(--color-gold);
     color: var(--color-white);
   }
 
@@ -321,7 +322,8 @@ const langItems = langs.map((code) => ({
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: var(--header-height-pc);
+    /* 下の金の線（1px）を含めて Figma の高さ 100 にする */
+    height: calc(var(--header-height-pc) - 1px);
     width: min(100% - 80px, var(--header-width));
     margin-inline: auto;
   }
@@ -382,7 +384,7 @@ const langItems = langs.map((code) => ({
     padding: 12px 16px;
     text-decoration: none;
     font-family: var(--font-jp);
-    font-weight: 500;
+    font-weight: 700;
     font-size: 14px;
     color: var(--color-white);
     letter-spacing: 1.5px;
@@ -428,7 +430,7 @@ const langItems = langs.map((code) => ({
     inset: 0;
     z-index: 30;
     overflow-y: auto;
-    background: var(--color-navy-deep);
+    background: var(--gradient-navy), var(--color-white);
   }
 
   .mobile-menu-bar {
@@ -440,8 +442,8 @@ const langItems = langs.map((code) => ({
     justify-content: space-between;
     height: var(--header-height-sp);
     padding: 20px 20px 16px;
-    background: var(--color-navy);
-    border-bottom: 1px solid color-mix(in srgb, var(--color-gold) 30%, transparent);
+    background: var(--gradient-navy), var(--color-white);
+    border-bottom: 1px solid var(--color-gold);
     box-sizing: border-box;
   }
 
@@ -611,7 +613,7 @@ const langItems = langs.map((code) => ({
     height: 48px;
     padding: 0 16px;
     border-radius: 6px;
-    background: rgba(176, 141, 87, 0.9);
+    background: rgba(181, 138, 74, 0.9);
     text-decoration: none;
     box-sizing: border-box;
   }
@@ -671,7 +673,7 @@ const langItems = langs.map((code) => ({
   }
 
   .lang--menu .lang-other {
-    color: var(--color-muted-on-navy);
+    color: var(--color-white);
     text-decoration: none;
   }
 
@@ -680,12 +682,8 @@ const langItems = langs.map((code) => ({
   }
 
   @media (max-width: 1099px) {
-    .header {
-      border-bottom: 1px solid color-mix(in srgb, var(--color-gold) 30%, transparent);
-    }
-
     .header-inner {
-      height: var(--header-height-sp);
+      height: calc(var(--header-height-sp) - 1px);
       width: 100%;
       padding: 20px 20px 16px;
       box-sizing: border-box;

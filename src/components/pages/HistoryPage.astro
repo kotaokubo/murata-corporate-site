@@ -26,6 +26,12 @@ const businessHref = hrefForLang(t.houseBrands.noteHref, lang);
 
 // ページ見出しの背景で、内容を伝えない飾りの写真
 const heroAlt = '';
+
+// 「1983年4月」を年と月に分ける（SP で2行にするため）。形が違う日付はそのまま返す
+const splitDate = (date: string): [string, string | undefined] => {
+  const m = date.match(/^(\d{4}年)(\d{1,2}月)$/);
+  return m ? [m[1], m[2]] : [date, undefined];
+};
 ---
 <BaseLayout title={t.meta.title} description={t.meta.description} lang={lang} alternates={alternates}>
   <PageHero
@@ -56,7 +62,9 @@ const heroAlt = '';
       <ol class="timeline-list">
         {t.timeline.map((item) => (
           <li class="timeline-row">
-            <span class="timeline-date">{item.date}</span>
+            <span class="timeline-date">
+              {splitDate(item.date)[0]}{splitDate(item.date)[1] && <span class="timeline-month">{splitDate(item.date)[1]}</span>}
+            </span>
             <span class="timeline-text timeline-text-pc">{item.text}</span>
             <span class="timeline-text timeline-text-sp">{item.sp?.text ?? item.text}</span>
           </li>
@@ -109,7 +117,7 @@ const heroAlt = '';
   /* ===== INTRO ===== */
   .intro {
     background: var(--color-bg);
-    padding: 160px 0 0;
+    padding: 160px 0 120px;
   }
 
   .intro-head {
@@ -156,7 +164,7 @@ const heroAlt = '';
 
   /* ===== TIMELINE ===== */
   .timeline {
-    background: var(--color-bg);
+    background: var(--color-bg-soft);
     padding: 120px 0;
   }
 
@@ -178,14 +186,16 @@ const heroAlt = '';
     border-bottom: 1px solid var(--color-navy-12);
   }
 
-  .timeline-row:nth-child(even) {
-    background: #f7f4f0;
+  /* SP では「1983年」と「4月」を2行に分ける（Figma） */
+  .timeline-month {
+    display: inline;
   }
 
   .timeline-date {
     font-family: var(--font-jp);
     font-weight: 600;
     font-size: 20px;
+    line-height: 29px;
     letter-spacing: 2px;
     color: var(--color-gold);
     padding-left: 0;
@@ -208,7 +218,7 @@ const heroAlt = '';
 
   /* ===== HOUSE BRANDS ===== */
   .house-brands {
-    background: var(--color-bg-soft);
+    background: var(--color-bg);
     padding: 120px 0;
   }
 
@@ -255,6 +265,7 @@ const heroAlt = '';
     font-family: var(--font-jp);
     font-weight: 600;
     font-size: 20px;
+    line-height: 29px;
     letter-spacing: 2px;
     color: var(--color-gold);
   }
@@ -297,7 +308,7 @@ const heroAlt = '';
     }
 
     .intro {
-      padding: 80px 0 0;
+      padding: 80px 0;
     }
 
     .intro-head {
@@ -342,21 +353,24 @@ const heroAlt = '';
     }
 
     .timeline {
-      padding: 40px 0 80px;
+      padding: 0 0 80px;
     }
 
     .timeline-list {
-      border-top-color: var(--color-line);
+      border-top: 0;
     }
 
     .timeline-row {
-      /* Figma の日付の枠（60px）だと「1997年10月」が折り返すので、1行に収まる幅にする */
-      grid-template-columns: 84px 1fr;
-      gap: 16px;
+      grid-template-columns: 60px 1fr;
+      gap: 38px;
       align-items: flex-start;
       min-height: 0;
       padding: 20px 10px;
-      border-bottom-color: var(--color-line);
+      border-bottom: 0;
+    }
+
+    .timeline-month {
+      display: block;
     }
 
     .timeline-date {
@@ -383,7 +397,7 @@ const heroAlt = '';
     }
 
     .house-brands {
-      background: #fdf9f0;
+      background: var(--color-bg);
       padding: 80px 0;
     }
 
@@ -403,16 +417,16 @@ const heroAlt = '';
     }
 
     .hb-list {
-      border-top-color: rgba(153, 143, 128, 0.3);
+      border-top: 0;
     }
 
     .hb-row {
-      grid-template-columns: 72px 1fr;
-      gap: 24px;
+      grid-template-columns: 60px 1fr;
+      gap: 40px;
       align-items: flex-start;
       min-height: 0;
       padding: 20px 10px;
-      border-bottom-color: rgba(153, 143, 128, 0.3);
+      border-bottom: 0;
     }
 
     .hb-date {

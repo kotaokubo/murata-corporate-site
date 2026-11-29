@@ -83,7 +83,7 @@ const dictionaries: Record<Lang, Dict> = {
     footerNews: 'お知らせ',
     heroAria: 'メインビジュアル',
     heroAlt:
-      '人が輝く　世界で翔く　MURATA JEWELRY　星空を背景にした蝶と星のダイヤモンドのネックレス',
+      'メレダイヤで囲んだサファイア、ルビー、アクアマリン、ピンクの色石の指輪と、ルビーとサファイアのペンダント',
     altConcept1: '角形のサファイアのペンダントとダイヤのリング',
     altConcept2: 'ターコイズの猫と肉球のリングとチェーン',
     altAbout: '色石とダイヤの指輪とペンダント、パールとオニキスのネックレスを並べた写真',
@@ -162,7 +162,7 @@ const dictionaries: Record<Lang, Dict> = {
     footerNews: 'News & Topics',
     heroAria: 'Main visual',
     heroAlt:
-      'People shine, soar in the world. MURATA JEWELRY. A butterfly and star diamond necklace against a starry sky',
+      'Sapphire, ruby, aquamarine and pink gemstone rings framed with diamonds, with ruby and sapphire pendants',
     altConcept1: 'Square sapphire pendant and diamond ring',
     altConcept2: 'Turquoise cat and paw-print rings with a chain',
     altAbout: 'Colored-stone and diamond rings and pendants with pearl and onyx necklaces',
@@ -240,7 +240,7 @@ const dictionaries: Record<Lang, Dict> = {
     footerBusiness: '业务内容',
     footerNews: '通知',
     heroAria: '主视觉',
-    heroAlt: '人因闪耀而辉映世界 MURATA JEWELRY 星空背景下的蝴蝶与星星钻石项链',
+    heroAlt: '以碎钻围镶的蓝宝石、红宝石、海蓝宝石与粉色彩宝戒指，以及红宝石与蓝宝石吊坠',
     altConcept1: '方形蓝宝石吊坠与钻石戒指',
     altConcept2: '绿松石猫咪与肉垫戒指及链条',
     altAbout: '彩色宝石与钻石戒指、吊坠，以及珍珠与玛瑙项链的陈列',
