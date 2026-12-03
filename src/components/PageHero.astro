@@ -46,7 +46,9 @@ const { title, titleSp, eyebrow, image, imageAlt = '' } = Astro.props;
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
+    /* Figma ではヘッダーがページタイトルの上に重なる（高さにヘッダー分を含む） */
     height: 300px;
+    margin-top: calc(-1 * var(--header-height-pc));
     padding: 0 24px 61px;
     overflow: hidden;
     background: var(--color-navy);
@@ -66,7 +68,7 @@ const { title, titleSp, eyebrow, image, imageAlt = '' } = Astro.props;
   .page-hero-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(3, 22, 85, 0.22);
+    background: rgba(3, 22, 85, 0.2);
     pointer-events: none;
   }
 
@@ -121,8 +123,15 @@ const { title, titleSp, eyebrow, image, imageAlt = '' } = Astro.props;
     }
 
     .page-hero {
-      height: 250px;
-      padding: 0 24px 59px;
+      height: 200px;
+      margin-top: calc(-1 * var(--header-height-sp));
+      /* Figma は上 125px・下 59px の中で中央寄せ。文字の下端は下から 34px */
+      padding: 0 24px 34px;
+      opacity: 0.95;
+    }
+
+    .page-hero-overlay {
+      background: rgba(3, 22, 85, 0.15);
     }
 
     .page-hero-eyebrow {

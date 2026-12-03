@@ -3,72 +3,72 @@ meta:
   title: Murata Jewelry
   description: People shine, the world shines. The corporate website of Murata Jewelry Co., Ltd.
 
-hero:
-  catchphrase: |
-    Beside every lasting moment
-    a beautiful radiance
-  scroll: SCROLL
-
 concept:
   eyebrow: CONCEPT
-  title: |
-    Your foremost
-    partner
+  title: Connecting love through partnership
   body: |
-    One by one, with care—unique jewelry where artisan handwork meets materials of the highest quality.
-    With solid craftsmanship and our own sourcing network, Murata Jewelry continues to support jewelry retailers nationwide as a “Jewelry Concierge.”
+    As the “foremost partner” for everyone we work with—our staff, our partners and our clients—Murata Jewelry connects hearts and carries them into the future.
+
+    That means remaining a “Jewelry Concierge” who always delivers products of the highest quality to the customers who need them.
   sp:
     title: Your foremost partner
     body: |
-      One by one, with care—unique jewelry where artisan handwork meets materials of the highest quality.
+      As the “foremost partner” for everyone we work with—our staff, our partners and our clients—Murata Jewelry connects hearts and carries them into the future.
 
-      With solid craftsmanship and our own sourcing network, Murata Jewelry continues to support jewelry retailers nationwide as a “Jewelry Concierge.”
+      That means remaining a “Jewelry Concierge” who always delivers products of the highest quality to the customers who need them.
 
 ourBusiness:
   eyebrow: OUR BUSINESS
   title: From purchase to aftercare, leave it all to us.
   body: |
-    Centered on wholesale jewelry, Murata Jewelry supports you end to end—from original jewelry production to repair and remodeling.
+    Beyond selling high-quality jewelry, Murata Jewelry creates original pieces
+    and repairs and remodels our customers’ treasured jewelry—meeting every request.
 
-    Our strengths are sourcing power, new product development, in-house atelier processing, a wide assortment, and product freshness.
-    Drawing on these five strengths, we meet every customer need. Please feel free to consult us about anything.
+    Our strength is handling everything in one place: sourcing quality materials, design and crafting in our own atelier, quality checks,
+    sales to customers in Japan and abroad, and repair and processing.
+    Drawing on these five strengths, we meet a wide range of needs. Please feel free to consult us.
   ctaLabel: Learn more >
   steps:
     - en: 01 SOURCING
       ja: Sourcing
-    - en: 02 QUALITY CHECK
-      ja: Quality check
-    - en: 03 CRAFTING
-      ja: Crafting
-    - en: 04 WHOLESALE
-      ja: Wholesale
-    - en: 05 PROCESSING
-      ja: Processing
-    - en: 06 DELIVERY
-      ja: Delivery
+    - en: 02 PLANNING & CRAFTING
+      ja: Planning & crafting
+    - en: 03 INSPECTION
+      ja: Inspection
+    - en: 04 SALES
+      ja: Sales
+    - en: 05 REPAIR & PROCESSING
+      ja: Repair & processing
   sp:
     title: |
       From purchase to aftercare,
       leave it all to us.
+    body: |
+      Beyond selling high-quality jewelry, Murata Jewelry creates original pieces and repairs and remodels our customers’ treasured jewelry—meeting every request.
+
+      Our strength is handling everything in one place: sourcing quality materials, design and crafting in our own atelier, quality checks, sales to customers in Japan and abroad, and repair and processing.
+      Drawing on these five strengths, we meet a wide range of needs. Please feel free to consult us.
 
 about:
   eyebrow: ABOUT
   title: About Murata Jewelry
-  body: Since our founding in 1979, we have delivered high-quality jewelry from our base in Matsuyama, Ehime. With solid craftsmanship and an eye for beauty, we continue to offer radiance and value loved across generations.
+  body: |
+    Since our founding in 1979, we have delivered high-quality jewelry from our base in Matsuyama, Ehime.
+    Today, from four locations—our Matsuyama head office, Tokyo main store, Kofu branch and Osaka sales office—we continue to offer, with solid craftsmanship and an eye for beauty, radiance and value loved across generations.
   ctaLabel: Learn more >
   sp:
     eyebrow: ABOUT US
     body: |
       Since our founding in 1979, we have delivered high-quality jewelry from our base in Matsuyama, Ehime.
 
-      With solid craftsmanship and an eye for beauty, we continue to offer radiance and value loved across generations.
+      Today, from four locations—our Matsuyama head office, Tokyo main store, Kofu branch and Osaka sales office—we continue to offer, with solid craftsmanship and an eye for beauty, radiance and value loved across generations.
 
 recruit:
   eyebrow: RECRUIT
   title: Careers
   lead: |
-    We are looking for people
-    to deliver brilliance together
+    We share our philosophy—join us
+    and keep shining together
   ctaLabel: Careers >
   cards:
     - title: Sales staff
@@ -78,7 +78,9 @@ recruit:
     - title: Part-time staff
       linkLabel: Details →
   sp:
-    lead: We are looking for people to deliver brilliance together
+    lead: |
+      We share our philosophy—join us
+      and keep shining together
     ctaLabel: Careers  >
 
 news:
