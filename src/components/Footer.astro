@@ -353,6 +353,13 @@ const langItems = langs.map((code) => ({
     color: var(--color-gold);
   }
 
+  @media (hover: hover) and (pointer: fine) {
+    .footer-nav a:hover,
+    .lang--footer .lang-other:hover {
+      color: var(--color-gold);
+    }
+  }
+
   /* PC：最下部のコピーライト帯（Figma：高さ 52、#031655） */
   .copyright-band {
     display: flex;

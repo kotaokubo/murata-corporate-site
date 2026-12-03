@@ -1,0 +1,88 @@
+:root {
+  --interaction-duration: 180ms;
+  --interaction-tint: color-mix(in srgb, var(--color-gold) 12%, transparent);
+}
+
+:where(a[href], button, summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+}
+
+:is(.pc-nav-list a, .footer-nav a, .lang-other, .mobile-nav-jp) {
+  transition: color var(--interaction-duration) ease;
+}
+
+:is(.cta, .contact-button, .phone-card, .mail-button, .news-row, .recruit-card,
+    .carousel-arrow, .page-subnav-item, .page-btn, .tokyo-map, .submit-row button) {
+  transition:
+    background-color var(--interaction-duration) ease,
+    border-color var(--interaction-duration) ease,
+    filter var(--interaction-duration) ease;
+}
+
+:is(.header .logo, .mobile-menu .logo, .footer-logo, .footer-sns a, .mobile-sns a,
+    .menu-button, .menu-close, .faq-q .toggle img) {
+  transition: opacity var(--interaction-duration) ease;
+}
+
+.carousel-dot {
+  transition: background-color var(--interaction-duration) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.header .logo, .mobile-menu .logo, .footer-logo, .footer-sns a, .mobile-sns a,
+      .menu-button, .menu-close):hover {
+    opacity: 0.72;
+  }
+
+  :is(.contact-button, .phone-card, .news-row, .recruit-card, .cta--outline):hover {
+    background-color: var(--interaction-tint);
+  }
+
+  :is(.cta--fill, .mail-button, .submit-row button:not(:disabled)):hover {
+    filter: brightness(1.12);
+  }
+
+  .cta--text:hover {
+    border-bottom-color: var(--color-gold);
+  }
+
+  .faq-q:hover .q-text {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  :is([data-testid='contact-tel'], [data-testid='contact-mail']):hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .carousel-dot:not(.is-active):hover {
+    background-color: var(--color-gold);
+  }
+}
+
+@media (pointer: coarse) {
+  :is(.cta--outline, .news-row, .recruit-card, .mobile-nav-link, .faq-q):active {
+    background-color: var(--interaction-tint);
+  }
+
+  :is(.menu-button, .menu-close, .mail-button, .cta--fill):active {
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.mobile-menu.is-open, .faq-item[open] .faq-a) {
+    animation: disclosure-in var(--interaction-duration) ease-out;
+  }
+}
+
+@keyframes disclosure-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --interaction-duration: 0ms; }
+  html:root { scroll-behavior: auto; }
+}
