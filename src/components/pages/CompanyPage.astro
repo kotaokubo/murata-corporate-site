@@ -1,14 +1,17 @@
 ---
 import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../PageHero.astro';
 import PageSubnav from '../PageSubnav.astro';
 import SectionHeading from '../SectionHeading.astro';
 import pageHeroImg from '../../assets/images/company/page-hero.png';
+import philosophyImage from '../../assets/images/top/about.jpg';
 import {
   type Lang,
   alternatesFor,
   pageEntryId,
+  t as i18n,
 } from '../../lib/i18n';
 
 interface Props {
@@ -42,7 +45,14 @@ const heroAlt = '';
           <p class="philosophy-headline">{t.philosophy.headline}</p>
           <p class="body philosophy-body">{t.philosophy.body}</p>
         </div>
-        <div class="philosophy-visual" aria-hidden="true"></div>
+        <Image
+          src={philosophyImage}
+          alt={i18n(lang, 'altAbout')}
+          class="philosophy-visual"
+          width={598}
+          widths={[342, 598, 1196]}
+          sizes="(max-width: 648px) calc(100vw - 48px), (min-width: 900px) and (max-width: 1099px) 420px, 598px"
+        />
       </div>
     </div>
   </section>
@@ -85,6 +95,10 @@ const heroAlt = '';
 </BaseLayout>
 
 <style>
+  section :global(.sec-title) {
+    font-size: 24px;
+  }
+
   .inner {
     width: min(100% - 48px, var(--content-width));
     margin-inline: auto;
@@ -125,7 +139,7 @@ const heroAlt = '';
     padding: 20px 0;
     font-family: var(--font-jp);
     font-weight: 600;
-    font-size: 28px;
+    font-size: 24px;
     line-height: 1.4;
     letter-spacing: 2px;
     color: var(--color-navy);
@@ -139,10 +153,10 @@ const heroAlt = '';
   }
 
   .philosophy-visual {
+    display: block;
     width: 100%;
     max-width: 598px;
-    aspect-ratio: 598 / 352;
-    background: #ebe8e3;
+    height: auto;
     margin-left: auto;
   }
 
@@ -283,7 +297,6 @@ const heroAlt = '';
 
     .philosophy-visual {
       max-width: none;
-      aspect-ratio: 342 / 201;
       margin-left: 0;
     }
 
@@ -360,6 +373,16 @@ const heroAlt = '';
 
     .profile-value-sp {
       display: inline;
+    }
+  }
+  @media (min-width: 900px) and (max-width: 1099px) {
+    .philosophy-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px;
+    }
+
+    .philosophy-headline {
+      text-align: start;
     }
   }
 </style>

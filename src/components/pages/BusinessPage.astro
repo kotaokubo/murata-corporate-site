@@ -4,18 +4,28 @@ import { getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../PageHero.astro';
 import SectionHeading from '../SectionHeading.astro';
+import BusinessFlow from '../BusinessFlow.astro';
 import CtaButton from '../CtaButton.astro';
 import ImageCarousel from '../ImageCarousel.astro';
 import { nav } from '../../lib/site';
 import {
   type Lang,
   alternatesFor,
+  homeEntryId,
   pageEntryId,
   t as i18n,
   untranslatedSuffix,
 } from '../../lib/i18n';
 
 import heroImg from '../../assets/images/business/hero.png';
+import craftStep1 from '../../assets/images/business/craft-step-1.jpg';
+import craftStep2 from '../../assets/images/business/craft-step-2.jpg';
+import craftStep3 from '../../assets/images/business/craft-step-3.jpg';
+import craftStep4 from '../../assets/images/business/craft-step-4.jpg';
+import craftStep5 from '../../assets/images/business/craft-step-5.jpg';
+import craftStep6 from '../../assets/images/business/craft-step-6.jpg';
+import craftStep7 from '../../assets/images/business/craft-step-7.jpg';
+import craftStep8 from '../../assets/images/business/craft-step-8.jpg';
 import wholesaleRing from '../../assets/images/business/wholesale-ring.png';
 import wholesaleNecklace from '../../assets/images/business/wholesale-necklace.png';
 import wholesaleBracelet from '../../assets/images/business/wholesale-bracelet.png';
@@ -39,11 +49,15 @@ const entry = await getEntry('businessPage', pageEntryId('business', lang));
 if (!entry) throw new Error(`src/content/pages/${pageEntryId('business', lang)}.yml が見つかりません`);
 const t = entry.data;
 const alternates = alternatesFor('/business/', Astro.site!);
+const tokyoMapQuery = new URL(t.tokyo.mapHref).searchParams.get('q') ?? t.tokyo.address;
+const tokyoMapEmbed = new URL('https://www.google.com/maps');
+tokyoMapEmbed.search = new URLSearchParams({ q: tokyoMapQuery, output: 'embed', hl: lang === 'zh' ? 'zh-CN' : lang }).toString();
 
 const shopUrl = nav.find((n) => n.label === 'オンラインショップ')?.href ?? '';
 const shopLabel = `${t.onlineShop.ctaLabel}${untranslatedSuffix(lang)}`;
 
 const wholesaleImages = [wholesaleRing, wholesaleNecklace, wholesaleBracelet, wholesaleGemstones];
+const craftImages = [craftStep1, craftStep2, craftStep3, craftStep4, craftStep5, craftStep6, craftStep7, craftStep8];
 const wholesaleAlts = [
   i18n(lang, 'altWholesale1'),
   i18n(lang, 'altWholesale2'),
@@ -70,8 +84,8 @@ const tokyoGallery = [
   { src: tokyoExterior, alt: i18n(lang, 'altTokyoExterior') },
 ];
 
-const wholesaleStepsPc = t.wholesale.steps;
-const wholesaleStepsSp = t.wholesale.sp?.steps ?? t.wholesale.steps;
+const home = await getEntry('homePage', homeEntryId(lang));
+if (!home) throw new Error(`TOPページのデータが見つかりません: ${homeEntryId(lang)}`);
 const repairSlidesPc = t.repair.slides;
 const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
 ---
@@ -91,30 +105,9 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       <SectionHeading eyebrow={t.wholesale.eyebrow} title={t.wholesale.title} />
       <p class="intro">{t.wholesale.intro}</p>
 
-      <ol class="flow-pc" aria-label={i18n(lang, 'businessFlowAria')}>
-        {wholesaleStepsPc.map((step: { en: string; ja: string }) => (
-          <li class="flow-pc-item">
-            <span class="flow-en">{step.en}</span>
-            <span class="flow-dot" aria-hidden="true"></span>
-            <span class="flow-ja">{step.ja}</span>
-          </li>
-        ))}
-      </ol>
-
-      <ol class="flow-sp" aria-label={i18n(lang, 'businessFlowAria')}>
-        {wholesaleStepsSp.map((step: { en: string; ja: string }, i: number) => (
-          <li class="flow-sp-item">
-            <span class="flow-sp-marker" aria-hidden="true">
-              <span class="flow-sp-dot"></span>
-              {i < wholesaleStepsSp.length - 1 && <span class="flow-sp-line"></span>}
-            </span>
-            <span class="flow-sp-text">
-              <span class="flow-en">{step.en}</span>
-              <span class="flow-ja">{step.ja}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
+      <div class="wholesale-flow">
+        <BusinessFlow steps={home.data.ourBusiness.steps} label={i18n(lang, 'businessFlowAria')} />
+      </div>
 
       <p class="body body-pc">{t.wholesale.body}</p>
       <p class="body body-sp">{t.wholesale.sp?.body ?? t.wholesale.body}</p>
@@ -152,6 +145,17 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
           ))}
         </ol>
       </div>
+      <ImageCarousel label={t.craft.title} class="craft-carousel" lang={lang}>
+        {t.craft.steps.map((step, index) => (
+          <Image
+            src={craftImages[index]}
+            alt={step.label}
+            class="craft-image"
+            widths={[342, 600, 1000]}
+            sizes="(max-width: 648px) calc(100vw - 48px), 600px"
+          />
+        ))}
+      </ImageCarousel>
     </div>
   </section>
 
@@ -265,9 +269,19 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
             </p>
           </div>
         </div>
-        <a class="tokyo-map" href={t.tokyo.mapHref} target="_blank" rel="noopener" aria-label={i18n(lang, 'tokyoMapAria')}>
-          <span class="tokyo-map-badge">{t.tokyo.mapLabel}</span>
-        </a>
+        <div class="tokyo-map">
+          <iframe
+            class="tokyo-map-frame"
+            src={tokyoMapEmbed.href}
+            title={`${t.tokyo.title} – Google Maps`}
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+          <a class="tokyo-map-link" href={t.tokyo.mapHref} target="_blank" rel="noopener" aria-label={i18n(lang, 'tokyoMapAria')}>
+            {t.tokyo.mapLabel}
+          </a>
+        </div>
       </div>
 
       <div class="tokyo-bottom">
@@ -376,74 +390,12 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     margin-bottom: 0;
   }
 
-  .flow-pc {
-    list-style: none;
-    margin: 48px 0 0;
-    padding: 40px 0 0;
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    position: relative;
-  }
-
-  .flow-pc::before {
-    content: '';
-    position: absolute;
-    left: calc(100% / 12);
-    right: calc(100% / 12);
-    top: 54px;
-    height: 1px;
-    background: rgba(181, 138, 74, 0.35);
-  }
-
-  .flow-pc-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    text-align: center;
-    position: relative;
-  }
-
-  .flow-en {
-    font-family: var(--font-en-serif);
-    font-weight: 600;
-    font-size: 13px;
-    line-height: 14px;
-    letter-spacing: 1.5px;
-    color: var(--color-gold);
-  }
-
-  .flow-pc-item:first-child .flow-en {
-    font-size: 14px;
-  }
-
-  .flow-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--color-gold);
-    z-index: 1;
-  }
-
-  .flow-ja {
-    font-family: var(--font-jp);
-    font-weight: 500;
-    font-size: 14px;
-    line-height: 22px;
-    letter-spacing: 2px;
-    color: var(--color-navy);
-  }
-
-  .flow-sp {
-    display: none;
+  .wholesale-flow {
+    padding-block: 72px;
   }
 
   .body-sp {
     display: none;
-  }
-
-  .body-pc {
-    margin-top: 48px;
   }
 
   .section-wholesale :global(.wholesale-carousel) {
@@ -494,7 +446,16 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   }
 
   .craft-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+  }
+
+  .craft-image {
     display: block;
+    width: 100%;
+    height: auto;
   }
 
   .craft-copy {
@@ -735,36 +696,30 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   }
 
   .tokyo-map {
-    position: relative;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 344px;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .tokyo-map-frame {
+    display: block;
+    width: 100%;
+    height: 344px;
     border: 1px solid rgba(209, 204, 196, 0.5);
     border-radius: 2px;
     background: var(--color-bg-soft);
-    text-decoration: none;
+  }
+
+  .tokyo-map-link {
     color: var(--color-navy);
-    gap: 12px;
-  }
-
-  .tokyo-map:hover {
-    background: rgba(181, 138, 74, 0.08);
-  }
-
-  .tokyo-map-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 6px 10px;
-    border-radius: 999px;
-    border: 1px solid rgba(209, 204, 196, 0.5);
-    background: rgba(255, 255, 255, 0.8);
     font-family: var(--font-en-serif);
-    font-weight: 600;
     font-size: 14px;
-    letter-spacing: 0.08em;
+    text-underline-offset: 0.2em;
+  }
+
+  .tokyo-map-link:hover {
+    color: var(--color-gold);
   }
 
   .tokyo-bottom {
@@ -955,72 +910,16 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       letter-spacing: 0;
     }
 
-    .flow-pc,
     .body-pc {
       display: none;
     }
 
-    .flow-sp {
-      display: flex;
-      flex-direction: column;
-      list-style: none;
-      margin: 30px 0 0;
-      padding: 8px 20px 8px 30px;
-      gap: 0;
-    }
-
-    .flow-sp-item {
-      display: flex;
-      gap: 30px;
-      min-height: 76px;
-    }
-
-    .flow-sp-marker {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 8px;
-      padding-top: 6px;
-      flex-shrink: 0;
-    }
-
-    .flow-sp-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--color-gold);
-      flex-shrink: 0;
-    }
-
-    .flow-sp-line {
-      width: 1px;
-      flex: 1;
-      background: rgba(181, 138, 74, 0.35);
-      margin-top: 0;
-    }
-
-    .flow-sp-text {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 2px 0 24px;
-    }
-
-    .flow-en {
-      font-size: 14px;
-      line-height: 23px;
-      letter-spacing: 0.04em;
-    }
-
-    .flow-ja {
-      font-size: 14px;
-      line-height: 23px;
-      letter-spacing: 0;
+    .wholesale-flow {
+      padding-block: 40px;
     }
 
     .body-sp {
       display: block;
-      margin-top: 30px;
     }
 
     .section-wholesale :global(.wholesale-carousel) {
@@ -1041,6 +940,11 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       padding: 0;
       font-size: 14px;
       line-height: 23px;
+    }
+
+    .craft-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
     }
 
     .craft-copy {
@@ -1220,8 +1124,8 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       font-size: 14px;
     }
 
-    .tokyo-map {
-      min-height: 240px;
+    .tokyo-map-frame {
+      height: 240px;
       border-radius: 8px;
     }
 
@@ -1294,6 +1198,20 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   }
 
   /* 599px 以下は従来どおり余白のみ（390px の見た目を維持） */
+  @media (min-width: 900px) and (max-width: 1099px) {
+    .craft-grid,
+    .repair-grid,
+    .tokyo-top,
+    .tokyo-bottom {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px;
+    }
+
+    .strength-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   @media (max-width: 599px) {
     .inner {
       width: min(100% - 48px, 100%);

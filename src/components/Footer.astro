@@ -353,6 +353,13 @@ const langItems = langs.map((code) => ({
     color: var(--color-gold);
   }
 
+  @media (hover: hover) and (pointer: fine) {
+    .footer-nav a:hover,
+    .lang--footer .lang-other:hover {
+      color: var(--color-gold);
+    }
+  }
+
   /* PC：最下部のコピーライト帯（Figma：高さ 52、#031655） */
   .copyright-band {
     display: flex;
@@ -430,6 +437,18 @@ const langItems = langs.map((code) => ({
       letter-spacing: normal;
       line-height: 23px;
       justify-content: center;
+    }
+  }
+  @media (min-width: 900px) and (max-width: 1099px) {
+    .footer-inner {
+      width: min(100%, var(--sp-content-width));
+    }
+
+    .footer-nav--sp ul {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 24px;
     }
   }
 </style>
