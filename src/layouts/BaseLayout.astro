@@ -54,7 +54,8 @@ const showAlternates = alternates.length >= 2;
         href={alternates.find((a) => a.lang === 'ja')?.href ?? canonical}
       />
     )}
-    {!isProduction && <meta name="robots" content="noindex, nofollow" />}
+    {/* 正式公開までは main の配信先も検索インデックスから除外する。 */}
+    <meta name="robots" content={isProduction ? 'noindex' : 'noindex, nofollow'} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
