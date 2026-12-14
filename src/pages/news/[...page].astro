@@ -50,7 +50,6 @@ const withSlash = (url: string) => (url.endsWith('/') ? url : `${url}/`);
               </div>
               <div class="news-content">
                 <span class="news-title-wrap">
-                  {n.data.draft && <span class="draft-badge">下書き</span>}
                   <span class="news-title">{n.data.title}</span>
                 </span>
                 <p class="news-desc">{n.data.description}</p>

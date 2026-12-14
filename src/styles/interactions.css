@@ -13,7 +13,7 @@
 }
 
 :is(.cta, .contact-button, .phone-card, .mail-button, .news-row, .recruit-card,
-    .carousel-arrow, .page-subnav-item, .page-btn, .tokyo-map, .submit-row button) {
+    .carousel-arrow, .page-subnav-item, .page-btn, .tokyo-map-link, .submit-row button) {
   transition:
     background-color var(--interaction-duration) ease,
     border-color var(--interaction-duration) ease,
@@ -41,10 +41,6 @@
 
   :is(.cta--fill, .mail-button, .submit-row button:not(:disabled)):hover {
     filter: brightness(1.12);
-  }
-
-  .cta--text:hover {
-    border-bottom-color: var(--color-gold);
   }
 
   .faq-q:hover .q-text {

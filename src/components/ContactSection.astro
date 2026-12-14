@@ -286,4 +286,26 @@ const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchT
       text-align: center;
     }
   }
+  @media (min-width: 900px) and (max-width: 1099px) {
+    .contact-inner {
+      width: min(100% - 48px, var(--sp-content-width));
+      padding-inline: 0;
+    }
+
+    .contact-body {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px;
+    }
+
+    .contact-list,
+    .contact-row {
+      align-items: flex-start;
+    }
+
+    .contact-row dt,
+    .contact-row dd {
+      text-align: start;
+    }
+  }
 </style>

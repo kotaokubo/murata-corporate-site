@@ -181,8 +181,8 @@ const statIcons = [statEmployees, statOvertime, statTenure, statAge, statVacatio
       />
 
       <div class="job-tables">
-        {t.jobRequirements.jobs.map((job) => (
-          <div class="job-table">
+        {t.jobRequirements.jobs.map((job, index) => (
+          <div class="job-table" id={index === 1 ? 'job-floor-staff' : index === 2 ? 'job-part-time-staff' : undefined}>
             <div class="job-table-head">
               <p class="job-table-title">{job.title}</p>
             </div>
@@ -599,6 +599,7 @@ const statIcons = [statEmployees, statOvertime, statTenure, statAge, statVacatio
   }
 
   .job-table {
+    scroll-margin-top: calc(var(--header-height-pc) + 16px);
     background: var(--color-white);
     border: 1px solid rgba(209, 204, 196, 0.4);
     border-radius: 8px;
@@ -1035,6 +1036,10 @@ const statIcons = [statEmployees, statOvertime, statTenure, statAge, statVacatio
     .job-tables {
       gap: 40px;
       margin-bottom: 40px;
+    }
+
+    .job-table {
+      scroll-margin-top: calc(var(--header-height-sp) + 16px);
     }
 
     .job-table-head {

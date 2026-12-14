@@ -25,7 +25,7 @@ const styleVars = slideWidthPc != null ? `--slide-w: ${slideWidthPc}px` : undefi
 >
 
   <div class="carousel-viewport" data-carousel-viewport aria-live="polite">
-    <div class="carousel-track" data-carousel-track>
+    <div class="carousel-track" data-carousel-track tabindex="0" aria-label={carouselLabel}>
       <slot />
     </div>
   </div>
@@ -45,109 +45,28 @@ const styleVars = slideWidthPc != null ? `--slide-w: ${slideWidthPc}px` : undefi
 </div>
 
 <script>
-  function setupCarousel(root: HTMLElement) {
-    if (root.dataset.carouselReady === '1') return;
-    root.dataset.carouselReady = '1';
-
-    const viewport = root.querySelector<HTMLElement>('[data-carousel-viewport]');
-    const track = root.querySelector<HTMLElement>('[data-carousel-track]');
-    const dotsWrap = root.querySelector<HTMLElement>('[data-carousel-dots]');
-    const prev = root.querySelector<HTMLButtonElement>('[data-carousel-prev]');
-    const next = root.querySelector<HTMLButtonElement>('[data-carousel-next]');
-    if (!viewport || !track || !dotsWrap || !prev || !next) return;
-
-    const slides = Array.from(track.children) as HTMLElement[];
-    if (slides.length === 0) return;
-
-    const slideTemplate = root.dataset.slideLabelTemplate || '写真の表示位置 {n}／{total}';
-    let index = 0;
-    let positions: number[] = [];
-    let dots: HTMLButtonElement[] = [];
-
-    function computePositions(): number[] {
-      const last = slides[slides.length - 1];
-      const maxOffset = Math.max(
-        0,
-        last.offsetLeft + last.offsetWidth - viewport!.clientWidth,
-      );
-      const pos: number[] = [];
-      for (let i = 0; i < slides.length; i++) {
-        const offset = Math.min(slides[i].offsetLeft, maxOffset);
-        if (pos.length === 0 || Math.abs(pos[pos.length - 1] - offset) > 1) {
-          pos.push(offset);
-        }
-        if (offset >= maxOffset - 1) break;
-      }
-      return pos.length > 0 ? pos : [0];
-    }
-
-    function renderDots() {
-      dotsWrap!.innerHTML = '';
-      positions.forEach((_, i) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'carousel-dot';
-        // 点は写真1枚ではなく表示位置を選ぶ（PC では1つの位置に複数の写真が見える）
-        btn.setAttribute('aria-label', slideTemplate.replace('{n}', String(i + 1)).replace('{total}', String(positions.length)));
-        btn.addEventListener('click', () => goTo(i));
-        dotsWrap!.appendChild(btn);
-      });
-      dots = Array.from(dotsWrap!.querySelectorAll<HTMLButtonElement>('.carousel-dot'));
-    }
-
-    // 送った先の位置から、表示枠に入る写真を計算する（アニメーションの途中の画面上の位置は使わない）
-    function updateVisibility() {
-      const offset = positions[index] ?? 0;
-      const viewWidth = viewport!.clientWidth;
-      slides.forEach((slide) => {
-        const left = slide.offsetLeft - offset;
-        const right = left + slide.offsetWidth;
-        const visible = right > 0.5 && left < viewWidth - 0.5;
-        slide.inert = !visible;
-        slide.setAttribute('aria-hidden', visible ? 'false' : 'true');
-      });
-    }
-
-    function syncDots() {
-      dots.forEach((dot, di) => {
-        dot.classList.toggle('is-active', di === index);
-        dot.setAttribute('aria-current', di === index ? 'true' : 'false');
-      });
-    }
-
-    function goTo(i: number) {
-      if (positions.length === 0) return;
-      index = ((i % positions.length) + positions.length) % positions.length;
-      track!.style.transform = `translateX(-${positions[index]}px)`;
-      updateVisibility();
-      syncDots();
-    }
-
-    function refresh() {
-      const next = computePositions();
-      const countChanged = next.length !== positions.length;
-      positions = next;
-      if (index > positions.length - 1) index = positions.length - 1;
-      if (countChanged || dots.length !== positions.length) {
-        renderDots();
-      }
-      goTo(index);
-    }
-
-    prev.addEventListener('click', () => goTo(index - 1));
-    next.addEventListener('click', () => goTo(index + 1));
-
-    const mql = window.matchMedia('(min-width: 1100px)');
-    mql.addEventListener('change', refresh);
-
-    const ro = new ResizeObserver(() => refresh());
-    ro.observe(viewport);
-
-    refresh();
-  }
+  import { setupLoopingCarousel } from './loopingCarousel';
 
   function init() {
-    document.querySelectorAll<HTMLElement>('[data-carousel]').forEach(setupCarousel);
+    document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+      const track = root.querySelector<HTMLElement>('[data-carousel-track]');
+      const dotsWrap = root.querySelector<HTMLElement>('[data-carousel-dots]');
+      const previous = root.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+      const next = root.querySelector<HTMLButtonElement>('[data-carousel-next]');
+      if (!track || !dotsWrap || !previous || !next || track.dataset.loopReady || dotsWrap.childElementCount) return;
+
+      const count = track.childElementCount;
+      const template = root.dataset.slideLabelTemplate || '写真の表示位置 {n}／{total}';
+      const dots = Array.from({ length: count }, (_, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'carousel-dot';
+        dot.setAttribute('aria-label', template.replace('{n}', String(index + 1)).replace('{total}', String(count)));
+        return dot;
+      });
+      dotsWrap.append(...dots);
+      setupLoopingCarousel(track, dots, { previous, next });
+    });
   }
 
   init();
@@ -170,19 +89,21 @@ const styleVars = slideWidthPc != null ? `--slide-w: ${slideWidthPc}px` : undefi
   }
 
   .carousel-track {
+    position: relative;
     display: flex;
     gap: var(--slide-gap);
-    transition: transform 0.35s ease;
-    will-change: transform;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .carousel-track {
-      transition: none;
-    }
+  .carousel-track:focus-visible {
+    outline-offset: -4px;
   }
 
   .carousel-track > :global(*) {
+    scroll-snap-align: start;
     flex: 0 0 100%;
     min-width: 0;
     box-sizing: border-box;

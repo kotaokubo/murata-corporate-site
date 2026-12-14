@@ -439,4 +439,16 @@ const langItems = langs.map((code) => ({
       justify-content: center;
     }
   }
+  @media (min-width: 900px) and (max-width: 1099px) {
+    .footer-inner {
+      width: min(100%, var(--sp-content-width));
+    }
+
+    .footer-nav--sp ul {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 24px;
+    }
+  }
 </style>
