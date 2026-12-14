@@ -46,8 +46,8 @@ test('本番向けのビルドに下書きのお知らせが含まれない', as
   expect(res?.status()).toBe(404);
 });
 
-test('本番向けのビルドに noindex が付いていない', async ({ page }) => {
+test('本番向けのビルドにも公開前の noindex が付いている', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://www.murata-jewelry.co.jp/');
 });
