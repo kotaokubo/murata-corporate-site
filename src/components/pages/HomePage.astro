@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SectionHeading from '../SectionHeading.astro';
+import BusinessFlow from '../BusinessFlow.astro';
 import CtaButton from '../CtaButton.astro';
 import FaqItem from '../FaqItem.astro';
 import { isProduction, nav, sns } from '../../lib/site';
@@ -18,16 +19,17 @@ import {
 
 import heroPc from '../../assets/images/top/hero-main-pc.jpg';
 import heroSp from '../../assets/images/top/hero-main-sp.jpg';
+import heroDotActive from '../../assets/brand/icons/hero-dot-active.svg';
+import heroDotInactive from '../../assets/brand/icons/hero-dot-inactive.svg';
 import concept1 from '../../assets/images/top/concept-1.jpg';
 import concept2 from '../../assets/images/top/concept-2.jpg';
 import aboutImg from '../../assets/images/top/about.jpg';
 import onlineShopImg from '../../assets/images/top/online-shop.jpg';
+import wholesaleRing from '../../assets/images/business/wholesale-ring.png';
+import wholesaleNecklace from '../../assets/images/business/wholesale-necklace.png';
+import wholesaleBracelet from '../../assets/images/business/wholesale-bracelet.png';
+import wholesaleGemstones from '../../assets/images/business/wholesale-gemstones.png';
 
-import iconGlobe from '../../assets/brand/icons/globe.svg';
-import iconSearch from '../../assets/brand/icons/search.svg';
-import iconStar from '../../assets/brand/icons/star.svg';
-import iconPackage from '../../assets/brand/icons/package.svg';
-import iconWrench from '../../assets/brand/icons/wrench.svg';
 
 interface Props {
   lang?: Lang;
@@ -48,8 +50,12 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10).replace(/-/g, '.');
 const shopUrl = nav.find((n) => n.label === 'オンラインショップ')?.href ?? '';
 const instagramUrl = sns.find((s) => s.name === 'Instagram')?.href ?? '';
 
-const stepIcons = [iconGlobe, iconStar, iconSearch, iconPackage, iconWrench];
-const instagramImages = page.instagram.images;
+const instagramImages = page.instagram.images.length > 0 ? page.instagram.images : [
+  { src: wholesaleRing, alt: i18n(lang, 'altWholesale1') },
+  { src: wholesaleNecklace, alt: i18n(lang, 'altWholesale2') },
+  { src: wholesaleBracelet, alt: i18n(lang, 'altWholesale3') },
+  { src: wholesaleGemstones, alt: i18n(lang, 'altWholesale4') },
+];
 
 const faqVisible = page.faq.items.filter((item) => item.answer.trim().length > 0);
 
@@ -58,7 +64,7 @@ const businessLabel = labelWithUntranslatedSuffix(page.ourBusiness.ctaLabel, '/b
 const companyHref = hrefForLang('/company/', lang);
 const companyLabel = labelWithUntranslatedSuffix(page.about.ctaLabel, '/company/', lang);
 const recruitHref = '/recruit/';
-const recruitDetailHref = '/recruit/#job-requirements';
+const recruitJobAnchors = ['job-requirements', 'job-floor-staff', 'job-part-time-staff'];
 const recruitLabel = labelWithUntranslatedSuffix(page.recruit.ctaLabel, '/recruit/', lang);
 const recruitSpLabel = labelWithUntranslatedSuffix(
   page.recruit.sp?.ctaLabel ?? page.recruit.ctaLabel,
@@ -76,6 +82,12 @@ const heroSpImage = await getImage({ src: heroSp, widths: [390, 780] });
 const heroPeekImage = await getImage({ src: heroPc, width: 800 });
 
 const heroAlt = i18n(lang, 'heroAlt');
+const mobileBannerLinks = [
+  { image: aboutImg, title: page.about.title, href: companyHref },
+  { image: onlineShopImg, title: page.onlineShop.title, href: shopUrl, external: true },
+];
+const slideCount = mobileBannerLinks.length + 1;
+const slideLabel = i18n(lang, 'carouselSlide');
 ---
 <BaseLayout title={page.meta.title} description={page.meta.description} lang={lang} alternates={alternates}>
   <!-- HERO -->
@@ -95,7 +107,7 @@ const heroAlt = i18n(lang, 'heroAlt');
         <source
           media="(min-width: 1100px)"
           srcset={heroPcImage.srcSet.attribute}
-          sizes="min(100vw - 448px, 1472px)"
+          sizes="min(calc(100vw - 48px), max(1120px, calc(100vw - 448px)), 1472px)"
           width={heroPc.width}
           height={heroPc.height}
         />
@@ -122,6 +134,39 @@ const heroAlt = i18n(lang, 'heroAlt');
         decoding="async"
       />
     </div>
+    <div class="hero-mobile" data-home-banners>
+      <div class="hero-mobile-track" data-banner-track tabindex="0" aria-label={i18n(lang, 'heroAria')}>
+        <div class="hero-mobile-slide">
+          <img
+            src={heroSpImage.src}
+            srcset={heroSpImage.srcSet.attribute}
+            sizes="100vw"
+            width={heroSp.width}
+            height={heroSp.height}
+            alt={heroAlt}
+            decoding="async"
+          />
+        </div>
+        {mobileBannerLinks.map(({ image, title, href, external }) => (
+          <a class="hero-mobile-slide" href={href} aria-label={title} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+            <Image src={image} alt="" widths={[420, 840, 1200]} sizes="100vw" />
+          </a>
+        ))}
+      </div>
+      <div class="hero-mobile-dots" role="group" aria-label={i18n(lang, 'carouselDots').replace('{label}', i18n(lang, 'heroAria'))}>
+        {Array.from({ length: slideCount }, (_, index) => (
+          <button
+            type="button"
+            data-banner-dot
+            aria-label={slideLabel.replace('{n}', String(index + 1)).replace('{total}', String(slideCount))}
+            aria-current={index === 0 ? 'true' : 'false'}
+          >
+            <img class="hero-dot-active" src={heroDotActive.src} width="6" height="6" alt="" />
+            <img class="hero-dot-inactive" src={heroDotInactive.src} width="6" height="6" alt="" />
+          </button>
+        ))}
+      </div>
+    </div>
   </section>
 
   <!-- CONCEPT -->
@@ -136,8 +181,8 @@ const heroAlt = i18n(lang, 'heroAlt');
           <p class="body concept-body-sp">{page.concept.sp?.body ?? page.concept.body}</p>
         </div>
         <div class="concept-imgs">
-          <Image src={concept1} alt={i18n(lang, "altConcept1")} class="concept-img" width={276} height={342} />
-          <Image src={concept2} alt={i18n(lang, "altConcept2")} class="concept-img concept-img-offset" width={276} height={342} />
+          <Image src={concept1} alt={i18n(lang, "altConcept1")} class="concept-img" width={276} widths={[176, 276, 552]} sizes="(max-width: 599px) calc((100vw - 64px) / 2), 280px" />
+          <Image src={concept2} alt={i18n(lang, "altConcept2")} class="concept-img concept-img-offset" width={276} widths={[176, 276, 552]} sizes="(max-width: 599px) calc((100vw - 64px) / 2), 280px" />
         </div>
       </div>
     </div>
@@ -158,37 +203,7 @@ const heroAlt = i18n(lang, 'heroAlt');
         <p class="body ob-body ob-body-sp">{page.ourBusiness.sp?.body ?? page.ourBusiness.body}</p>
       </div>
 
-      <ol class="ob-flow-pc">
-        {page.ourBusiness.steps.map((step, i) => (
-          <li class="ob-step">
-            {i > 0 && <span class="ob-connector" aria-hidden="true" />}
-            <div class="ob-step-inner">
-              <span class="ob-icon">
-                <img src={stepIcons[i].src} width="24" height="24" alt="" />
-              </span>
-              <span class="ob-labels">
-                <span class="ob-en">{step.en}</span>
-                <span class="ob-ja">{step.ja}</span>
-              </span>
-            </div>
-          </li>
-        ))}
-      </ol>
-
-      <ol class="ob-flow-sp">
-        {page.ourBusiness.steps.map((step, i) => (
-          <li class="ob-step-sp">
-            <span class="ob-timeline" aria-hidden="true">
-              <span class="ob-dot" />
-              {i < page.ourBusiness.steps.length - 1 && <span class="ob-line" />}
-            </span>
-            <div class="ob-step-sp-text">
-              <span class="ob-en">{step.en}</span>
-              <span class="ob-ja">{step.ja}</span>
-            </div>
-          </li>
-        ))}
-      </ol>
+      <BusinessFlow steps={page.ourBusiness.steps} label={i18n(lang, 'businessFlowAria')} />
 
       <div class="ob-cta">
         <CtaButton href={businessHref} label={businessLabel} />
@@ -205,7 +220,8 @@ const heroAlt = i18n(lang, 'heroAlt');
           alt={i18n(lang, "altAbout")}
           class="about-photo"
           width={494}
-          height={330}
+          widths={[494, 988]}
+          sizes="494px"
         />
       </div>
       <div class="about-photo-sp">
@@ -214,7 +230,8 @@ const heroAlt = i18n(lang, 'heroAlt');
           alt={i18n(lang, "altAbout")}
           class="about-photo-sp-img"
           width={342}
-          height={219}
+          widths={[342, 600, 1024]}
+          sizes="(max-width: 648px) calc(100vw - 48px), 600px"
         />
       </div>
       <div class="about-copy">
@@ -237,18 +254,18 @@ const heroAlt = i18n(lang, 'heroAlt');
   <section class="recruit">
         <div class="inner recruit-grid">
       <div class="recruit-left">
-        <SectionHeading eyebrow={page.recruit.eyebrow} title={page.recruit.title} dark titleClass="recruit-title" />
-        <p class="recruit-lead recruit-lead-pc">{page.recruit.lead}</p>
-        <p class="recruit-lead recruit-lead-sp">{page.recruit.sp?.lead ?? page.recruit.lead}</p>
+        <SectionHeading eyebrow={page.recruit.eyebrow} title={page.recruit.title} dark />
+        <p class="body recruit-lead recruit-lead-pc">{page.recruit.lead}</p>
+        <p class="body recruit-lead recruit-lead-sp">{page.recruit.sp?.lead ?? page.recruit.lead}</p>
         <div class="recruit-cta recruit-cta-pc">
           <CtaButton href={recruitHref} label={recruitLabel} />
         </div>
       </div>
       <div class="recruit-right">
         <ul class="recruit-cards">
-          {page.recruit.cards.map((card) => (
+          {page.recruit.cards.map((card, index) => (
             <li>
-              <a href={recruitDetailHref} class="recruit-card">
+              <a href={`${recruitHref}#${recruitJobAnchors[index] ?? 'job-requirements'}`} class="recruit-card">
                 <span class="recruit-card-title">{card.title}</span>
                 <span class="recruit-card-link">{recruitCardLink(card.linkLabel)}</span>
               </a>
@@ -275,7 +292,6 @@ const heroAlt = i18n(lang, 'heroAlt');
               <a href={`/news/${n.id}/`} class="news-row">
                 <time class="news-date" datetime={n.data.date.toISOString()}>{fmt(n.data.date)}</time>
                 <span class:list={['news-tag', `is-${n.data.category.toLowerCase()}`]}>{n.data.category}</span>
-                {n.data.draft && <span class="draft-badge">{i18n(lang, "draftBadge")}</span>}
                 <span class="news-title">{n.data.title}</span>
               </a>
             </li>
@@ -308,7 +324,8 @@ const heroAlt = i18n(lang, 'heroAlt');
           alt={i18n(lang, "altOnlineShop")}
           class="online-img"
           width={614}
-          height={432}
+          widths={[342, 614, 1228]}
+          sizes="(max-width: 648px) calc(100vw - 48px), 614px"
         />
         <p class="online-overlay">{page.onlineShop.overlay}</p>
       </div>
@@ -327,7 +344,7 @@ const heroAlt = i18n(lang, 'heroAlt');
           {instagramImages.map((img) => (
             <li>
               <a href={instagramUrl} target="_blank" rel="noopener" class="ig-item">
-                <Image src={img.src} alt={img.alt} width={267} height={267} />
+                <Image src={img.src} alt={img.alt} width={267} widths={[176, 300, 600]} sizes="(max-width: 599px) calc((100vw - 60px) / 2), 300px" />
               </a>
             </li>
           ))}
@@ -351,6 +368,17 @@ const heroAlt = i18n(lang, 'heroAlt');
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  import { setupLoopingCarousel } from '../loopingCarousel';
+
+  document.querySelectorAll<HTMLElement>('[data-home-banners]').forEach((carousel) => {
+    const track = carousel.querySelector<HTMLElement>('[data-banner-track]');
+    if (!track) return;
+    const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-banner-dot]'));
+    setupLoopingCarousel(track, dots);
+  });
+</script>
 
 <style>
   .visually-hidden {
@@ -384,7 +412,7 @@ const heroAlt = i18n(lang, 'heroAlt');
   /* ===== HERO ===== */
   .hero {
     background: var(--color-bg);
-    padding-bottom: 40px;
+    padding-bottom: 32px;
   }
 
   .hero-stage {
@@ -395,8 +423,14 @@ const heroAlt = i18n(lang, 'heroAlt');
     overflow: hidden;
   }
 
+  .hero-mobile {
+    display: none;
+  }
+
   .hero-main {
-    flex: 0 1 1472px;
+    flex: 0 0 auto;
+    /* 画面が狭いPCでは、左右の画像を切り詰めて本文に近い幅を確保する。 */
+    width: min(100% - 48px, max(var(--content-width), 100% - 448px), 1472px);
     display: block;
     aspect-ratio: 1472 / 600;
     max-height: 600px;
@@ -424,7 +458,7 @@ const heroAlt = i18n(lang, 'heroAlt');
   /* ===== CONCEPT ===== */
   .concept {
     background: var(--color-bg);
-    padding: 160px 0;
+    padding: 120px 0 160px;
   }
 
   .concept-grid {
@@ -440,11 +474,16 @@ const heroAlt = i18n(lang, 'heroAlt');
     gap: 20px;
   }
 
+  section :global(.sec-title),
+  .recruit-lead {
+    font-size: 26px;
+  }
+
   .concept-title {
     margin: 0;
     font-family: var(--font-jp);
     font-weight: 600;
-    font-size: 28px;
+    font-size: 26px;
     line-height: 48px;
     letter-spacing: 3px;
     color: var(--color-navy);
@@ -465,8 +504,10 @@ const heroAlt = i18n(lang, 'heroAlt');
   .concept-img {
     width: 100%;
     height: auto;
-    aspect-ratio: 276 / 342;
+    aspect-ratio: 3 / 4;
     object-fit: cover;
+    /* 以前の中央トリミングの下端を保ち、上側だけを詰める。 */
+    object-position: center 77.8%;
     display: block;
   }
 
@@ -501,87 +542,6 @@ const heroAlt = i18n(lang, 'heroAlt');
     display: none;
   }
 
-  .ob-flow-pc {
-    list-style: none;
-    margin: 0;
-    padding: 0 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-  }
-
-  .ob-flow-sp {
-    display: none;
-  }
-
-  .ob-step {
-    position: relative;
-    flex: 1;
-    display: flex;
-    justify-content: center;
-  }
-
-  .ob-step-inner {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    width: 100%;
-  }
-
-  .ob-icon {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background: var(--color-bg-soft);
-    border: 1px solid var(--color-gold);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .ob-labels {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    width: 100%;
-    min-height: 40px;
-  }
-
-  .ob-en {
-    font-family: var(--font-en-sans);
-    font-size: 10px;
-    letter-spacing: 1px;
-    color: var(--color-gold);
-    text-align: center;
-    line-height: 14px;
-  }
-
-  .ob-ja {
-    font-family: var(--font-jp);
-    font-weight: 600;
-    font-size: 15px;
-    line-height: 22px;
-    color: var(--color-ink);
-    text-align: center;
-  }
-
-  /* 前の丸の右 16px から、この丸の左 16px まで（Figma：幅 208 の列で長さ 112、金 40%） */
-  .ob-connector {
-    position: absolute;
-    right: calc(50% + 48px);
-    top: 31px;
-    width: calc(100% - 96px);
-    height: 1px;
-    background: var(--color-gold);
-    opacity: 0.4;
-  }
-
-  .ob-step:first-child .ob-connector {
-    display: none;
-  }
-
   .ob-cta {
     display: flex;
     justify-content: center;
@@ -603,15 +563,13 @@ const heroAlt = i18n(lang, 'heroAlt');
 
   .about-visual {
     width: 494px;
-    height: 330px;
     overflow: hidden;
     background: var(--color-bg-cream);
   }
 
   .about-photo {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
     display: block;
     transform: scaleX(-1);
   }
@@ -657,7 +615,9 @@ const heroAlt = i18n(lang, 'heroAlt');
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: 1fr 523px;
+    grid-template-columns: minmax(0, 450px) minmax(0, 420px);
+    justify-content: center;
+    gap: 64px;
     min-height: 519px;
   }
 
@@ -666,33 +626,19 @@ const heroAlt = i18n(lang, 'heroAlt');
     flex-direction: column;
     justify-content: center;
     gap: 30px;
-    padding: 120px 40px 120px 0;
-  }
-
-  .recruit-left :global(.recruit-title) {
-    font-size: 20px;
-    font-weight: 600;
-    line-height: 35px;
-    letter-spacing: 0.96px;
-    color: var(--color-white);
+    padding: 120px 0;
   }
 
   .recruit-lead {
-    margin: 0;
-    font-family: var(--font-jp);
-    font-weight: 600;
-    font-size: 28px;
-    line-height: 2.47;
-    letter-spacing: 3px;
+    font-weight: 500;
     color: var(--color-text-light);
-    white-space: pre-line;
   }
 
   /* Figma：幅 450 の枠の中央にボタン */
   .recruit-cta-pc {
     display: flex;
     justify-content: center;
-    width: 450px;
+    width: 100%;
   }
 
   .recruit-lead-sp,
@@ -704,7 +650,7 @@ const heroAlt = i18n(lang, 'heroAlt');
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 120px 80px;
+    padding: 120px 0;
   }
 
   .recruit-cards {
@@ -730,16 +676,16 @@ const heroAlt = i18n(lang, 'heroAlt');
 
   .recruit-card-title {
     font-family: var(--font-jp);
-    font-size: 20px;
+    font-size: 16px;
     line-height: 1.73;
-    letter-spacing: 0.96px;
+    letter-spacing: 0.614px;
     color: var(--color-text-light);
   }
 
   .recruit-card-link {
     font-family: var(--font-jp);
-    font-size: 16px;
-    letter-spacing: 3.84px;
+    font-size: 14px;
+    letter-spacing: 0.614px;
     color: var(--color-gold);
     white-space: nowrap;
   }
@@ -873,7 +819,6 @@ const heroAlt = i18n(lang, 'heroAlt');
 
   .online-visual {
     position: relative;
-    min-height: 390px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -884,8 +829,6 @@ const heroAlt = i18n(lang, 'heroAlt');
     width: 100%;
     max-width: 614px;
     height: auto;
-    aspect-ratio: 614 / 432;
-    object-fit: cover;
     display: block;
     transform: scaleX(-1);
   }
@@ -948,18 +891,24 @@ const heroAlt = i18n(lang, 'heroAlt');
     display: block;
     aspect-ratio: 1;
     overflow: hidden;
+    background: var(--color-bg-soft);
   }
 
   .ig-item :global(img) {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
-    transition: transform 0.3s ease;
   }
 
-  .ig-item:hover :global(img) {
-    transform: scale(1.04);
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .ig-item :global(img) {
+      transition: filter var(--interaction-duration) ease;
+    }
+
+    .ig-item:hover :global(img) {
+      filter: brightness(0.92);
+    }
   }
 
   .ig-cta {
@@ -981,31 +930,77 @@ const heroAlt = i18n(lang, 'heroAlt');
 
   /* ===== SP / tablet ===== */
   @media (max-width: 1099px) {
+    section :global(.sec-title),
+    .recruit-lead {
+      font-size: 18px;
+    }
+
     .inner {
       width: min(100% - 48px, var(--sp-content-width));
     }
 
     .hero {
-      padding-bottom: 34px;
+      padding-bottom: 20px;
     }
 
     .hero-stage {
-      gap: 0;
-    }
-
-    .hero-peek {
       display: none;
     }
 
-    .hero-main {
-      flex: 1 1 auto;
-      aspect-ratio: auto;
-      height: 420px;
-      max-height: none;
+    .hero-mobile {
+      display: block;
     }
 
-    .hero-main-img {
+    .hero-mobile-track {
+      position: relative;
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+    }
+
+    .hero-mobile-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      height: 420px;
+      overflow: hidden;
+    }
+
+    .hero-mobile-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       object-position: 50% 26%;
+    }
+
+    a.hero-mobile-slide:focus-visible,
+    .hero-mobile-track:focus-visible {
+      outline-offset: -4px;
+    }
+
+    .hero-mobile-dots {
+      display: flex;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .hero-mobile-dots button {
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+
+    .hero-mobile-dots [aria-current='true'] .hero-dot-inactive,
+    .hero-mobile-dots [aria-current='false'] .hero-dot-active {
+      display: none;
     }
 
     .concept,
@@ -1019,6 +1014,10 @@ const heroAlt = i18n(lang, 'heroAlt');
 
     .our-business {
       padding: 80px 0;
+    }
+
+    .concept {
+      padding-top: 64px;
     }
 
     .concept-grid {
@@ -1037,7 +1036,7 @@ const heroAlt = i18n(lang, 'heroAlt');
     }
 
     .concept-title-sp {
-      font-size: 20px;
+      font-size: 18px;
       line-height: 1.45;
       letter-spacing: 1.5px;
     }
@@ -1045,10 +1044,6 @@ const heroAlt = i18n(lang, 'heroAlt');
     .concept-imgs {
       gap: 16px;
       align-items: start;
-    }
-
-    .concept-img {
-      aspect-ratio: 163 / 228;
     }
 
     .concept-img-offset {
@@ -1077,7 +1072,7 @@ const heroAlt = i18n(lang, 'heroAlt');
       margin: 0;
       font-family: var(--font-jp);
       font-weight: 600;
-      font-size: 20px;
+      font-size: 18px;
       line-height: 1.45;
       letter-spacing: 1.5px;
       color: var(--color-navy);
@@ -1096,65 +1091,6 @@ const heroAlt = i18n(lang, 'heroAlt');
 
     .ob-body-sp {
       display: block;
-    }
-
-    .ob-flow-pc {
-      display: none;
-    }
-
-    .ob-flow-sp {
-      display: flex;
-      flex-direction: column;
-      list-style: none;
-      margin: 0;
-      padding: 8px 20px 8px 30px;
-      gap: 0;
-    }
-
-    .ob-step-sp {
-      display: flex;
-      gap: 30px;
-      min-height: 77px;
-    }
-
-    .ob-timeline {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 8px;
-      padding-top: 6px;
-    }
-
-    .ob-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--color-gold);
-      flex: 0 0 8px;
-    }
-
-    .ob-line {
-      width: 1px;
-      flex: 1;
-      background: var(--color-gold);
-      margin-top: 4px;
-    }
-
-    .ob-step-sp-text {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 2px 0 24px;
-    }
-
-    .ob-en {
-      font-size: 11px;
-      text-align: left;
-    }
-
-    .ob-ja {
-      font-size: 16px;
-      text-align: left;
     }
 
     .ob-cta {
@@ -1179,8 +1115,6 @@ const heroAlt = i18n(lang, 'heroAlt');
     .about-photo-sp-img {
       width: 100%;
       height: auto;
-      aspect-ratio: 342 / 219;
-      object-fit: cover;
       display: block;
       transform: scaleX(-1);
     }
@@ -1219,7 +1153,7 @@ const heroAlt = i18n(lang, 'heroAlt');
       margin: 0;
       font-family: var(--font-jp);
       font-weight: 600;
-      font-size: 20px;
+      font-size: 18px;
       color: var(--color-navy-deep);
     }
 
@@ -1228,14 +1162,14 @@ const heroAlt = i18n(lang, 'heroAlt');
       display: none;
     }
 
-    .about-body-sp,
-    .about-cta-sp {
+    .about-body-sp {
       display: block;
     }
 
     .about-cta-sp {
       display: flex;
       justify-content: center;
+      width: 100%;
     }
 
     /* Figma：見出し → 写真 → 本文 → ボタン の順 */
@@ -1297,12 +1231,6 @@ const heroAlt = i18n(lang, 'heroAlt');
       align-items: flex-start;
     }
 
-    .recruit-left :global(.recruit-title) {
-      font-size: 20px;
-      line-height: 1.45;
-      letter-spacing: 1.5px;
-    }
-
     .recruit-lead-pc,
     .recruit-cta-pc {
       display: none;
@@ -1310,9 +1238,6 @@ const heroAlt = i18n(lang, 'heroAlt');
 
     .recruit-lead-sp {
       display: block;
-      font-size: 16px;
-      line-height: 1.6;
-      letter-spacing: 1px;
     }
 
     .recruit-right {
@@ -1324,19 +1249,15 @@ const heroAlt = i18n(lang, 'heroAlt');
       padding: 24px 16px 24px 4px;
     }
 
-    .recruit-card-title {
-      font-size: 16px;
-    }
-
-    .recruit-card-link {
-      font-size: 14px;
-      letter-spacing: 2px;
-    }
-
     .recruit-cta-sp {
       display: flex;
       justify-content: center;
       margin-top: 30px;
+    }
+
+    .recruit-card,
+    .recruit-cta-sp :global(.cta) {
+      -webkit-tap-highlight-color: transparent;
     }
 
     .news {
@@ -1387,11 +1308,6 @@ const heroAlt = i18n(lang, 'heroAlt');
 
     .online-visual {
       order: -1;
-      min-height: 192px;
-    }
-
-    .online-img {
-      aspect-ratio: 342 / 192;
     }
 
     .online-overlay {
@@ -1421,7 +1337,7 @@ const heroAlt = i18n(lang, 'heroAlt');
       margin: 0;
       font-family: var(--font-jp);
       font-weight: 600;
-      font-size: 20px;
+      font-size: 18px;
       color: var(--color-navy-deep);
       text-align: center;
     }
@@ -1444,6 +1360,19 @@ const heroAlt = i18n(lang, 'heroAlt');
     }
   }
 
+  @media (min-width: 900px) and (max-width: 1099px) {
+    .concept-grid,
+    .recruit-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      gap: 40px;
+    }
+
+    .ig-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
   /* Mid widths */
   @media (min-width: 1100px) and (max-width: 1365px) {
     .about-grid {
@@ -1453,8 +1382,6 @@ const heroAlt = i18n(lang, 'heroAlt');
 
     .about-visual {
       width: 100%;
-      height: auto;
-      aspect-ratio: 494 / 330;
     }
 
     .concept-grid {
@@ -1467,16 +1394,9 @@ const heroAlt = i18n(lang, 'heroAlt');
       gap: 48px;
     }
 
-    .recruit-grid {
-      grid-template-columns: 1fr minmax(280px, 42%);
-    }
-
     .recruit-right {
-      padding: 80px 40px;
+      padding: 80px 0;
     }
 
-    .ob-flow-pc {
-      padding: 0 12px;
-    }
   }
 </style>

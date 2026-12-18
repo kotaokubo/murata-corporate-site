@@ -19,7 +19,6 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10).replace(/-/g, '.');
   <article class="section">
     <div class="container article">
       <p class="meta">
-        {entry.data.draft && <span class="draft-badge">下書き</span>}
         <time datetime={entry.data.date.toISOString()}>{fmt(entry.data.date)}</time>
         <span class="cat">{entry.data.category}</span>
       </p>

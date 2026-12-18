@@ -313,17 +313,24 @@ const langItems = langs.map((code) => ({
     position: sticky;
     top: 0;
     z-index: 20;
-    background: var(--gradient-navy);
-    border-bottom: 1px solid var(--color-gold);
+    opacity: 0.95;
     color: var(--color-white);
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--gradient-navy-sp);
+    opacity: 0.95;
   }
 
   .header-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    /* 下の金の線（1px）を含めて Figma の高さ 100 にする */
-    height: calc(var(--header-height-pc) - 1px);
+    height: var(--header-height-pc);
     width: min(100% - 80px, var(--header-width));
     margin-inline: auto;
   }
@@ -372,6 +379,7 @@ const langItems = langs.map((code) => ({
     font-weight: 500;
     font-size: 16px;
     line-height: normal;
+    letter-spacing: normal;
     color: var(--color-white);
     white-space: nowrap;
   }
@@ -380,12 +388,13 @@ const langItems = langs.map((code) => ({
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--color-white);
-    padding: 12px 16px;
+    box-shadow: inset 0 0 0 0.5px var(--color-white);
+    padding: 6.5px 16.5px;
     text-decoration: none;
     font-family: var(--font-jp);
     font-weight: 700;
     font-size: 14px;
+    line-height: normal;
     color: var(--color-white);
     letter-spacing: 1.5px;
     white-space: nowrap;
@@ -442,9 +451,12 @@ const langItems = langs.map((code) => ({
     justify-content: space-between;
     height: var(--header-height-sp);
     padding: 20px 20px 16px;
-    background: var(--gradient-navy), var(--color-white);
-    border-bottom: 1px solid var(--color-gold);
+    background: linear-gradient(180deg, rgb(3 22 85 / 81.225%), rgb(3 22 85 / 90.25%)), var(--color-white);
     box-sizing: border-box;
+  }
+
+  .mobile-menu-bar > * {
+    opacity: 0.95;
   }
 
   .menu-close {
@@ -681,9 +693,21 @@ const langItems = langs.map((code) => ({
     color: var(--color-white-45);
   }
 
+  @media (hover: hover) and (pointer: fine) {
+    .pc-nav-list a:hover,
+    .mobile-nav-link:hover .mobile-nav-jp,
+    .lang--menu .lang-other:hover {
+      color: var(--color-gold);
+    }
+  }
+
   @media (max-width: 1099px) {
+    .header::before {
+      border-bottom: 1px solid var(--color-gold);
+    }
+
     .header-inner {
-      height: calc(var(--header-height-sp) - 1px);
+      height: var(--header-height-sp);
       width: 100%;
       padding: 20px 20px 16px;
       box-sizing: border-box;
@@ -695,6 +719,12 @@ const langItems = langs.map((code) => ({
 
     .logo-img--sp {
       display: block;
+    }
+
+    .logo {
+      display: grid;
+      justify-items: center;
+      width: 160px;
     }
 
     .pc-nav {

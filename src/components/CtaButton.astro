@@ -12,7 +12,7 @@ const { href, label, variant = 'outline', external = false, class: className = '
   class:list={['cta', `cta--${variant}`, className]}
   href={href}
   {...(external ? { target: '_blank', rel: 'noopener' } : {})}
->{label}</a>
+><span class="cta-label">{label}</span></a>
 
 <style>
   .cta {
@@ -36,10 +36,6 @@ const { href, label, variant = 'outline', external = false, class: className = '
     text-align: center;
   }
 
-  .cta--outline:hover {
-    background: rgba(181, 138, 74, 0.08);
-  }
-
   .cta--fill {
     min-height: 59px;
     padding: 18px 40px;
@@ -54,10 +50,6 @@ const { href, label, variant = 'outline', external = false, class: className = '
     text-align: center;
   }
 
-  .cta--fill:hover {
-    filter: brightness(1.05);
-  }
-
   .cta--text {
     color: var(--color-ink);
     font-weight: 400;
@@ -68,9 +60,38 @@ const { href, label, variant = 'outline', external = false, class: className = '
     padding: 0 0 2px;
   }
 
-  .cta--text:hover,
+  .cta.cta--text {
+    transition:
+      background-color var(--interaction-duration) ease,
+      color var(--interaction-duration) ease;
+  }
+
+  .cta--text .cta-label {
+    position: relative;
+  }
+
+  .cta--text .cta-label::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 0.5px;
+    background: currentColor;
+    transform: scaleX(var(--cta-underline-scale, 0));
+    transform-origin: left center;
+    transition: transform var(--interaction-duration) ease;
+  }
+
   .cta--text:focus-visible {
-    border-bottom-color: var(--color-gold);
+    color: var(--color-gold);
+    --cta-underline-scale: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cta--text:hover {
+      color: var(--color-gold);
+      --cta-underline-scale: 1;
+    }
   }
 
   @media (max-width: 1099px) {

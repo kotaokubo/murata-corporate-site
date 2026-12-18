@@ -1,0 +1,196 @@
+---
+import iconGlobe from '../assets/brand/icons/globe.svg';
+import iconSearch from '../assets/brand/icons/search.svg';
+import iconStar from '../assets/brand/icons/star.svg';
+import iconPackage from '../assets/brand/icons/package.svg';
+import iconWrench from '../assets/brand/icons/wrench.svg';
+interface Props {
+  steps: { en: string; ja: string }[];
+  label: string;
+}
+
+const { steps, label } = Astro.props;
+const stepIcons = [iconGlobe, iconStar, iconSearch, iconPackage, iconWrench];
+---
+<ol class="ob-flow-pc" aria-label={label}>
+  {steps.map((step, i) => (
+    <li class="ob-step">
+      {i > 0 && <span class="ob-connector" aria-hidden="true" />}
+      <div class="ob-step-inner">
+        <span class="ob-icon">
+          <img src={stepIcons[i].src} width="24" height="24" alt="" />
+        </span>
+        <span class="ob-labels">
+          <span class="ob-en">{step.en}</span>
+          <span class="ob-ja">{step.ja}</span>
+        </span>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<ol class="ob-flow-sp" aria-label={label}>
+  {steps.map((step, i) => (
+    <li class="ob-step-sp">
+      <span class="ob-timeline" aria-hidden="true">
+        <span class="ob-dot" />
+        {i < steps.length - 1 && <span class="ob-line" />}
+      </span>
+      <div class="ob-step-sp-text">
+        <span class="ob-en">{step.en}</span>
+        <span class="ob-ja">{step.ja}</span>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .ob-flow-pc {
+    list-style: none;
+    margin: 0;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .ob-flow-sp {
+    display: none;
+  }
+
+  .ob-step {
+    position: relative;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  .ob-step-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .ob-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ob-labels {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    min-height: 40px;
+  }
+
+  .ob-en {
+    font-family: var(--font-en-sans);
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--color-gold);
+    text-align: center;
+    line-height: 14px;
+  }
+
+  .ob-ja {
+    font-family: var(--font-jp);
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--color-ink);
+    text-align: center;
+  }
+
+  /* 前の丸の右 16px から、この丸の左 16px まで（Figma：幅 208 の列で長さ 112、金 40%） */
+  .ob-connector {
+    position: absolute;
+    right: calc(50% + 48px);
+    top: 31px;
+    width: calc(100% - 96px);
+    height: 1px;
+    background: var(--color-gold);
+    opacity: 0.4;
+  }
+
+  .ob-step:first-child .ob-connector {
+    display: none;
+  }
+
+  @media (max-width: 1099px) {
+    .ob-flow-pc {
+      display: none;
+    }
+
+    .ob-flow-sp {
+      display: flex;
+      flex-direction: column;
+      list-style: none;
+      margin: 0;
+      padding: 8px 20px 8px 30px;
+      gap: 0;
+    }
+
+    .ob-step-sp {
+      display: flex;
+      gap: 30px;
+      min-height: 77px;
+    }
+
+    .ob-timeline {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 8px;
+      padding-top: 6px;
+    }
+
+    .ob-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-gold);
+      flex: 0 0 8px;
+    }
+
+    .ob-line {
+      width: 1px;
+      flex: 1;
+      background: var(--color-gold);
+      margin-top: 4px;
+    }
+
+    .ob-step-sp-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 2px 0 24px;
+    }
+
+    .ob-en {
+      font-size: 11px;
+      text-align: left;
+    }
+
+    .ob-ja {
+      font-size: 16px;
+      text-align: left;
+    }
+  }
+
+  @media (min-width: 1100px) and (max-width: 1365px) {
+    .ob-flow-pc {
+      padding: 0 12px;
+    }
+
+  }
+</style>
