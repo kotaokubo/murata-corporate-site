@@ -1,9 +1,9 @@
 // Claude Code PreToolUse フック。区分 C のファイルを書き換えようとしたら確認を求める。
-// 区分の判定は必須チェック scope と同じ scripts/scope.mjs の classify() を使う。
+// 既知の編集内容も必須チェック scope と同じ classifyChange() で判定する。
 import { execFileSync } from 'node:child_process';
 import { existsSync, lstatSync, readFileSync, readlinkSync, realpathSync } from 'node:fs';
 import path from 'node:path';
-import { classify } from './scope.mjs';
+import { classify, classifyChange, MIXED_SCOPE_FILES } from './scope.mjs';
 
 const ASK_REASON = 'このファイルは区分 C（大久保か、招待されたデザイナーが変える）。大久保かデザイナーの依頼で変える場合だけ許可する';
 const GIT_TIMEOUT_MS = 3000;
@@ -265,6 +265,30 @@ function main() {
   if (!relative) process.exit(0);
 
   if (classify(relative) !== 'C') process.exit(0);
+
+  // 既存ファイルへの Edit / Write の結果を正確に予測できる場合だけ内容を判定する。
+  if (MIXED_SCOPE_FILES.includes(relative)) {
+    try {
+      const stat = lstatSync(real);
+      if (stat.isFile() && (stat.mode & 0o111) === 0) {
+        const before = readFileSync(real, 'utf8');
+        const input = payload.tool_input;
+        let after;
+        if (payload.tool_name === 'Write' && typeof input?.content === 'string') {
+          after = input.content;
+        } else if (payload.tool_name === 'Edit' && typeof input?.old_string === 'string' &&
+          input.old_string && typeof input.new_string === 'string') {
+          const parts = before.split(input.old_string);
+          if (parts.length === 2 || (parts.length > 2 && input.replace_all === true)) {
+            after = parts.join(input.new_string);
+          }
+        }
+        if (classifyChange(relative, before, after) === 'B') process.exit(0);
+      }
+    } catch {
+      // 読み込み・予測できない場合は通常の確認に戻す。
+    }
+  }
 
   writeAskAndExit();
 }

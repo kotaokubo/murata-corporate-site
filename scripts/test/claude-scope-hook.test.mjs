@@ -434,3 +434,24 @@ function isCaseInsensitiveFs() {
     return false;
   }
 }
+
+
+test('保護対象ページの正確に予測できる CSS Edit は確認不要、送信処理は確認が必要', () => {
+  const root = withTempDir();
+  try {
+    gitInit(root);
+    const file = path.join(root, 'src/pages/recruit/entry.astro');
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, '<script>send();</script>\n<style>\n  p { font-size: 20px; }\n</style>\n');
+    const edit = (old_string, new_string) => runHook({
+      tool_name: 'Edit',
+      tool_input: { file_path: file, old_string, new_string },
+      cwd: root,
+    });
+    assert.equal(edit('20px', '16px').stdout, '');
+    assert.equal(JSON.parse(edit('send()', 'submit()').stdout).hookSpecificOutput.permissionDecision, 'ask');
+    assert.equal(JSON.parse(edit('存在しない文字', '変更').stdout).hookSpecificOutput.permissionDecision, 'ask');
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
