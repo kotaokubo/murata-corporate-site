@@ -53,6 +53,8 @@ wholesale:
     body: |
       We offer a wide range of fine jewelry—diamonds, colored stones, pearls, and more carefully selected from Japan and abroad—and deliver them to jewelry retailers nationwide.
       Drawing on a sourcing network built over many years and a discerning eye, we select products with a focus on quality and propose pieces of real value.
+      The appeal held in each piece of jewelry, on to the customers beyond.
+      We value delivering jewelry that is loved for years and passed down across generations.
 
 craft:
   eyebrow: CRAFT
@@ -92,13 +94,13 @@ repair:
     - caption: Laser welding
   sp:
     lead: Skilled artisans carefully repair and process each of your treasured pieces of jewelry one by one. “The shop where I bought it has closed.” “Another store turned me down.” Please feel free to consult us about such concerns as well.
-    services: Sizing / like-new finishing / stone setting / broken chains & bracelet repair / restringing / engraving & removing engraving / earring conversion / remodeling
+    services: Sizing / like-new finishing / stone setting / broken chains & bracelet repair / restringing / engraving & removing engraving / earring conversion / correcting ring deformation & distortion / remakes, and more
     closing: |
       Passing jewelry filled with memories on to the next generation.
       From intake to delivery, we take responsibility for every step.
     slides:
       - caption: Rhodium plating
-      - caption: Precision laser welding
+      - caption: Laser welding
 
 endToEnd:
   title: From purchase to aftercare, leave it all to us.

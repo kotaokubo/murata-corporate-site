@@ -60,7 +60,7 @@ form:
       placeholder: 弊社を志望される理由や、入社後に挑戦したいことなどをご自由にご記入ください。
     resume:
       label: 履歴書添付
-      notice: 履歴書（PDF、Word、Excel 形式、10MB 以下）は、送信ボタンを押したあとに開くメールに添付してください。
+      notice: フォーム下部の「メールを作成する」ボタンを押したあと、開いたメール画面で履歴書（PDF、Word、Excel 形式、10MB 以下）を添付し、送信してください。
   privacy:
     title: 個人情報の取り扱いについて
     body: |

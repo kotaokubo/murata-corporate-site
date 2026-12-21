@@ -26,10 +26,6 @@ import craftStep5 from '../../assets/images/business/craft-step-5.jpg';
 import craftStep6 from '../../assets/images/business/craft-step-6.jpg';
 import craftStep7 from '../../assets/images/business/craft-step-7.jpg';
 import craftStep8 from '../../assets/images/business/craft-step-8.jpg';
-import wholesaleRing from '../../assets/images/business/wholesale-ring.png';
-import wholesaleNecklace from '../../assets/images/business/wholesale-necklace.png';
-import wholesaleBracelet from '../../assets/images/business/wholesale-bracelet.png';
-import wholesaleGemstones from '../../assets/images/business/wholesale-gemstones.png';
 import repairRhodium from '../../assets/images/business/repair-rhodium.jpg';
 import repairLaser from '../../assets/images/business/repair-laser.jpg';
 import strengthDev from '../../assets/images/business/strength-dev.png';
@@ -56,14 +52,7 @@ tokyoMapEmbed.search = new URLSearchParams({ q: tokyoMapQuery, output: 'embed', 
 const shopUrl = nav.find((n) => n.label === 'オンラインショップ')?.href ?? '';
 const shopLabel = `${t.onlineShop.ctaLabel}${untranslatedSuffix(lang)}`;
 
-const wholesaleImages = [wholesaleRing, wholesaleNecklace, wholesaleBracelet, wholesaleGemstones];
 const craftImages = [craftStep1, craftStep2, craftStep3, craftStep4, craftStep5, craftStep6, craftStep7, craftStep8];
-const wholesaleAlts = [
-  i18n(lang, 'altWholesale1'),
-  i18n(lang, 'altWholesale2'),
-  i18n(lang, 'altWholesale3'),
-  i18n(lang, 'altWholesale4'),
-];
 
 const repairImages = [repairRhodium, repairLaser];
 const repairAlts = [
@@ -111,23 +100,6 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
 
       <p class="body body-pc">{t.wholesale.body}</p>
       <p class="body body-sp">{t.wholesale.sp?.body ?? t.wholesale.body}</p>
-
-      <ImageCarousel label={i18n(lang, 'wholesaleCarousel')} class="wholesale-carousel" lang={lang} slideWidthPc={520}>
-        {t.wholesale.slides.map((slide: { caption: string }, i: number) => (
-          <figure class="slide">
-            <div class="slide-img-wrap">
-              <Image
-                src={wholesaleImages[i]}
-                alt={wholesaleAlts[i]}
-                class="slide-img"
-                widths={[342, 520, 1040]}
-                sizes="(max-width: 1099px) 100vw, 520px"
-              />
-            </div>
-            <figcaption class="slide-caption">{slide.caption}</figcaption>
-          </figure>
-        ))}
-      </ImageCarousel>
     </div>
   </section>
 
@@ -372,7 +344,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   .intro {
     margin: 48px 0 0;
     font-family: var(--font-jp);
-    font-weight: 600;
+    font-weight: 500;
     font-size: 20px;
     line-height: 1.8;
     letter-spacing: 0.8px;
@@ -383,7 +355,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   /* ===== WHOLESALE ===== */
   .section-wholesale {
     background: var(--color-bg);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .section-wholesale :global(.section-heading) {
@@ -398,9 +370,6 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     display: none;
   }
 
-  .section-wholesale :global(.wholesale-carousel) {
-    margin-top: 48px;
-  }
 
   .slide {
     margin: 0;
@@ -442,7 +411,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   /* ===== CRAFT ===== */
   .section-craft {
     background: var(--color-bg-soft);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .craft-grid {
@@ -499,7 +468,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   /* ===== REPAIR ===== */
   .section-repair {
     background: var(--color-bg);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .repair-grid {
@@ -527,7 +496,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   /* ===== END TO END ===== */
   .section-e2e {
     background: var(--gradient-navy-band);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .e2e-inner {
@@ -545,7 +514,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   .e2e-title {
     margin: 0;
     font-family: var(--font-jp);
-    font-weight: 600;
+    font-weight: 500;
     font-size: 32px;
     line-height: 48px;
     letter-spacing: 2px;
@@ -571,7 +540,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   /* ===== STRENGTH ===== */
   .section-strength {
     background: var(--color-bg-soft);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .section-strength :global(.section-heading) {
@@ -617,7 +586,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   .strength-title {
     margin: 0;
     font-family: var(--font-jp);
-    font-weight: 600;
+    font-weight: 500;
     font-size: 20px;
     line-height: 28px;
     letter-spacing: 1px;
@@ -636,7 +605,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   /* ===== TOKYO ===== */
   .section-tokyo {
     background: var(--color-bg);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .tokyo-top {
@@ -781,7 +750,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   .tokyo-feature-title {
     margin: 0;
     font-family: var(--font-jp);
-    font-weight: 600;
+    font-weight: 500;
     font-size: 18px;
     color: var(--color-navy);
   }
@@ -797,7 +766,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   /* ===== ONLINE ===== */
   .section-online {
     background: var(--color-bg-soft);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .online-grid {
@@ -879,15 +848,6 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       width: min(100% - 48px, var(--sp-content-width));
     }
 
-    .section-wholesale,
-    .section-craft,
-    .section-repair,
-    .section-e2e,
-    .section-strength,
-    .section-tokyo,
-    .section-online {
-      padding: 80px 0;
-    }
 
     /* SP は、背景の白と薄い色の割り当てが PC と違う（Figma どおり） */
     .section-tokyo {
@@ -922,9 +882,6 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       display: block;
     }
 
-    .section-wholesale :global(.wholesale-carousel) {
-      margin-top: 30px;
-    }
 
     .slide {
       gap: 8px;
@@ -1034,8 +991,8 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     }
 
     .e2e-title {
-      font-size: 20px;
-      line-height: 34px;
+      font-size: 18px;
+      line-height: 1.6;
       letter-spacing: 1px;
       color: var(--color-navy);
       text-align: left;
