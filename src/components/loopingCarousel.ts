@@ -3,6 +3,7 @@ export function setupLoopingCarousel(
   track: HTMLElement,
   dots: HTMLButtonElement[],
   controls?: { previous: HTMLButtonElement; next: HTMLButtonElement },
+  options: { centered?: boolean; autoplayMs?: number } = {},
 ) {
   if (track.dataset.loopReady) return;
   const originals = Array.from(track.children) as HTMLElement[];
@@ -26,7 +27,10 @@ export function setupLoopingCarousel(
   const slides = Array.from(track.children) as HTMLElement[];
   const count = originals.length;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const position = (index: number) => slides[index].offsetLeft;
+  const position = (index: number) => {
+    const slide = slides[index];
+    return slide.offsetLeft - (options.centered ? (track.clientWidth - slide.offsetWidth) / 2 : 0);
+  };
   const realIndex = (index: number) => index % count;
   let active = 0;
   let target: number | undefined;
@@ -105,4 +109,40 @@ export function setupLoopingCarousel(
     previousWidth = track.clientWidth;
     alignOriginal();
   }).observe(track);
+
+  if (options.autoplayMs) {
+    const root = track.parentElement!;
+    let hovering = false;
+    let interacting = false;
+    let autoplayTimer = 0;
+
+    function restartAutoplay() {
+      window.clearInterval(autoplayTimer);
+      autoplayTimer = window.setInterval(() => {
+        if (motion.matches || hovering || interacting || document.hidden || !track.isConnected ||
+          !track.clientWidth || target !== undefined || root.matches(':focus-within') &&
+          !!root.querySelector(':focus-visible')) return;
+        step(1);
+      }, options.autoplayMs);
+    }
+
+    motion.addEventListener('change', restartAutoplay);
+
+    root.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') hovering = true;
+    });
+    root.addEventListener('pointerleave', () => {
+      hovering = false;
+      restartAutoplay();
+    });
+    track.addEventListener('pointerdown', () => { interacting = true; });
+    for (const event of ['pointerup', 'pointercancel'] as const) {
+      track.addEventListener(event, () => {
+        interacting = false;
+        restartAutoplay();
+      });
+    }
+    dots.forEach(dot => dot.addEventListener('click', restartAutoplay));
+    restartAutoplay();
+  }
 }

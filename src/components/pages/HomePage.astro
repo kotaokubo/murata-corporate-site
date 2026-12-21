@@ -76,84 +76,51 @@ const recruitCardLink = (label: string) => labelWithUntranslatedSuffix(label, '/
 const alternates = alternatesFor('/', Astro.site!);
 
 // HERO（Figma：PC は中央 1472×600 の画像と左右 200 幅の「のぞき」、SP は 390×420）
-// 写真は今は1枚。左右ののぞきにも同じ写真を出す（Figma のとおり）
 const heroPcImage = await getImage({ src: heroPc, widths: [960, 1472, 2000] });
 const heroSpImage = await getImage({ src: heroSp, widths: [390, 780] });
-const heroPeekImage = await getImage({ src: heroPc, width: 800 });
 
 const heroAlt = i18n(lang, 'heroAlt');
-const mobileBannerLinks = [
-  { image: aboutImg, title: page.about.title, href: companyHref },
-  { image: onlineShopImg, title: page.onlineShop.title, href: shopUrl, external: true },
+const bannerLinks = [
+  { image: aboutImg, crop: 'about', title: page.about.title, href: companyHref },
+  { image: onlineShopImg, crop: 'shop', title: page.onlineShop.title, href: shopUrl, external: true },
 ];
-const slideCount = mobileBannerLinks.length + 1;
+const slideCount = bannerLinks.length + 1;
 const slideLabel = i18n(lang, 'carouselSlide');
 ---
 <BaseLayout title={page.meta.title} description={page.meta.description} lang={lang} alternates={alternates}>
   <!-- HERO -->
   <section class="hero" aria-label={i18n(lang, "heroAria")}>
     <h1 class="visually-hidden">{i18n(lang, "companyName")}</h1>
-    <div class="hero-stage">
-      <img
-        src={heroPeekImage.src}
-        width={heroPeekImage.attributes.width}
-        height={heroPeekImage.attributes.height}
-        alt=""
-        class="hero-peek hero-peek--left"
-        loading="lazy"
-        decoding="async"
-      />
-      <picture class="hero-main">
-        <source
-          media="(min-width: 1100px)"
-          srcset={heroPcImage.srcSet.attribute}
-          sizes="min(calc(100vw - 48px), max(1120px, calc(100vw - 448px)), 1472px)"
-          width={heroPc.width}
-          height={heroPc.height}
-        />
-        <img
-          src={heroSpImage.src}
-          srcset={heroSpImage.srcSet.attribute}
-          sizes="100vw"
-          width={heroSp.width}
-          height={heroSp.height}
-          alt={heroAlt}
-          class="hero-main-img"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </picture>
-      <img
-        src={heroPeekImage.src}
-        width={heroPeekImage.attributes.width}
-        height={heroPeekImage.attributes.height}
-        alt=""
-        class="hero-peek hero-peek--right"
-        loading="lazy"
-        decoding="async"
-      />
-    </div>
-    <div class="hero-mobile" data-home-banners>
-      <div class="hero-mobile-track" data-banner-track tabindex="0" aria-label={i18n(lang, 'heroAria')}>
-        <div class="hero-mobile-slide">
+    <div class="hero-carousel" data-home-banners>
+      <div class="hero-stage" data-banner-track tabindex="0" aria-label={i18n(lang, 'heroAria')}>
+        <picture class="hero-main">
+          <source
+            media="(min-width: 1100px)"
+            srcset={heroPcImage.srcSet.attribute}
+            sizes="min(calc(100vw - 48px), max(1120px, calc(100vw - 448px)), 1472px)"
+            width={heroPc.width}
+            height={heroPc.height}
+          />
           <img
+            class="hero-main-img"
             src={heroSpImage.src}
             srcset={heroSpImage.srcSet.attribute}
             sizes="100vw"
             width={heroSp.width}
             height={heroSp.height}
             alt={heroAlt}
+            loading="eager"
+            fetchpriority="high"
             decoding="async"
           />
-        </div>
-        {mobileBannerLinks.map(({ image, title, href, external }) => (
-          <a class="hero-mobile-slide" href={href} aria-label={title} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
-            <Image src={image} alt="" widths={[420, 840, 1200]} sizes="100vw" />
+        </picture>
+        {bannerLinks.map(({ image, crop, title, href, external }) => (
+          <a class="hero-main" data-banner-crop={crop} href={href} aria-label={title} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+            <Image src={image} alt="" widths={[420, 840, 1200, 1472]} sizes="100vw" />
           </a>
         ))}
       </div>
-      <div class="hero-mobile-dots" role="group" aria-label={i18n(lang, 'carouselDots').replace('{label}', i18n(lang, 'heroAria'))}>
+      <div class="hero-dots" role="group" aria-label={i18n(lang, 'carouselDots').replace('{label}', i18n(lang, 'heroAria'))}>
         {Array.from({ length: slideCount }, (_, index) => (
           <button
             type="button"
@@ -376,7 +343,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
     const track = carousel.querySelector<HTMLElement>('[data-banner-track]');
     if (!track) return;
     const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-banner-dot]'));
-    setupLoopingCarousel(track, dots);
+    setupLoopingCarousel(track, dots, undefined, { centered: true, autoplayMs: 6000 });
   });
 </script>
 
@@ -412,31 +379,38 @@ const slideLabel = i18n(lang, 'carouselSlide');
   /* ===== HERO ===== */
   .hero {
     background: var(--color-bg);
-    padding-bottom: 32px;
+    padding-bottom: 16px;
+  }
+
+  .hero-carousel {
+    position: relative;
   }
 
   .hero-stage {
     position: relative;
     display: flex;
-    justify-content: center;
     gap: 24px;
-    overflow: hidden;
-  }
-
-  .hero-mobile {
-    display: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
   }
 
   .hero-main {
-    flex: 0 0 auto;
-    /* 画面が狭いPCでは、左右の画像を切り詰めて本文に近い幅を確保する。 */
-    width: min(100% - 48px, max(var(--content-width), 100% - 448px), 1472px);
+    flex: 0 0 min(100% - 48px, max(var(--content-width), 100% - 448px), 1472px);
+    min-width: 0;
     display: block;
     aspect-ratio: 1472 / 600;
     max-height: 600px;
+    overflow: hidden;
+    scroll-snap-align: center;
   }
 
-  .hero-main-img {
+  .hero-stage > .hero-main[inert] {
+    pointer-events: none;
+  }
+
+  .hero-main img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -444,21 +418,47 @@ const slideLabel = i18n(lang, 'carouselSlide');
     display: block;
   }
 
-  .hero-peek {
-    flex: 0 0 200px;
-    width: 200px;
-    height: auto;
-    align-self: stretch;
-    object-fit: cover;
-    object-position: center;
-    opacity: 0.6;
-    display: block;
+  a.hero-main:focus-visible,
+  .hero-stage:focus-visible {
+    outline-offset: -4px;
   }
+
+  .hero-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+  }
+
+  .hero-dots img {
+    filter: brightness(0) invert(1) drop-shadow(0 1px 2px #0009);
+  }
+
+  .hero-dots button {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .hero-dots [aria-current='true'] .hero-dot-inactive,
+  .hero-dots [aria-current='false'] .hero-dot-active {
+    display: none;
+  }
+
 
   /* ===== CONCEPT ===== */
   .concept {
     background: var(--color-bg);
-    padding: 120px 0 160px;
+    padding: 96px 0 160px;
   }
 
   .concept-grid {
@@ -482,7 +482,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
   .concept-title {
     margin: 0;
     font-family: var(--font-jp);
-    font-weight: 600;
+    font-weight: 500;
     font-size: 26px;
     line-height: 48px;
     letter-spacing: 3px;
@@ -940,67 +940,26 @@ const slideLabel = i18n(lang, 'carouselSlide');
     }
 
     .hero {
-      padding-bottom: 20px;
+      padding-bottom: 12px;
     }
 
     .hero-stage {
-      display: none;
-    }
-
-    .hero-mobile {
-      display: block;
-    }
-
-    .hero-mobile-track {
-      position: relative;
-      display: flex;
       gap: 12px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      scroll-snap-type: x mandatory;
-      overscroll-behavior-x: contain;
     }
 
-    .hero-mobile-slide {
+    .hero-main {
       flex: 0 0 100%;
-      scroll-snap-align: center;
-      height: 420px;
-      overflow: hidden;
+      height: clamp(420px, 147.7vw, 680px);
+      max-height: none;
+      aspect-ratio: auto;
     }
 
-    .hero-mobile-slide img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .hero-main img {
       object-position: 50% 26%;
     }
 
-    a.hero-mobile-slide:focus-visible,
-    .hero-mobile-track:focus-visible {
-      outline-offset: -4px;
-    }
-
-    .hero-mobile-dots {
-      display: flex;
-      justify-content: center;
-      margin-top: 4px;
-    }
-
-    .hero-mobile-dots button {
-      display: grid;
-      place-items: center;
-      width: 26px;
-      height: 26px;
-      padding: 0;
-      border: 0;
-      background: none;
-      cursor: pointer;
-    }
-
-    .hero-mobile-dots [aria-current='true'] .hero-dot-inactive,
-    .hero-mobile-dots [aria-current='false'] .hero-dot-active {
-      display: none;
+    .hero-main[data-banner-crop='about'] img {
+      object-position: 38% center;
     }
 
     .concept,
@@ -1017,7 +976,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
     }
 
     .concept {
-      padding-top: 64px;
+      padding-top: 48px;
     }
 
     .concept-grid {
@@ -1071,7 +1030,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
       display: block;
       margin: 0;
       font-family: var(--font-jp);
-      font-weight: 600;
+      font-weight: 500;
       font-size: 18px;
       line-height: 1.45;
       letter-spacing: 1.5px;
@@ -1152,7 +1111,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
       display: block;
       margin: 0;
       font-family: var(--font-jp);
-      font-weight: 600;
+      font-weight: 500;
       font-size: 18px;
       color: var(--color-navy-deep);
     }
@@ -1270,14 +1229,27 @@ const slideLabel = i18n(lang, 'carouselSlide');
     }
 
     .news-row {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 7px;
+      display: grid;
+      grid-template-columns: 62px minmax(0, 1fr);
+      align-items: start;
+      gap: 7px 12px;
       padding: 20px 6px;
     }
 
-    .news-item:first-child .news-row {
-      padding-top: 0;
+    .news-date {
+      grid-column: 1 / -1;
+      line-height: 1.5;
+    }
+
+    .news-tag {
+      min-width: 0;
+      padding: 2px 8px;
+      line-height: 1.3;
+    }
+
+    .news-title {
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .news-cta {
@@ -1336,7 +1308,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
       display: block;
       margin: 0;
       font-family: var(--font-jp);
-      font-weight: 600;
+      font-weight: 500;
       font-size: 18px;
       color: var(--color-navy-deep);
       text-align: center;
