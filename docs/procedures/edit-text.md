@@ -14,14 +14,14 @@
 | 採用情報 | `src/content/pages/recruit.yml` | A |
 | 新規お取引 | `src/content/pages/partners.yml` | A |
 | お知らせ一覧 | `src/content/pages/news.yml` | A |
-| エントリーフォーム | `src/content/pages/entry.yml` | C（大久保か、許可したデザイナーへ） |
+| エントリーフォーム | `src/content/pages/entry.yml` | 履歴書添付案内の一行は B、それ以外は C（大久保か、許可したデザイナーへ） |
 | お知らせの各記事 | `src/content/news/` の該当ファイル | A |
 | プライバシーポリシー | `src/content/legal/` | C（大久保か、許可したデザイナーへ） |
 
 英語の訳は `src/content/pages/en/`、中国語の訳は `src/content/pages/zh/` にあります。
 日本語を直したら、訳も直してください（AI に頼めます）。
 
-エントリーフォームの文言（個人情報の同意文や応募の案内）は区分 C です。直さず、大久保か、許可したデザイナー（`scripts/scope.mjs` の `C_ALLOWED`）へ頼んでください。
+エントリーフォームの履歴書添付の案内（`form.fields.resume.notice`）だけは区分 B で変更できます。個人情報の同意文、入力項目などその他の変更は区分 C として、大久保か、許可したデザイナー（`scripts/scope.mjs` の `C_ALLOWED`）へ頼んでください。
 
 ## 手順（区分 A）
 
