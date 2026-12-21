@@ -136,12 +136,18 @@ export function setupLoopingCarousel(
       restartAutoplay();
     });
     track.addEventListener('pointerdown', () => { interacting = true; });
-    for (const event of ['pointerup', 'pointercancel'] as const) {
-      track.addEventListener(event, () => {
-        interacting = false;
-        restartAutoplay();
-      });
+    function endInteraction() {
+      if (!interacting) return;
+      interacting = false;
+      restartAutoplay();
     }
+
+    window.addEventListener('pointerup', endInteraction, { capture: true });
+    window.addEventListener('pointercancel', endInteraction, { capture: true });
+    window.addEventListener('blur', () => {
+      hovering = false;
+      endInteraction();
+    });
     dots.forEach(dot => dot.addEventListener('click', restartAutoplay));
     restartAutoplay();
   }
