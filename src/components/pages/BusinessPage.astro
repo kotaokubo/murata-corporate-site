@@ -355,7 +355,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   /* ===== WHOLESALE ===== */
   .section-wholesale {
     background: var(--color-bg);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .section-wholesale :global(.section-heading) {
@@ -411,7 +411,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   /* ===== CRAFT ===== */
   .section-craft {
     background: var(--color-bg-soft);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .craft-grid {
@@ -468,7 +468,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   /* ===== REPAIR ===== */
   .section-repair {
     background: var(--color-bg);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .repair-grid {
@@ -496,7 +496,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   /* ===== END TO END ===== */
   .section-e2e {
     background: var(--gradient-navy-band);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .e2e-inner {
@@ -540,7 +540,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   /* ===== STRENGTH ===== */
   .section-strength {
     background: var(--color-bg-soft);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .section-strength :global(.section-heading) {
@@ -605,7 +605,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   /* ===== TOKYO ===== */
   .section-tokyo {
     background: var(--color-bg);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .tokyo-top {
@@ -766,7 +766,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   /* ===== ONLINE ===== */
   .section-online {
     background: var(--color-bg-soft);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .online-grid {
@@ -848,15 +848,6 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       width: min(100% - 48px, var(--sp-content-width));
     }
 
-    .section-wholesale,
-    .section-craft,
-    .section-repair,
-    .section-e2e,
-    .section-strength,
-    .section-tokyo,
-    .section-online {
-      padding: 80px 0;
-    }
 
     /* SP は、背景の白と薄い色の割り当てが PC と違う（Figma どおり） */
     .section-tokyo {

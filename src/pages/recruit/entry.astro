@@ -295,7 +295,7 @@ const heroAlt = '';
   }
 
   .lead-section {
-    padding: 160px 0 40px;
+    padding: var(--section-padding-top) 0 40px;
     background: var(--color-bg-soft);
   }
 
@@ -332,7 +332,7 @@ const heroAlt = '';
   }
 
   .form-section {
-    padding: 0 0 120px;
+    padding: 0 0 var(--section-padding-bottom);
     background: var(--color-bg-soft);
   }
 
@@ -526,7 +526,7 @@ const heroAlt = '';
 
   @media (max-width: 1099px) {
     .lead-section {
-      padding: 80px 0 24px;
+      padding: var(--section-padding-top) 0 24px;
     }
 
     .lead-title-pc {
@@ -548,10 +548,6 @@ const heroAlt = '';
     .lead-body-sp {
       display: block;
       text-align: left;
-    }
-
-    .form-section {
-      padding: 0 0 64px;
     }
 
     .form-card {

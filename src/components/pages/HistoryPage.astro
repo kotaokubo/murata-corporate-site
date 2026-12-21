@@ -117,7 +117,7 @@ const splitDate = (date: string): [string, string | undefined] => {
   /* ===== INTRO ===== */
   .intro {
     background: var(--color-bg);
-    padding: 160px 0 120px;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .intro-head {
@@ -165,7 +165,7 @@ const splitDate = (date: string): [string, string | undefined] => {
   /* ===== TIMELINE ===== */
   .timeline {
     background: var(--color-bg-soft);
-    padding: 120px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .timeline-list {
@@ -219,7 +219,7 @@ const splitDate = (date: string): [string, string | undefined] => {
   /* ===== HOUSE BRANDS ===== */
   .house-brands {
     background: var(--color-bg);
-    padding: 120px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .house-brands :global(.section-heading) {
@@ -307,9 +307,6 @@ const splitDate = (date: string): [string, string | undefined] => {
       width: min(100% - 48px, var(--sp-content-width));
     }
 
-    .intro {
-      padding: 80px 0;
-    }
 
     .intro-head {
       gap: 6px;
@@ -352,9 +349,6 @@ const splitDate = (date: string): [string, string | undefined] => {
       letter-spacing: 0;
     }
 
-    .timeline {
-      padding: 0 0 80px;
-    }
 
     .timeline-list {
       border-top: 0;
@@ -398,7 +392,7 @@ const splitDate = (date: string): [string, string | undefined] => {
 
     .house-brands {
       background: var(--color-bg);
-      padding: 80px 0;
+      padding: var(--section-padding-top) 0 var(--section-padding-bottom);
     }
 
     .house-brands :global(.section-heading) {

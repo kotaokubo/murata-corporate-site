@@ -102,7 +102,7 @@ const withSlash = (url: string) => (url.endsWith('/') ? url : `${url}/`);
 
   .news-section {
     background: var(--color-bg);
-    padding: 80px 0 160px;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .news-list {
@@ -262,7 +262,7 @@ const withSlash = (url: string) => (url.endsWith('/') ? url : `${url}/`);
     }
 
     .news-section {
-      padding: 40px 0 80px;
+      padding: var(--section-padding-top) 0 var(--section-padding-bottom);
       background: var(--color-bg-soft);
     }
 

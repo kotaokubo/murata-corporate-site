@@ -78,7 +78,7 @@ const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchT
   .contact-inner {
     width: min(100% - 32px, var(--content-width));
     margin-inline: auto;
-    padding-block: 80px;
+    padding-block: var(--section-padding-top) var(--section-padding-bottom);
   }
 
   .contact-heading {
@@ -189,7 +189,7 @@ const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchT
 
     .contact-inner {
       width: 100%;
-      padding: 80px 24px;
+      padding-inline: 24px;
       box-sizing: border-box;
       display: flex;
       flex-direction: column;

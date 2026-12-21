@@ -120,7 +120,7 @@ const heroAlt = '';
   /* ===== PHILOSOPHY ===== */
   .philosophy {
     background: var(--color-bg);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .philosophy-grid {
@@ -165,7 +165,7 @@ const heroAlt = '';
   /* ===== MESSAGE ===== */
   .message {
     background: var(--color-bg-soft);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .message-wrap {
@@ -209,7 +209,7 @@ const heroAlt = '';
   /* ===== PROFILE ===== */
   .profile {
     background: var(--color-bg);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .profile :global(.section-heading) {
@@ -272,9 +272,6 @@ const heroAlt = '';
       width: min(100% - 48px, var(--sp-content-width));
     }
 
-    .philosophy {
-      padding: 80px 0;
-    }
 
     .philosophy-grid {
       grid-template-columns: 1fr;
@@ -302,9 +299,6 @@ const heroAlt = '';
       margin-left: 0;
     }
 
-    .message {
-      padding: 80px 0;
-    }
 
     .message-wrap {
       align-items: stretch;
@@ -334,9 +328,6 @@ const heroAlt = '';
       letter-spacing: 0;
     }
 
-    .profile {
-      padding: 80px 0;
-    }
 
     .profile :global(.section-heading) {
       margin-bottom: 30px;

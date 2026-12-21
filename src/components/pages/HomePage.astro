@@ -458,7 +458,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
   /* ===== CONCEPT ===== */
   .concept {
     background: var(--color-bg);
-    padding: 96px 0 160px;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .concept-grid {
@@ -514,7 +514,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
   /* ===== OUR BUSINESS ===== */
   .our-business {
     background: var(--color-bg-soft);
-    padding: 120px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .ob-head {
@@ -551,7 +551,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
   /* ===== ABOUT ===== */
   .about {
     background: var(--color-bg);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .about-grid {
@@ -626,7 +626,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
     flex-direction: column;
     justify-content: center;
     gap: 30px;
-    padding: 120px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .recruit-lead {
@@ -650,7 +650,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 120px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .recruit-cards {
@@ -692,7 +692,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
 
   /* ===== NEWS ===== */
   .news {
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
     background: var(--color-bg-soft);
   }
 
@@ -779,7 +779,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
   /* ===== ONLINE SHOP ===== */
   .online-shop {
     background: var(--color-bg);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .online-grid {
@@ -854,7 +854,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
 
   /* ===== INSTAGRAM ===== */
   .instagram {
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
     background: var(--color-bg-soft);
   }
 
@@ -919,7 +919,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
   /* ===== FAQ ===== */
   .faq {
     background: var(--color-bg);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
     scroll-margin-top: var(--header-height-pc);
   }
 
@@ -949,7 +949,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
 
     .hero-main {
       flex: 0 0 100%;
-      height: clamp(420px, 147.7vw, 680px);
+      height: clamp(420px, 128.2vw, 600px);
       max-height: none;
       aspect-ratio: auto;
     }
@@ -962,22 +962,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
       object-position: 38% center;
     }
 
-    .concept,
-    .about,
-    .news,
-    .online-shop,
-    .instagram,
-    .faq {
-      padding: 80px 0;
-    }
 
-    .our-business {
-      padding: 80px 0;
-    }
-
-    .concept {
-      padding-top: 48px;
-    }
 
     .concept-grid {
       grid-template-columns: 1fr;
@@ -1175,7 +1160,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
 
     .recruit {
       background: var(--gradient-navy-sp);
-      padding: 80px 0;
+      padding: var(--section-padding-top) 0 var(--section-padding-bottom);
     }
 
     .recruit-grid {
@@ -1365,10 +1350,5 @@ const slideLabel = i18n(lang, 'carouselSlide');
       grid-template-columns: minmax(280px, 42%) 1fr;
       gap: 48px;
     }
-
-    .recruit-right {
-      padding: 80px 0;
-    }
-
   }
 </style>
