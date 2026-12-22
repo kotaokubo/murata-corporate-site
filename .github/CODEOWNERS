@@ -15,7 +15,8 @@
 /src/layouts/
 /src/styles/
 
-# 区分 B の場所にあっても、個人情報や公開設定に関わるものは区分 C（scripts/scope.mjs の SENSITIVE と揃える）
+# 個人情報や公開設定に関わるファイルはコードオーナーの対象。
+# CODEOWNERS は差分を判定できない。混在ファイルの CSS・履歴書添付案内のみの変更は scope で区分 B と判定する。
 /src/pages/privacy.astro          @kotaokubo
 /src/pages/recruit/entry.astro    @kotaokubo
 /src/content/pages/entry.yml      @kotaokubo
