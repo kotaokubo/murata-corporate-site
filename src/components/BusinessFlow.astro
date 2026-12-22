@@ -33,8 +33,12 @@ const stepIcons = [iconGlobe, iconStar, iconSearch, iconPackage, iconWrench];
   {steps.map((step, i) => (
     <li class="ob-step-sp">
       <span class="ob-timeline" aria-hidden="true">
+        {i === 0 && (
+          <svg class="ob-curve" viewBox="0 0 40 308" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M4 0 C44 102.667 44 205.333 4 308" vector-effect="non-scaling-stroke" />
+          </svg>
+        )}
         <span class="ob-dot" />
-        {i < steps.length - 1 && <span class="ob-line" />}
       </span>
       <div class="ob-step-sp-text">
         <span class="ob-en">{step.en}</span>
@@ -132,8 +136,9 @@ const stepIcons = [iconGlobe, iconStar, iconSearch, iconPackage, iconWrench];
     }
 
     .ob-flow-sp {
-      display: flex;
-      flex-direction: column;
+      position: relative;
+      display: grid;
+      grid-auto-rows: minmax(77px, 1fr);
       list-style: none;
       margin: 0;
       padding: 8px 20px 8px 30px;
@@ -142,8 +147,17 @@ const stepIcons = [iconGlobe, iconStar, iconSearch, iconPackage, iconWrench];
 
     .ob-step-sp {
       display: flex;
-      gap: 30px;
+      gap: 24px;
       min-height: 77px;
+    }
+
+    .ob-step-sp:nth-child(2),
+    .ob-step-sp:nth-child(4) {
+      padding-inline-start: 22.5px;
+    }
+
+    .ob-step-sp:nth-child(3) {
+      padding-inline-start: 30px;
     }
 
     .ob-timeline {
@@ -152,9 +166,11 @@ const stepIcons = [iconGlobe, iconStar, iconSearch, iconPackage, iconWrench];
       align-items: center;
       width: 8px;
       padding-top: 6px;
+      flex-shrink: 0;
     }
 
     .ob-dot {
+      position: relative;
       width: 8px;
       height: 8px;
       border-radius: 50%;
@@ -162,11 +178,17 @@ const stepIcons = [iconGlobe, iconStar, iconSearch, iconPackage, iconWrench];
       flex: 0 0 8px;
     }
 
-    .ob-line {
-      width: 1px;
-      flex: 1;
-      background: var(--color-gold);
-      margin-top: 4px;
+    .ob-curve {
+      position: absolute;
+      top: 18px;
+      left: 30px;
+      width: 40px;
+      height: calc(80% - 12.8px);
+      overflow: visible;
+      fill: none;
+      stroke: var(--color-gold);
+      stroke-width: 1;
+      opacity: 0.7;
     }
 
     .ob-step-sp-text {
@@ -182,7 +204,8 @@ const stepIcons = [iconGlobe, iconStar, iconSearch, iconPackage, iconWrench];
     }
 
     .ob-ja {
-      font-size: 16px;
+      font-size: 15px;
+      font-weight: 500;
       text-align: left;
     }
   }

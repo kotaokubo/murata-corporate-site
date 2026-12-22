@@ -200,7 +200,7 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
   /* ===== INTRO ===== */
   .intro {
     background: var(--color-bg);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .intro-inner {
@@ -214,7 +214,7 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
   .intro-title {
     margin: 0;
     font-family: var(--font-jp);
-    font-weight: 600;
+    font-weight: 500;
     font-size: 24px;
     line-height: 44px;
     letter-spacing: 1.5px;
@@ -258,7 +258,7 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
   /* ===== REASONS ===== */
   .reasons {
     background: var(--color-bg-soft);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .reasons-head {
@@ -321,7 +321,7 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
   .reason-title {
     margin: 0;
     font-family: var(--font-jp);
-    font-weight: 600;
+    font-weight: 500;
     font-size: 18px;
     line-height: 1.4;
     color: var(--color-navy);
@@ -344,7 +344,7 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
   /* ===== CONSULTATIONS ===== */
   .consultations {
     background: var(--color-bg);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .consult-head {
@@ -387,7 +387,7 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
   .consult-title {
     margin: 0;
     font-family: var(--font-jp);
-    font-weight: 600;
+    font-weight: 500;
     font-size: 20px;
     line-height: 1.4;
     color: var(--color-navy);
@@ -428,7 +428,7 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
   /* ===== FLOW ===== */
   .flow {
     background: var(--color-bg-soft);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .flow-head {
@@ -490,7 +490,7 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
   .flow-step-title {
     margin: 0;
     font-family: var(--font-jp);
-    font-weight: 600;
+    font-weight: 500;
     font-size: 18px;
     line-height: 30px;
     letter-spacing: 2px;
@@ -509,7 +509,7 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
   /* ===== FAQ ===== */
   .faq {
     background: var(--color-bg);
-    padding: 160px 0;
+    padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .faq-list {
@@ -527,9 +527,6 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
       display: none;
     }
 
-    .intro {
-      padding: 80px 0 60px;
-    }
 
     .intro-inner {
       align-items: stretch;
@@ -548,7 +545,7 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
     }
 
     .intro-title {
-      font-size: 20px;
+      font-size: 18px;
       line-height: 1.6;
       letter-spacing: 1px;
     }
@@ -577,7 +574,7 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
 
     .reasons {
       background: var(--color-bg-soft);
-      padding: 80px 0;
+      padding: var(--section-padding-top) 0 var(--section-padding-bottom);
     }
 
     .reasons-head {
@@ -611,8 +608,8 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
       display: block;
       margin: 0;
       font-family: var(--font-jp);
-      font-weight: 600;
-      font-size: 20px;
+      font-weight: 500;
+      font-size: 18px;
       letter-spacing: 2px;
       color: var(--color-navy);
     }
@@ -637,12 +634,9 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
     }
 
     .reason-title {
-      font-size: 20px;
+      font-size: 18px;
     }
 
-    .consultations {
-      padding: 80px 0;
-    }
 
     .consult-head {
       margin-bottom: 30px;
@@ -680,7 +674,7 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
 
     .flow {
       background: var(--color-bg-soft);
-      padding: 80px 0;
+      padding: var(--section-padding-top) 0 var(--section-padding-bottom);
     }
 
     .flow-head {
@@ -704,7 +698,7 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
 
     .faq {
       background: var(--color-bg);
-      padding: 80px 0;
+      padding: var(--section-padding-top) 0 var(--section-padding-bottom);
     }
 
     .faq-list {

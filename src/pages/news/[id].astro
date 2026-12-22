@@ -34,4 +34,7 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10).replace(/-/g, '.');
   .meta { display: flex; gap: var(--space-3); color: var(--color-muted); font-size: 0.85rem; }
   .cat { color: var(--color-gold); }
   h1 { font-weight: 500; font-size: 1.5rem; }
+  @media (max-width: 1099px) {
+    h1 { font-size: 20px; }
+  }
 </style>
