@@ -142,18 +142,16 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
           <p class="body repair-services">{t.repair.sp?.services}</p>
         </div>
       </div>
-      <ImageCarousel label={i18n(lang, 'repairCarousel')} class="repair-carousel" lang={lang} slideWidthPc={520}>
+      <ImageCarousel label={i18n(lang, 'repairCarousel')} class="repair-carousel" lang={lang}>
         {repairSlidesPc.map((slide: { caption: string }, i: number) => (
           <figure class="slide">
-            <div class="slide-img-wrap">
-              <Image
-                src={repairImages[i]}
-                alt={repairAlts[i]}
-                class="slide-img"
-                widths={[342, 520, 1040]}
-                sizes="(max-width: 1099px) 100vw, 520px"
-              />
-            </div>
+            <Image
+              src={repairImages[i]}
+              alt={repairAlts[i]}
+              class="repair-image"
+              widths={[342, 600, 1000]}
+              sizes="(max-width: 648px) calc(100vw - 48px), 600px"
+            />
             <figcaption class="slide-caption">
               <span class="caption-pc">{slide.caption}</span>
               <span class="caption-sp">{repairSlidesSp[i]?.caption ?? slide.caption}</span>
@@ -379,21 +377,6 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     padding-bottom: 16px;
   }
 
-  .slide-img-wrap {
-    width: 100%;
-    aspect-ratio: 520 / 360;
-    overflow: hidden;
-    border-radius: 12px 12px 0 0;
-    background: var(--color-bg-soft);
-  }
-
-  .slide-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
   .slide-caption {
     margin: 0;
     padding: 0 16px;
@@ -414,14 +397,16 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
-  .craft-grid {
+  .craft-grid,
+  .repair-grid {
     display: grid;
     grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
     align-items: center;
     gap: 48px;
   }
 
-  .craft-image {
+  .craft-image,
+  .repair-image {
     display: block;
     width: 100%;
     height: auto;
@@ -471,13 +456,6 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
-  .repair-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 480px) minmax(0, 590px);
-    gap: 50px;
-    align-items: center;
-  }
-
   .repair-copy {
     display: flex;
     flex-direction: column;
@@ -487,10 +465,6 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   .repair-body-sp,
   .repair-closing-sp {
     display: none;
-  }
-
-  :global(.repair-carousel) .slide-img-wrap {
-    border-radius: 12px 12px 0 0;
   }
 
   /* ===== END TO END ===== */
@@ -888,8 +862,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       padding-bottom: 23px;
     }
 
-    .slide-img-wrap {
-      aspect-ratio: 342 / 220;
+    .repair-image {
       border-radius: 8px 8px 0 0;
     }
 
@@ -899,7 +872,8 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       line-height: 23px;
     }
 
-    .craft-grid {
+    .craft-grid,
+    .repair-grid {
       grid-template-columns: 1fr;
       gap: 30px;
     }
@@ -924,11 +898,6 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       font-size: 14px;
       line-height: 23px;
       letter-spacing: 0;
-    }
-
-    .repair-grid {
-      grid-template-columns: 1fr;
-      gap: 30px;
     }
 
     .repair-body-pc {
@@ -1178,10 +1147,6 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   @media (min-width: 1100px) and (max-width: 1366px) {
     .inner {
       width: min(100% - 80px, var(--content-width));
-    }
-
-    .repair-grid {
-      gap: 40px;
     }
 
     .tokyo-top,
