@@ -1,9 +1,9 @@
 ---
-import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../PageHero.astro';
 import SectionHeading from '../SectionHeading.astro';
+import NumberedFeatures from '../NumberedFeatures.astro';
 import CtaButton from '../CtaButton.astro';
 import FaqItem from '../FaqItem.astro';
 import {
@@ -11,14 +11,9 @@ import {
   alternatesFor,
   hrefForLang,
   pageEntryId,
-  t as i18n,
 } from '../../lib/i18n';
 
 import heroImg from '../../assets/images/partners/hero.png';
-import reason01 from '../../assets/images/partners/reason-01.jpg';
-import reason02 from '../../assets/images/partners/reason-02.jpg';
-import reason03 from '../../assets/images/partners/reason-03.jpg';
-import reason04 from '../../assets/images/partners/reason-04.jpg';
 
 interface Props {
   lang?: Lang;
@@ -30,13 +25,6 @@ if (!entry) throw new Error(`src/content/pages/${pageEntryId('partners', lang)}.
 const t = entry.data;
 const alternates = alternatesFor('/partners/', Astro.site!);
 const businessHref = hrefForLang('/business/', lang);
-
-const reasonImages = [
-  { src: reason01, alt: i18n(lang, 'altReason1') },
-  { src: reason02, alt: i18n(lang, 'altReason2') },
-  { src: reason03, alt: i18n(lang, 'altReason3') },
-  { src: reason04, alt: i18n(lang, 'altReason4') },
-];
 
 const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
 ---
@@ -57,7 +45,7 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
       <p class="intro-body intro-body-pc">{t.intro.body}</p>
       <p class="intro-body intro-body-sp">{t.intro.sp?.body ?? t.intro.body}</p>
       <div class="intro-actions">
-        <CtaButton href={businessHref} label={t.intro.ctaBusiness} class="intro-cta-outline intro-cta-business" />
+        <CtaButton href={businessHref} label={t.intro.ctaBusiness} />
         <CtaButton href="#contact" label={t.intro.ctaContact} variant="fill" class="intro-cta-contact" />
       </div>
     </div>
@@ -66,39 +54,10 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
   <hr class="section-rule" />
 
   <!-- REASONS -->
-  <section class="reasons">
+  <section class="reasons" id="reasons">
     <div class="inner">
-      <div class="reasons-head">
-        <SectionHeading
-          eyebrow={t.reasons.eyebrow}
-          title={t.reasons.title}
-          align="center"
-          titleClass="reasons-title-pc"
-        />
-        <p class="reasons-eyebrow-sp">{t.reasons.sp?.eyebrow ?? t.reasons.eyebrow}</p>
-        <span class="reasons-line-sp" aria-hidden="true"></span>
-        <h2 class="reasons-title-sp">{t.reasons.sp?.title ?? t.reasons.title}</h2>
-      </div>
-      <ul class="reasons-grid">
-        {t.reasons.items.map((item, i) => (
-          <li class="reason-card">
-            <Image
-              src={reasonImages[i].src}
-              alt={reasonImages[i].alt}
-              class="reason-img"
-              width={496}
-              height={200}
-            />
-            <div class="reason-heading">
-              <span class="reason-num">{item.number}</span>
-              <h3 class="reason-title reason-title-pc">{item.title}</h3>
-              <h3 class="reason-title reason-title-sp">{item.sp?.title ?? item.title}</h3>
-            </div>
-            <p class="reason-body reason-body-pc">{item.body}</p>
-            <p class="reason-body reason-body-sp">{item.sp?.body ?? item.body}</p>
-          </li>
-        ))}
-      </ul>
+      <SectionHeading eyebrow={t.reasons.eyebrow} title={t.reasons.title} />
+      <NumberedFeatures items={t.reasons.items} />
     </div>
   </section>
 
@@ -107,9 +66,7 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
   <!-- CONSULTATIONS -->
   <section class="consultations">
     <div class="inner">
-      <div class="consult-head">
-        <SectionHeading eyebrow={t.consultations.eyebrow} title={t.consultations.title} align="center" />
-      </div>
+      <SectionHeading eyebrow={t.consultations.eyebrow} title={t.consultations.title} />
       <ul class="consult-grid">
         {t.consultations.items.map((item) => (
           <li class="consult-card">
@@ -139,7 +96,7 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
     </div>
   </section>
 
-  <hr class="section-rule section-rule-soft" />
+  <hr class="section-rule" />
 
   <!-- FLOW -->
   <section class="flow">
@@ -168,7 +125,7 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
   {faqVisible.length > 0 && (
   <section class="faq">
     <div class="inner">
-      <SectionHeading eyebrow={t.faq.eyebrow} title={t.faq.title} align="center" />
+      <SectionHeading eyebrow={t.faq.eyebrow} title={t.faq.title} />
       <div class="faq-list">
         {faqVisible.map((item, i) => (
           <FaqItem question={item.question} answer={item.answer} open={i === 0} />
@@ -186,15 +143,10 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
   }
 
   .section-rule {
-    display: block;
     border: 0;
     margin: 0;
     height: 1px;
-    background: var(--color-navy-12);
-  }
-
-  .section-rule-soft {
-    display: none;
+    background: var(--color-line);
   }
 
   /* ===== INTRO ===== */
@@ -206,16 +158,15 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
   .intro-inner {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     gap: 24px;
-    text-align: center;
   }
 
   .intro-title {
     margin: 0;
     font-family: var(--font-jp);
-    font-weight: 500;
-    font-size: 24px;
+    font-weight: var(--section-title-weight, 500);
+    font-size: var(--section-title-size, 24px);
     line-height: 44px;
     letter-spacing: 1.5px;
     color: var(--color-navy);
@@ -229,12 +180,11 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
 
   .intro-body {
     margin: 0;
-    max-width: 1120px;
     font-family: var(--font-jp);
     font-weight: 400;
     font-size: 16px;
     line-height: 32px;
-    letter-spacing: 0.8px;
+    letter-spacing: 1.2px;
     color: var(--color-ink);
     white-space: pre-line;
   }
@@ -242,113 +192,27 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
   .intro-actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 24px;
     margin-top: 16px;
   }
 
-  .intro-actions :global(.intro-cta-outline) {
-    border-radius: 4px;
-    font-weight: 600;
-    font-size: 15px;
-    letter-spacing: 1.2px;
-    padding: 16px 36px;
-  }
-
   /* ===== REASONS ===== */
   .reasons {
+    scroll-margin-top: var(--header-height-pc);
     background: var(--color-bg-soft);
     padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
-  .reasons-head {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 64px;
-    text-align: center;
-  }
-
-  .reasons-eyebrow-sp,
-  .reasons-line-sp,
-  .reasons-title-sp {
-    display: none;
-  }
-
-  .reasons-grid {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
-  }
-
-  .reason-card {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding: 24px;
-    background: var(--color-white);
-    border: 1px solid var(--color-navy-12);
-    border-radius: 8px;
-  }
-
-  .reason-img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 496 / 200;
-    object-fit: cover;
-    border-radius: 4px;
-    display: block;
-  }
-
-  .reason-heading {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .reason-num {
-    font-family: var(--font-en-serif);
-    font-weight: 600;
-    font-size: 20px;
-    color: var(--color-gold);
-    line-height: 1.2;
-  }
-
-  .reason-title {
-    margin: 0;
-    font-family: var(--font-jp);
-    font-weight: 500;
-    font-size: 18px;
-    line-height: 1.4;
-    color: var(--color-navy);
-  }
-
-  .reason-title-sp,
-  .reason-body-sp {
-    display: none;
-  }
-
-  .reason-body {
-    margin: 0;
-    font-family: var(--font-jp);
-    font-size: 14px;
-    line-height: 24px;
-    color: var(--color-ink);
-    white-space: pre-line;
+  .reasons :global(.section-heading),
+  .consultations :global(.section-heading),
+  .flow-head {
+    margin-bottom: 56px;
   }
 
   /* ===== CONSULTATIONS ===== */
   .consultations {
     background: var(--color-bg);
     padding: var(--section-padding-top) 0 var(--section-padding-bottom);
-  }
-
-  .consult-head {
-    margin-bottom: 64px;
   }
 
   .consult-grid {
@@ -435,7 +299,6 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
     display: flex;
     flex-direction: column;
     gap: 16px;
-    margin-bottom: 72px;
   }
 
   .flow-lead {
@@ -513,8 +376,7 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
   }
 
   .faq-list {
-    width: min(100%, 920px);
-    margin: 48px auto 0;
+    margin: 56px 0 0;
   }
 
   /* ===== SP ===== */
@@ -527,11 +389,8 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
       display: none;
     }
 
-
     .intro-inner {
       align-items: stretch;
-      gap: 30px;
-      text-align: left;
     }
 
     .intro-title-pc,
@@ -545,7 +404,9 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
     }
 
     .intro-title {
-      font-size: 18px;
+      font-size: var(--section-title-size, 18px);
+      word-break: auto-phrase;
+      text-wrap: balance;
       line-height: 1.6;
       letter-spacing: 1px;
     }
@@ -572,79 +433,20 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
       order: -1;
     }
 
-    .reasons {
-      background: var(--color-bg-soft);
-      padding: var(--section-padding-top) 0 var(--section-padding-bottom);
-    }
-
-    .reasons-head {
-      gap: 6px;
-      margin-bottom: 30px;
-    }
-
-    .reasons-head :global(.section-heading) {
-      display: none;
-    }
-
-    .reasons-eyebrow-sp {
-      display: block;
-      margin: 0;
-      font-family: var(--font-en-serif);
-      font-weight: 600;
-      font-size: 18px;
-      letter-spacing: 3.84px;
-      color: var(--color-gold);
-    }
-
-    .reasons-line-sp {
-      display: block;
-      width: 24px;
-      height: 1px;
-      background: var(--color-gold);
-      margin: 0 auto 8px;
-    }
-
-    .reasons-title-sp {
-      display: block;
-      margin: 0;
-      font-family: var(--font-jp);
-      font-weight: 500;
-      font-size: 18px;
-      letter-spacing: 2px;
-      color: var(--color-navy);
-    }
-
-    .reasons-grid {
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    .reason-img {
-      aspect-ratio: 294 / 200;
-    }
-
-    .reason-title-pc,
-    .reason-body-pc {
-      display: none;
-    }
-
-    .reason-title-sp,
-    .reason-body-sp {
-      display: block;
-    }
-
-    .reason-title {
-      font-size: 18px;
-    }
-
-
-    .consult-head {
+    .reasons :global(.section-heading),
+    .consultations :global(.section-heading),
+    .flow-head {
       margin-bottom: 30px;
     }
 
     .consult-grid {
       grid-template-columns: 1fr;
       gap: 20px;
+    }
+
+    .consult-card {
+      padding: 22px 18px;
+      gap: 12px;
     }
 
     .consult-en-pc,
@@ -665,26 +467,16 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
 
     .consult-title-sp {
       display: block;
-      font-size: 18px;
+      font-size: 16px;
     }
 
     .consult-bullets-sp {
       flex-direction: column;
     }
 
-    .flow {
-      background: var(--color-bg-soft);
-      padding: var(--section-padding-top) 0 var(--section-padding-bottom);
-    }
-
-    .flow-head {
-      align-items: center;
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
     .flow-lead {
-      display: none;
+      font-size: 14px;
+      line-height: 1.7;
     }
 
     .flow-step {
@@ -696,13 +488,20 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
       line-height: 24px;
     }
 
-    .faq {
-      background: var(--color-bg);
-      padding: var(--section-padding-top) 0 var(--section-padding-bottom);
-    }
-
     .faq-list {
       margin-top: 30px;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .inner {
+      width: calc(100% - 48px);
+    }
+  }
+
+  @media (min-width: 1100px) and (max-width: 1366px) {
+    .inner {
+      width: min(100% - 80px, var(--content-width));
     }
   }
 </style>
