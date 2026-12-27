@@ -1,0 +1,129 @@
+---
+interface Props {
+  items: {
+    number?: string;
+    title: string;
+    body: string;
+    sp?: { title?: string; body?: string };
+  }[];
+}
+const { items } = Astro.props;
+---
+<ul class="strength-grid">
+  {items.map((item, index) => (
+    <li class="strength-card">
+      <h3 class="strength-title">
+        <span class="strength-index" aria-hidden="true">{item.number ?? String(index + 1).padStart(2, '0')}</span>
+        {item.sp?.title && item.sp.title !== item.title ? (
+          <>
+            <span class="desktop">{item.title}</span>
+            <span class="mobile">{item.sp.title}</span>
+          </>
+        ) : item.title}
+      </h3>
+      <p class="strength-body">
+        {item.sp?.body && item.sp.body !== item.body ? (
+          <>
+            <span class="desktop">{item.body}</span>
+            <span class="mobile">{item.sp.body}</span>
+          </>
+        ) : item.body}
+      </p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .strength-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .strength-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    padding: 32px;
+    overflow-wrap: anywhere;
+  }
+
+  .strength-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 16px;
+    font-family: var(--font-jp);
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+    color: var(--color-navy);
+  }
+
+  .strength-index {
+    flex: none;
+    font-family: var(--font-en-serif);
+    font-size: 26px;
+    line-height: 1;
+    color: var(--color-gold);
+  }
+
+  .strength-body {
+    margin: 0;
+    font-family: var(--font-jp);
+    font-size: 16px;
+    line-height: 27.65px;
+    letter-spacing: 0.614px;
+    color: var(--color-ink);
+  }
+
+  .mobile {
+    display: none;
+  }
+
+  @media (max-width: 1099px) {
+    .desktop {
+      display: none;
+    }
+
+    .mobile {
+      display: inline;
+    }
+
+    .strength-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .strength-card {
+      padding: 22px 18px;
+    }
+
+    .strength-title {
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 16px;
+      letter-spacing: 0.4px;
+    }
+
+    .strength-index {
+      font-size: 24px;
+    }
+
+    .strength-body {
+      font-size: 14px;
+      line-height: 23px;
+      letter-spacing: 0;
+    }
+  }
+
+  @media (min-width: 900px) and (max-width: 1099px) {
+    .strength-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

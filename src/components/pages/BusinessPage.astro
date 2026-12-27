@@ -4,6 +4,7 @@ import { getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../PageHero.astro';
 import SectionHeading from '../SectionHeading.astro';
+import NumberedFeatures from '../NumberedFeatures.astro';
 import BusinessFlow from '../BusinessFlow.astro';
 import CtaButton from '../CtaButton.astro';
 import ImageCarousel from '../ImageCarousel.astro';
@@ -28,10 +29,6 @@ import craftStep7 from '../../assets/images/business/craft-step-7.jpg';
 import craftStep8 from '../../assets/images/business/craft-step-8.jpg';
 import repairRhodium from '../../assets/images/business/repair-rhodium.jpg';
 import repairLaser from '../../assets/images/business/repair-laser.jpg';
-import strengthDev from '../../assets/images/business/strength-dev.png';
-import strengthNetwork from '../../assets/images/business/strength-network.png';
-import strengthAtelier from '../../assets/images/business/strength-atelier.png';
-import strengthFresh from '../../assets/images/business/strength-fresh.png';
 import tokyoInterior from '../../assets/images/business/tokyo-interior.png';
 import tokyoExterior from '../../assets/images/business/tokyo-exterior.png';
 import onlineShopImg from '../../assets/images/business/online-shop.jpg';
@@ -58,14 +55,6 @@ const repairImages = [repairRhodium, repairLaser];
 const repairAlts = [
   i18n(lang, 'altRepair1'),
   i18n(lang, 'altRepair2'),
-];
-
-const strengthImages = [strengthDev, strengthNetwork, strengthAtelier, strengthFresh];
-const strengthAlts = [
-  i18n(lang, 'altStrength1'),
-  i18n(lang, 'altStrength2'),
-  i18n(lang, 'altStrength3'),
-  i18n(lang, 'altStrength4'),
 ];
 
 const tokyoGallery = [
@@ -104,7 +93,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   </section>
 
   <!-- CRAFT -->
-  <section class="section-craft">
+  <section class="section-craft" id="craft">
     <div class="inner craft-grid">
       <div class="craft-copy">
         <SectionHeading eyebrow={t.craft.eyebrow} title={t.craft.title} />
@@ -132,7 +121,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   </section>
 
   <!-- REPAIR -->
-  <section class="section-repair">
+  <section class="section-repair" id="repair">
     <div class="inner repair-grid">
       <div class="repair-copy">
         <SectionHeading eyebrow={t.repair.eyebrow} title={t.repair.title} />
@@ -142,18 +131,16 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
           <p class="body repair-services">{t.repair.sp?.services}</p>
         </div>
       </div>
-      <ImageCarousel label={i18n(lang, 'repairCarousel')} class="repair-carousel" lang={lang} slideWidthPc={520}>
+      <ImageCarousel label={i18n(lang, 'repairCarousel')} class="repair-carousel" lang={lang}>
         {repairSlidesPc.map((slide: { caption: string }, i: number) => (
           <figure class="slide">
-            <div class="slide-img-wrap">
-              <Image
-                src={repairImages[i]}
-                alt={repairAlts[i]}
-                class="slide-img"
-                widths={[342, 520, 1040]}
-                sizes="(max-width: 1099px) 100vw, 520px"
-              />
-            </div>
+            <Image
+              src={repairImages[i]}
+              alt={repairAlts[i]}
+              class="repair-image"
+              widths={[342, 600, 1000]}
+              sizes="(max-width: 648px) calc(100vw - 48px), 600px"
+            />
             <figcaption class="slide-caption">
               <span class="caption-pc">{slide.caption}</span>
               <span class="caption-sp">{repairSlidesSp[i]?.caption ?? slide.caption}</span>
@@ -185,42 +172,21 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   <div class="divider" aria-hidden="true"><span></span></div>
 
   <!-- STRENGTH -->
-  <section class="section-strength">
+  <section class="section-strength" id="strength">
     <div class="inner">
       <SectionHeading eyebrow={t.strength.eyebrow} title={t.strength.title} />
-      <ul class="strength-grid">
-        {t.strength.cards.map((card: { title: string; body: string }, i: number) => (
-          <li class="strength-card">
-            <div class="strength-img-wrap">
-              <Image
-                src={strengthImages[i]}
-                alt={strengthAlts[i]}
-                class="strength-img"
-                widths={[342, 540, 1080]}
-                sizes="(max-width: 1099px) 100vw, 540px"
-              />
-            </div>
-            <div class="strength-text">
-              <h3 class="strength-title">{card.title}</h3>
-              <p class="strength-body">{card.body}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <NumberedFeatures items={t.strength.cards} />
     </div>
   </section>
 
   <!-- TOKYO -->
-  <section class="section-tokyo">
+  <section class="section-tokyo" id="tokyo">
     <div class="inner">
       <div class="tokyo-top">
         <div class="tokyo-copy">
           <SectionHeading eyebrow={t.tokyo.eyebrow} title={t.tokyo.title} />
           <div class="tokyo-address">
-            <div class="tokyo-group">
-              <p class="tokyo-company">{t.tokyo.company}</p>
-              <p class="tokyo-branch">{t.tokyo.branch}</p>
-            </div>
+            <p class="tokyo-company">{t.tokyo.company}{lang === 'en' ? ' ' : '　'}<span class="tokyo-branch">{t.tokyo.branch}</span></p>
             <div class="tokyo-group">
             {lang !== 'en' ? (
               <>
@@ -244,19 +210,18 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
         <div class="tokyo-map">
           <iframe
             class="tokyo-map-frame"
+            inert
+            tabindex="-1"
             src={tokyoMapEmbed.href}
             title={`${t.tokyo.title} – Google Maps`}
             loading="lazy"
             referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
           ></iframe>
-          <a class="tokyo-map-link" href={t.tokyo.mapHref} target="_blank" rel="noopener" aria-label={i18n(lang, 'tokyoMapAria')}>
-            {t.tokyo.mapLabel}
-          </a>
+          <a class="tokyo-map-link" href={t.tokyo.mapHref} target="_blank" rel="noopener" aria-label={i18n(lang, 'tokyoMapAria')}></a>
         </div>
       </div>
 
-      <div class="tokyo-bottom">
+      <div class="tokyo-bottom" id="gallery">
         <div class="tokyo-gallery-block">
           <p class="tokyo-gallery-label tokyo-gallery-label-sp">{t.tokyo.galleryLabel}</p>
           <ImageCarousel label={i18n(lang, 'tokyoGalleryCarousel')} class="tokyo-carousel" lang={lang}>
@@ -370,28 +335,12 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     display: none;
   }
 
-
   .slide {
     margin: 0;
     display: flex;
     flex-direction: column;
     gap: 12px;
     padding-bottom: 16px;
-  }
-
-  .slide-img-wrap {
-    width: 100%;
-    aspect-ratio: 520 / 360;
-    overflow: hidden;
-    border-radius: 12px 12px 0 0;
-    background: var(--color-bg-soft);
-  }
-
-  .slide-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
   }
 
   .slide-caption {
@@ -414,14 +363,16 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
-  .craft-grid {
+  .craft-grid,
+  .repair-grid {
     display: grid;
     grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
     align-items: center;
     gap: 48px;
   }
 
-  .craft-image {
+  .craft-image,
+  .repair-image {
     display: block;
     width: 100%;
     height: auto;
@@ -471,13 +422,6 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
-  .repair-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 480px) minmax(0, 590px);
-    gap: 50px;
-    align-items: center;
-  }
-
   .repair-copy {
     display: flex;
     flex-direction: column;
@@ -487,10 +431,6 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   .repair-body-sp,
   .repair-closing-sp {
     display: none;
-  }
-
-  :global(.repair-carousel) .slide-img-wrap {
-    border-radius: 12px 12px 0 0;
   }
 
   /* ===== END TO END ===== */
@@ -538,68 +478,21 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   }
 
   /* ===== STRENGTH ===== */
+  .section-strength,
+  .section-repair,
+  .section-tokyo,
+  .section-craft,
+  .tokyo-bottom {
+    scroll-margin-top: var(--header-height-pc);
+  }
+
   .section-strength {
     background: var(--color-bg-soft);
     padding: var(--section-padding-top) 0 var(--section-padding-bottom);
   }
 
   .section-strength :global(.section-heading) {
-    margin-bottom: 80px;
-  }
-
-  .strength-grid {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px;
-  }
-
-  .strength-card {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .strength-img-wrap {
-    width: 100%;
-    aspect-ratio: 540 / 180;
-    overflow: hidden;
-    background: #ebe8e3;
-    border: 1px solid rgba(209, 204, 196, 0.5);
-  }
-
-  .strength-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .strength-text {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .strength-title {
-    margin: 0;
-    font-family: var(--font-jp);
-    font-weight: 500;
-    font-size: 20px;
-    line-height: 28px;
-    letter-spacing: 1px;
-    color: var(--color-navy);
-  }
-
-  .strength-body {
-    margin: 0;
-    font-family: var(--font-jp);
-    font-size: 16px;
-    line-height: 27.65px;
-    letter-spacing: 0.614px;
-    color: var(--color-ink);
+    margin-bottom: 56px;
   }
 
   /* ===== TOKYO ===== */
@@ -635,24 +528,24 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   }
 
   .tokyo-company,
-  .tokyo-branch,
   .tokyo-line,
   .tokyo-tel {
     margin: 0;
     font-family: var(--font-jp);
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.7;
     color: var(--color-ink);
   }
 
   .tokyo-company {
+    margin-bottom: 12px;
     font-weight: 600;
+    font-size: 18px;
     color: var(--color-navy);
   }
 
   .tokyo-branch {
-    color: var(--color-gold);
-    font-size: 12px;
+    white-space: nowrap;
   }
 
   .tokyo-tel a {
@@ -665,10 +558,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   }
 
   .tokyo-map {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 8px;
+    position: relative;
   }
 
   .tokyo-map-frame {
@@ -681,14 +571,14 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   }
 
   .tokyo-map-link {
-    color: var(--color-navy);
-    font-family: var(--font-en-serif);
-    font-size: 14px;
-    text-underline-offset: 0.2em;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
   }
 
-  .tokyo-map-link:hover {
-    color: var(--color-gold);
+  .tokyo-map-link:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 4px;
   }
 
   .tokyo-bottom {
@@ -752,7 +642,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     font-family: var(--font-jp);
     font-weight: 500;
     font-size: 18px;
-    color: var(--color-navy);
+    color: var(--color-ink);
   }
 
   .tokyo-feature-body {
@@ -760,7 +650,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     font-family: var(--font-jp);
     font-size: 13px;
     line-height: 1.8;
-    color: var(--color-navy);
+    color: var(--color-ink);
   }
 
   /* ===== ONLINE ===== */
@@ -848,7 +738,6 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       width: min(100% - 48px, var(--sp-content-width));
     }
 
-
     /* SP は、背景の白と薄い色の割り当てが PC と違う（Figma どおり） */
     .section-tokyo {
       background: var(--color-bg-soft);
@@ -882,14 +771,12 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       display: block;
     }
 
-
     .slide {
       gap: 8px;
       padding-bottom: 23px;
     }
 
-    .slide-img-wrap {
-      aspect-ratio: 342 / 220;
+    .repair-image {
       border-radius: 8px 8px 0 0;
     }
 
@@ -899,7 +786,8 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       line-height: 23px;
     }
 
-    .craft-grid {
+    .craft-grid,
+    .repair-grid {
       grid-template-columns: 1fr;
       gap: 30px;
     }
@@ -924,11 +812,6 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       font-size: 14px;
       line-height: 23px;
       letter-spacing: 0;
-    }
-
-    .repair-grid {
-      grid-template-columns: 1fr;
-      gap: 30px;
     }
 
     .repair-body-pc {
@@ -1011,49 +894,12 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       text-align: left;
     }
 
+    .section-strength {
+      background: var(--color-white);
+    }
+
     .section-strength :global(.section-heading) {
       margin-bottom: 30px;
-    }
-
-    .section-strength {
-      background: var(--color-bg);
-    }
-
-    .strength-grid {
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-
-    /* Figma の SP では、白い札に写真と文を入れる */
-    .strength-card {
-      gap: 12px;
-      padding: 16px;
-      background: var(--color-white);
-      border: 1px solid rgba(3, 22, 85, 0.07);
-      border-radius: 8px;
-    }
-
-    .strength-img-wrap {
-      height: 160px;
-      aspect-ratio: auto;
-      border: 0;
-      border-radius: 4px;
-    }
-
-    .strength-text {
-      gap: 12px;
-    }
-
-    .strength-title {
-      font-size: 14px;
-      line-height: 23px;
-      letter-spacing: 0;
-    }
-
-    .strength-body {
-      font-size: 14px;
-      line-height: 23px;
-      letter-spacing: 0;
     }
 
     .tokyo-top,
@@ -1078,6 +924,12 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     }
 
     .tokyo-company {
+      margin-bottom: 0;
+    }
+
+    .tokyo-company,
+    .tokyo-line,
+    .tokyo-tel {
       font-size: 14px;
     }
 
@@ -1164,9 +1016,6 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       gap: 40px;
     }
 
-    .strength-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
 
   @media (max-width: 599px) {
@@ -1178,10 +1027,6 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   @media (min-width: 1100px) and (max-width: 1366px) {
     .inner {
       width: min(100% - 80px, var(--content-width));
-    }
-
-    .repair-grid {
-      gap: 40px;
     }
 
     .tokyo-top,
