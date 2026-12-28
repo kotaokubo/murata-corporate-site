@@ -53,13 +53,13 @@ about:
   eyebrow: ABOUT
   title: 关于村田宝饰
   body: |
-    自1978年创业以来，我们以爱媛县松山市为据点，持续提供高品质珠宝。
+    自1979年创业以来，我们以爱媛县松山市为据点，持续提供高品质珠宝。
     目前，我们在松山总部、东京总店、甲府分店和大阪营业所共四个据点开展业务。今后，我们也将以扎实的技艺与审美眼光为根基，继续追求世代珍爱的光彩。
   ctaLabel: 了解更多 >
   sp:
     eyebrow: ABOUT
     body: |
-      自1978年创业以来，我们以爱媛县松山市为据点，持续提供高品质珠宝。
+      自1979年创业以来，我们以爱媛县松山市为据点，持续提供高品质珠宝。
 
       目前，我们在松山总部、东京总店、甲府分店和大阪营业所共四个据点开展业务。今后，我们也将以扎实的技艺与审美眼光为根基，继续追求世代珍爱的光彩。
 
@@ -104,19 +104,28 @@ instagram:
   eyebrow: INSTAGRAM
   title: Instagram
   ctaLabel: 查看 Instagram >
-  images: []
+  images:
+    - src: ../../../assets/images/top/instagram-1.webp
+      alt: 香槟色缎面上的钻戒
+    - src: ../../../assets/images/top/instagram-2.webp
+      alt: 岩石上的蓝色宝石项链
+    - src: ../../../assets/images/top/instagram-3.webp
+      alt: 布面上的一对钻石耳饰
+    - src: ../../../assets/images/top/instagram-4.webp
+      alt: 手握杯子时佩戴的叠戴戒指
 
 faq:
   eyebrow: FAQ
   title: 常见问题
   items:
     - question: 可以定制珠宝吗？
-      answer: 可以，我们承接定制。根据您希望的设计，制作世上独一无二的定制珠宝。也支持 CAD 设计，以及使用您已有的 CAD 数据进行制作。我们备有丰富的彩色宝石，欢迎随时咨询。
+      answer: 可以。我们可以按您希望的设计定制珠宝，支持 CAD 设计，也可使用您提供的 CAD 数据制作。我们备有多种彩色宝石，欢迎从选石开始咨询。
     - question: 关于新的交易
-      answer: ''
-    - question: 经销商展会销售哪些商品
-      answer: ''
+      answer: 希望开展新交易的企业客户请通过联系我们栏中的“希望开展新交易的客户”与我们联系。请告知您感兴趣的商品及合作需求，我们将为您详细介绍。
     - question: 想亲眼看看商品
-      answer: ''
+      answer: |-
+        欢迎前往东京御徒町的东京总店一楼看货。
+        地址：〒110-0005 东京都台东区上野5-7-5 村田宝饰大厦1楼
+        营业时间：工作日 10:00〜18:00
     - question: 关于售后服务与修理
-      answer: ''
+      answer: 我们提供珠宝维修、抛光翻新等保养服务。查看商品状况后，我们会告知预计费用和所需时间。欢迎咨询。

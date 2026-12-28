@@ -49,6 +49,8 @@
   --space-6: 64px;
   --space-7: 96px;
 
+  --section-title-size: 24px;
+  --section-title-weight: 500;
   --section-padding-top: 96px;
   --section-padding-bottom: 160px;
 
@@ -68,6 +70,7 @@
 
 @media (max-width: 1099px) {
   :root {
+    --section-title-size: 18px;
     --section-padding-top: 48px;
     --section-padding-bottom: 80px;
   }

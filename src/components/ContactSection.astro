@@ -1,7 +1,8 @@
 ---
 // ページ下部のお問い合わせ欄。ヘッダーの「お問い合わせ」はここへ移る（id="contact"）
 import { company } from '../lib/site';
-import { type Lang, t } from '../lib/i18n';
+import { type Lang, t, hrefForLang } from '../lib/i18n';
+import CtaButton from './CtaButton.astro';
 
 // 背景の色。指定が無ければ PC も SP も薄い色（--color-bg-soft）
 export type ContactBg = { pc?: 'soft' | 'white'; sp?: 'soft' | 'white' };
@@ -13,6 +14,7 @@ interface Props {
 const { lang = 'ja', bg = {} } = Astro.props;
 
 const telHref = (tel: string) => `tel:${tel.replace(/-/g, '')}`;
+const partnersLabel = lang === 'ja' ? '新規取引をご検討の方へ' : t(lang, 'footerPartners');
 const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchTokyo')];
 ---
 <section
@@ -32,6 +34,9 @@ const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchT
         <h2 class="title-pc">{t(lang, 'contactTitle')}</h2>
         <p class="lead-pc">{t(lang, 'contactLeadPc')}</p>
         <p class="lead-sp">{t(lang, 'contactLeadSp')}</p>
+        <div class="partners-link">
+          <CtaButton href={hrefForLang('/partners/', lang)} label={partnersLabel} />
+        </div>
       </div>
 
       <dl class="contact-list">
@@ -124,8 +129,8 @@ const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchT
   .title-pc {
     margin: 0;
     font-family: var(--font-jp);
-    font-weight: 600;
-    font-size: 28px;
+    font-weight: var(--section-title-weight);
+    font-size: var(--section-title-size);
     color: var(--color-navy);
     letter-spacing: 3px;
     line-height: 48px;
@@ -141,11 +146,37 @@ const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchT
     line-height: 27px;
   }
 
+  .partners-link {
+    margin-top: 24px;
+  }
+
   .contact-list {
     margin: 0;
     display: flex;
     flex-direction: column;
     gap: 28px;
+  }
+
+  @media (min-width: 1100px) {
+    /* 見出し・案内文・ボタンと各連絡先を、折り返し時も同じ行に揃える。 */
+    .contact-body {
+      row-gap: 24px;
+      align-items: stretch;
+    }
+
+    .contact-intro,
+    .contact-list {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: inherit;
+      align-items: center;
+    }
+
+    .lead-pc,
+    .partners-link {
+      margin-top: 0;
+    }
   }
 
   .contact-row {
@@ -227,8 +258,8 @@ const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchT
     .title-sp {
       margin: 0;
       font-family: var(--font-jp);
-      font-weight: 600;
-      font-size: 20px;
+      font-weight: var(--section-title-weight);
+      font-size: var(--section-title-size);
       color: var(--color-navy);
       letter-spacing: 0.04em;
       line-height: 1.4;
@@ -247,6 +278,11 @@ const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchT
       font-size: 14px;
       color: var(--color-ink);
       line-height: 24px;
+    }
+
+    .partners-link {
+      display: flex;
+      justify-content: center;
     }
 
     .contact-list {
