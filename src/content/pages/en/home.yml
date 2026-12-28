@@ -53,13 +53,13 @@ about:
   eyebrow: ABOUT
   title: About Murata Jewelry
   body: |
-    Since our founding in 1978, we have delivered high-quality jewelry from our base in Matsuyama, Ehime.
+    Since our founding in 1979, we have delivered high-quality jewelry from our base in Matsuyama, Ehime.
     Today, we operate from four locations: our Matsuyama head office, Tokyo main store, Kofu branch, and Osaka sales office. With skilled craftsmanship and an eye for beauty as our foundation, we will continue to pursue brilliance that is treasured across generations.
   ctaLabel: Learn more >
   sp:
     eyebrow: ABOUT
     body: |
-      Since our founding in 1978, we have delivered high-quality jewelry from our base in Matsuyama, Ehime.
+      Since our founding in 1979, we have delivered high-quality jewelry from our base in Matsuyama, Ehime.
 
       Today, we operate from four locations: our Matsuyama head office, Tokyo main store, Kofu branch, and Osaka sales office. With skilled craftsmanship and an eye for beauty as our foundation, we will continue to pursue brilliance that is treasured across generations.
 
@@ -104,19 +104,28 @@ instagram:
   eyebrow: INSTAGRAM
   title: Instagram
   ctaLabel: View Instagram >
-  images: []
+  images:
+    - src: ../../../assets/images/top/instagram-1.webp
+      alt: Diamond ring on champagne satin
+    - src: ../../../assets/images/top/instagram-2.webp
+      alt: Blue gemstone necklace on rock
+    - src: ../../../assets/images/top/instagram-3.webp
+      alt: Pair of diamond earrings on fabric
+    - src: ../../../assets/images/top/instagram-4.webp
+      alt: Stacked rings on a hand holding a cup
 
 faq:
   eyebrow: FAQ
   title: Frequently asked questions
   items:
     - question: Can you make custom-order jewelry?
-      answer: Yes, we accept custom orders. Based on your preferred design, we create one-of-a-kind custom jewelry. We also support CAD design and production using your own CAD data. We have a wide range of colored stones available, so please feel free to consult us.
+      answer: Yes, we make custom jewelry based on your design. We can create a CAD design or work with your own CAD files. We offer a wide range of colored gemstones and can help you choose your stones.
     - question: About new business partnerships
-      answer: ''
-    - question: What products are handled at dealer exhibitions?
-      answer: ''
+      answer: For new business inquiries, please select “New Business Inquiries” in the Contact section. Tell us which products you are interested in and how you would like to work with us, and we will provide further details.
     - question: I would like to see the products in person
-      answer: ''
+      answer: |-
+        You can see our jewelry on the first floor of our Tokyo store in Okachimachi. We welcome your visit.
+        Address: Murata Jewelry Building 1F, 5-7-5 Ueno, Taito-ku, Tokyo 110-0005, Japan
+        Hours: Weekdays 10:00–18:00
     - question: About after-sales service and repairs
-      answer: ''
+      answer: We offer jewelry repairs and care, including polishing. After examining your jewelry, we will provide an estimated cost and turnaround time. Please contact us for a consultation.

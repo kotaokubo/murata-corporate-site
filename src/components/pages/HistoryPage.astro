@@ -8,7 +8,6 @@ import pageHeroImg from '../../assets/images/company/page-hero.png';
 import {
   type Lang,
   alternatesFor,
-  hrefForLang,
   pageEntryId,
   t as i18n,
 } from '../../lib/i18n';
@@ -22,7 +21,6 @@ const entry = await getEntry('historyPage', pageEntryId('history', lang));
 if (!entry) throw new Error(`src/content/pages/${pageEntryId('history', lang)}.yml が見つかりません`);
 const t = entry.data;
 const alternates = alternatesFor('/history/', Astro.site!);
-const businessHref = hrefForLang(t.houseBrands.noteHref, lang);
 
 // ページ見出しの背景で、内容を伝えない飾りの写真
 const heroAlt = '';
@@ -90,9 +88,6 @@ const splitDate = (date: string): [string, string | undefined] => {
           </li>
         ))}
       </ol>
-      <p class="hb-note">
-        {t.houseBrands.noteBefore}<a href={businessHref}>{t.houseBrands.noteLinkLabel}</a>{t.houseBrands.noteAfter}
-      </p>
     </div>
   </section>
 </BaseLayout>
@@ -151,8 +146,8 @@ const splitDate = (date: string): [string, string | undefined] => {
   .intro-title {
     margin: 0;
     font-family: var(--font-jp);
-    font-weight: 500;
-    font-size: 28px;
+    font-weight: var(--section-title-weight);
+    font-size: var(--section-title-size);
     line-height: 48px;
     letter-spacing: 3px;
     color: var(--color-navy);
@@ -170,16 +165,17 @@ const splitDate = (date: string): [string, string | undefined] => {
 
   .timeline-list {
     list-style: none;
-    margin: 0;
+    max-width: 900px;
+    margin: 0 auto;
     padding: 0;
     border-top: 1px solid var(--color-navy-12);
   }
 
   .timeline-row {
     display: grid;
-    grid-template-columns: 200px 1fr;
+    grid-template-columns: 180px minmax(0, 1fr);
     align-items: center;
-    gap: 0;
+    gap: 24px;
     min-height: 77px;
     padding: 24px 0;
     box-sizing: border-box;
@@ -193,8 +189,8 @@ const splitDate = (date: string): [string, string | undefined] => {
 
   .timeline-date {
     font-family: var(--font-jp);
-    font-weight: 600;
-    font-size: 20px;
+    font-weight: 500;
+    font-size: 18px;
     line-height: 29px;
     letter-spacing: 2px;
     color: var(--color-gold);
@@ -223,6 +219,8 @@ const splitDate = (date: string): [string, string | undefined] => {
   }
 
   .house-brands :global(.section-heading) {
+    max-width: 900px;
+    margin-inline: auto;
     margin-bottom: 32px;
     padding-bottom: 16px;
     border-bottom: 1px solid var(--color-gold);
@@ -239,21 +237,22 @@ const splitDate = (date: string): [string, string | undefined] => {
   }
 
   .house-brands :global(.hb-title) {
-    font-size: 22px;
     line-height: 1.45;
     letter-spacing: 2px;
   }
 
   .hb-list {
     list-style: none;
-    margin: 0;
+    max-width: 900px;
+    margin: 0 auto;
     padding: 0;
     border-top: 1px solid var(--color-navy-12);
   }
 
   .hb-row {
     display: grid;
-    grid-template-columns: 280px 1fr;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 24px;
     align-items: center;
     min-height: 77px;
     padding: 24px 0;
@@ -263,11 +262,12 @@ const splitDate = (date: string): [string, string | undefined] => {
 
   .hb-date {
     font-family: var(--font-jp);
-    font-weight: 600;
-    font-size: 20px;
+    font-weight: 500;
+    font-size: 18px;
     line-height: 29px;
     letter-spacing: 2px;
     color: var(--color-gold);
+    text-align: center;
   }
 
   .hb-text {
@@ -282,24 +282,6 @@ const splitDate = (date: string): [string, string | undefined] => {
 
   .hb-text-sp {
     display: none;
-  }
-
-  .hb-note {
-    margin: 32px 0 0;
-    font-family: var(--font-jp);
-    font-size: 14px;
-    line-height: 1.7;
-    color: rgba(44, 44, 46, 0.6);
-  }
-
-  .hb-note a {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .hb-note a:hover {
-    color: var(--color-navy);
   }
 
   @media (max-width: 1099px) {
@@ -333,7 +315,6 @@ const splitDate = (date: string): [string, string | undefined] => {
     }
 
     .intro-title {
-      font-size: 18px;
       line-height: 1.45;
       letter-spacing: 2px;
     }
@@ -356,10 +337,10 @@ const splitDate = (date: string): [string, string | undefined] => {
 
     .timeline-row {
       grid-template-columns: 60px 1fr;
-      gap: 38px;
+      gap: 20px;
       align-items: flex-start;
       min-height: 0;
-      padding: 20px 10px;
+      padding: 12px 10px;
       border-bottom: 0;
     }
 
@@ -369,16 +350,16 @@ const splitDate = (date: string): [string, string | undefined] => {
 
     .timeline-date {
       font-size: 14px;
-      line-height: 23px;
+      line-height: 1.5;
       letter-spacing: 0;
       color: var(--color-navy);
       text-align: center;
-      white-space: nowrap;
+      overflow-wrap: anywhere;
     }
 
     .timeline-text {
       font-size: 14px;
-      line-height: 1.7;
+      line-height: 1.6;
       letter-spacing: 0;
     }
 
@@ -412,16 +393,16 @@ const splitDate = (date: string): [string, string | undefined] => {
 
     .hb-row {
       grid-template-columns: 60px 1fr;
-      gap: 40px;
+      gap: 20px;
       align-items: flex-start;
       min-height: 0;
-      padding: 20px 10px;
+      padding: 12px 10px;
       border-bottom: 0;
     }
 
     .hb-date {
       font-size: 14px;
-      line-height: 23px;
+      line-height: 1.5;
       letter-spacing: 0;
       color: var(--color-navy);
       text-align: center;
@@ -429,7 +410,7 @@ const splitDate = (date: string): [string, string | undefined] => {
 
     .hb-text {
       font-size: 14px;
-      line-height: 1.7;
+      line-height: 1.6;
       letter-spacing: 0;
     }
 
@@ -439,10 +420,6 @@ const splitDate = (date: string): [string, string | undefined] => {
 
     .hb-text-sp {
       display: block;
-    }
-
-    .hb-note {
-      display: none;
     }
   }
 </style>

@@ -24,13 +24,8 @@ import heroDotInactive from '../../assets/brand/icons/hero-dot-inactive.svg';
 import concept1 from '../../assets/images/top/concept-1.jpg';
 import concept2 from '../../assets/images/top/concept-2.jpg';
 import aboutImg from '../../assets/images/top/about.jpg';
+import tjcImage from '../../assets/images/business/tjc-bg.jpg';
 import onlineShopImg from '../../assets/images/top/online-shop.jpg';
-import wholesaleRing from '../../assets/images/business/wholesale-ring.png';
-import wholesaleNecklace from '../../assets/images/business/wholesale-necklace.png';
-import wholesaleBracelet from '../../assets/images/business/wholesale-bracelet.png';
-import wholesaleGemstones from '../../assets/images/business/wholesale-gemstones.png';
-
-
 interface Props {
   lang?: Lang;
 }
@@ -49,13 +44,6 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10).replace(/-/g, '.');
 
 const shopUrl = nav.find((n) => n.label === 'オンラインショップ')?.href ?? '';
 const instagramUrl = sns.find((s) => s.name === 'Instagram')?.href ?? '';
-
-const instagramImages = page.instagram.images.length > 0 ? page.instagram.images : [
-  { src: wholesaleRing, alt: i18n(lang, 'altWholesale1') },
-  { src: wholesaleNecklace, alt: i18n(lang, 'altWholesale2') },
-  { src: wholesaleBracelet, alt: i18n(lang, 'altWholesale3') },
-  { src: wholesaleGemstones, alt: i18n(lang, 'altWholesale4') },
-];
 
 const faqVisible = page.faq.items.filter((item) => item.answer.trim().length > 0);
 
@@ -149,7 +137,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
         </div>
         <div class="concept-imgs">
           <Image src={concept1} alt={i18n(lang, "altConcept1")} class="concept-img" width={276} widths={[176, 276, 552]} sizes="(max-width: 599px) calc((100vw - 64px) / 2), 280px" />
-          <Image src={concept2} alt={i18n(lang, "altConcept2")} class="concept-img concept-img-offset" width={276} widths={[176, 276, 552]} sizes="(max-width: 599px) calc((100vw - 64px) / 2), 280px" />
+          <Image src={concept2} alt={i18n(lang, "altConcept2")} class="concept-img" width={276} widths={[176, 276, 552]} sizes="(max-width: 599px) calc((100vw - 64px) / 2), 280px" />
         </div>
       </div>
     </div>
@@ -287,14 +275,13 @@ const slideLabel = i18n(lang, 'carouselSlide');
       </div>
       <div class="online-visual">
         <Image
-          src={onlineShopImg}
+          src={tjcImage}
           alt={i18n(lang, "altOnlineShop")}
           class="online-img"
           width={614}
           widths={[342, 614, 1228]}
           sizes="(max-width: 648px) calc(100vw - 48px), 614px"
         />
-        <p class="online-overlay">{page.onlineShop.overlay}</p>
       </div>
     </div>
   </section>
@@ -306,12 +293,12 @@ const slideLabel = i18n(lang, 'carouselSlide');
         <SectionHeading eyebrow={page.instagram.eyebrow} align="center" />
         <h2 class="ig-title-sp">{page.instagram.title}</h2>
       </div>
-      {instagramImages.length > 0 && (
+      {page.instagram.images.length > 0 && (
         <ul class="ig-grid">
-          {instagramImages.map((img) => (
+          {page.instagram.images.map((img) => (
             <li>
               <a href={instagramUrl} target="_blank" rel="noopener" class="ig-item">
-                <Image src={img.src} alt={img.alt} width={267} widths={[176, 300, 600]} sizes="(max-width: 599px) calc((100vw - 60px) / 2), 300px" />
+                <Image src={img.src} alt={img.alt} width={300} widths={[176, 340, 600]} sizes="(max-width: 899px) calc((100vw - 60px) / 2), 300px" quality={88} />
               </a>
             </li>
           ))}
@@ -328,8 +315,8 @@ const slideLabel = i18n(lang, 'carouselSlide');
     <div class="inner">
       <SectionHeading eyebrow={page.faq.eyebrow} title={page.faq.title} align="center" />
       <div class="faq-list">
-        {faqVisible.map((item, i) => (
-          <FaqItem question={item.question} answer={item.answer} open={i === 0} />
+        {faqVisible.map((item) => (
+          <FaqItem question={item.question} answer={item.answer} />
         ))}
       </div>
     </div>
@@ -338,6 +325,27 @@ const slideLabel = i18n(lang, 'carouselSlide');
 
 <script>
   import { setupLoopingCarousel } from '../loopingCarousel';
+
+  if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (!entry.target.matches(':focus-within')) entry.target.classList.add('home-reveal');
+      }
+    });
+
+    // 初期表示やページ内リンクで既に見えている内容は、そのまま読めるようにする。
+    const groups = document.querySelectorAll<HTMLElement>(`
+      .concept-copy, .concept-imgs,
+      .ob-head, .ob-flow-pc, .ob-flow-sp, .ob-cta,
+      .about-grid, .recruit-left, .recruit-right,
+      .news-grid, .online-grid, .ig-head, .ig-grid, .ig-cta, #faq .inner
+    `);
+    for (const group of groups) {
+      if (group.getBoundingClientRect().top >= window.innerHeight) observer.observe(group);
+    }
+  }
 
   document.querySelectorAll<HTMLElement>('[data-home-banners]').forEach((carousel) => {
     const track = carousel.querySelector<HTMLElement>('[data-banner-track]');
@@ -348,6 +356,27 @@ const slideLabel = i18n(lang, 'carouselSlide');
 </script>
 
 <style>
+  @media screen and (prefers-reduced-motion: no-preference) {
+    section :global(.home-reveal) {
+      animation: home-reveal 950ms cubic-bezier(0.25, 0.65, 0.3, 1) backwards;
+      animation-delay: var(--reveal-delay, 0ms);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .concept-imgs,
+    .recruit-right {
+      --reveal-delay: 100ms;
+    }
+  }
+
+  @keyframes home-reveal {
+    from {
+      opacity: 0;
+      translate: 0 40px;
+    }
+  }
+
   .visually-hidden {
     position: absolute;
     width: 1px;
@@ -418,6 +447,12 @@ const slideLabel = i18n(lang, 'carouselSlide');
     display: block;
   }
 
+  @media (min-width: 1100px) {
+    .hero-main[data-banner-crop='shop'] img {
+      object-position: center 63%;
+    }
+  }
+
   a.hero-main:focus-visible,
   .hero-stage:focus-visible {
     outline-offset: -4px;
@@ -474,16 +509,11 @@ const slideLabel = i18n(lang, 'carouselSlide');
     gap: 20px;
   }
 
-  section :global(.sec-title),
-  .recruit-lead {
-    font-size: 26px;
-  }
-
   .concept-title {
     margin: 0;
     font-family: var(--font-jp);
-    font-weight: 500;
-    font-size: 26px;
+    font-weight: var(--section-title-weight);
+    font-size: var(--section-title-size);
     line-height: 48px;
     letter-spacing: 3px;
     color: var(--color-navy);
@@ -630,7 +660,8 @@ const slideLabel = i18n(lang, 'carouselSlide');
   }
 
   .recruit-lead {
-    font-weight: 500;
+    font-size: var(--section-title-size);
+    font-weight: var(--section-title-weight);
     color: var(--color-text-light);
   }
 
@@ -830,26 +861,6 @@ const slideLabel = i18n(lang, 'carouselSlide');
     max-width: 614px;
     height: auto;
     display: block;
-    transform: scaleX(-1);
-  }
-
-  .online-overlay {
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-en-serif);
-    font-style: italic;
-    font-weight: 600;
-    font-size: clamp(22px, 2.4vw, 36px);
-    letter-spacing: 2.78px;
-    color: var(--color-bg-cream);
-    text-align: center;
-    text-shadow: 0 0 1px #12235a;
-    pointer-events: none;
-    background: rgba(3, 22, 85, 0.18);
   }
 
   /* ===== INSTAGRAM ===== */
@@ -897,7 +908,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
   .ig-item :global(img) {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     display: block;
   }
 
@@ -928,13 +939,28 @@ const slideLabel = i18n(lang, 'carouselSlide');
     margin: 48px auto 0;
   }
 
-  /* ===== SP / tablet ===== */
-  @media (max-width: 1099px) {
-    section :global(.sec-title),
-    .recruit-lead {
-      font-size: 18px;
+  .faq-list :global(.faq-item:first-child) {
+    border-top: 0;
+  }
+
+  .faq-list :global(.a-text) {
+    max-width: 801px;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 1100px) {
+    .faq {
+      padding-top: 160px;
     }
 
+    .faq-list :global(.faq-q) {
+      padding-block: 24px;
+    }
+  }
+
+  /* ===== SP / tablet ===== */
+  @media (max-width: 1099px) {
     .inner {
       width: min(100% - 48px, var(--sp-content-width));
     }
@@ -980,7 +1006,6 @@ const slideLabel = i18n(lang, 'carouselSlide');
     }
 
     .concept-title-sp {
-      font-size: 18px;
       line-height: 1.45;
       letter-spacing: 1.5px;
     }
@@ -990,9 +1015,6 @@ const slideLabel = i18n(lang, 'carouselSlide');
       align-items: start;
     }
 
-    .concept-img-offset {
-      margin-top: 24px;
-    }
 
     .ob-head {
       align-items: flex-start;
@@ -1015,8 +1037,8 @@ const slideLabel = i18n(lang, 'carouselSlide');
       display: block;
       margin: 0;
       font-family: var(--font-jp);
-      font-weight: 500;
-      font-size: 18px;
+      font-weight: var(--section-title-weight);
+      font-size: var(--section-title-size);
       line-height: 1.45;
       letter-spacing: 1.5px;
       color: var(--color-navy);
@@ -1096,8 +1118,8 @@ const slideLabel = i18n(lang, 'carouselSlide');
       display: block;
       margin: 0;
       font-family: var(--font-jp);
-      font-weight: 500;
-      font-size: 18px;
+      font-weight: var(--section-title-weight);
+      font-size: var(--section-title-size);
       color: var(--color-navy-deep);
     }
 
@@ -1263,15 +1285,6 @@ const slideLabel = i18n(lang, 'carouselSlide');
       font-size: 14px;
     }
 
-    .online-visual {
-      order: -1;
-    }
-
-    .online-overlay {
-      font-size: 22px;
-      background: rgba(3, 22, 85, 0.25);
-    }
-
     /* online: heading then image then body in SP — adjust order */
     .online-copy {
       display: contents;
@@ -1285,26 +1298,40 @@ const slideLabel = i18n(lang, 'carouselSlide');
       order: -1;
     }
 
-    .instagram {
-      background: var(--color-bg-soft);
+    .online-actions {
+      margin-top: 0;
+      gap: 30px;
+    }
+
+    .instagram,
+    .faq {
+      padding-top: 80px;
+    }
+
+    .ig-head {
+      margin-bottom: 30px;
+    }
+
+    .ig-item {
+      border-radius: 4px;
     }
 
     .ig-title-sp {
       display: block;
       margin: 0;
       font-family: var(--font-jp);
-      font-weight: 500;
-      font-size: 18px;
+      font-weight: var(--section-title-weight);
+      font-size: var(--section-title-size);
       color: var(--color-navy-deep);
       text-align: center;
     }
 
     .ig-grid {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
 
-    .ig-cta {
+    .ig-grid + .ig-cta {
       margin-top: 30px;
     }
 
@@ -1312,7 +1339,36 @@ const slideLabel = i18n(lang, 'carouselSlide');
       scroll-margin-top: var(--header-height-sp);
     }
 
+    .faq :global(.eyebrow) {
+      font-size: 14px;
+      line-height: 23px;
+      letter-spacing: 3.84px;
+    }
+
+    .faq :global(.sec-title) {
+      line-height: 29px;
+    }
+
+    .faq :global(.section-heading),
+    .faq :global(.eyebrow-wrap) {
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .faq-list :global(.q-text) {
+      color: var(--color-navy);
+      font-weight: 400;
+    }
+
+    .faq-list :global(.q-text),
+    .faq-list :global(.a-text) {
+      line-height: 23px;
+      letter-spacing: 0;
+    }
+
     .faq-list {
+      display: grid;
+      gap: 16px;
       margin-top: 30px;
     }
   }

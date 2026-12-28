@@ -56,6 +56,17 @@ wholesale:
       The appeal held in each piece of jewelry, on to the customers beyond.
       We value delivering jewelry that is loved for years and passed down across generations.
 
+workshop:
+  eyebrow: WORKSHOP
+  title: From Custom Jewelry to Repairs
+  body: |-
+    We have dedicated jewelry workshops at our Matsuyama headquarters and on the fifth floor of our Tokyo store.
+
+    Our craftspeople from Japan, India and the Philippines create one-of-a-kind jewelry and repair treasured pieces. They combine 3D CAD design and precision laser welding with careful hand finishing.
+  slides:
+    - caption: The workshop at our Matsuyama headquarters
+    - caption: The workshop on the fifth floor of our Tokyo store
+
 craft:
   eyebrow: CRAFT
   title: Original Jewelry Production
