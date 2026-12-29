@@ -81,7 +81,7 @@ const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchT
   }
 
   .contact-inner {
-    width: min(100% - 32px, var(--content-width));
+    width: min(100% - 48px, 920px);
     margin-inline: auto;
     padding-block: var(--section-padding-top) var(--section-padding-bottom);
   }
@@ -219,9 +219,7 @@ const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchT
     }
 
     .contact-inner {
-      width: 100%;
-      padding-inline: 24px;
-      box-sizing: border-box;
+      width: min(100% - 48px, var(--sp-content-width));
       display: flex;
       flex-direction: column;
       gap: 30px;
@@ -316,6 +314,10 @@ const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchT
       text-align: center;
     }
 
+    .contact-row--mail a {
+      font-size: clamp(16px, 5.25vw, 20px);
+    }
+
     .contact-row a {
       letter-spacing: 0.04em;
       line-height: 1.4;
@@ -323,11 +325,6 @@ const branchLabels = [t(lang, 'contactBranchMatsuyama'), t(lang, 'contactBranchT
     }
   }
   @media (min-width: 900px) and (max-width: 1099px) {
-    .contact-inner {
-      width: min(100% - 48px, var(--sp-content-width));
-      padding-inline: 0;
-    }
-
     .contact-body {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
