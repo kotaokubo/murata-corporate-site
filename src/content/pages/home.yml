@@ -103,7 +103,7 @@ onlineShop:
 instagram:
   eyebrow: INSTAGRAM
   title: インスタグラム
-  ctaLabel: Instagramを見る >
+  ctaLabel: View Instagram >
   images:
     - src: ../../assets/images/top/instagram-1.webp
       alt: シャンパン色のサテンに置いたダイヤモンドリング
