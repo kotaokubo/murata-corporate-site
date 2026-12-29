@@ -308,6 +308,9 @@ const slideLabel = i18n(lang, 'carouselSlide');
       </div>
       <div class="social-grid">
         <div class="social-feed">
+          <h3 class="feed-heading">
+            <a href={facebook.href} target="_blank" rel="noopener" aria-label={page.social.facebookLabel}>{facebook.name}</a>
+          </h3>
           <iframe
             title={facebook.name}
             data-facebook-feed
@@ -317,9 +320,11 @@ const slideLabel = i18n(lang, 'carouselSlide');
             loading="lazy"
             referrerpolicy="strict-origin-when-cross-origin"
           ></iframe>
-          <CtaButton href={facebook.href} label={page.social.facebookLabel} external />
         </div>
         <div class="social-feed">
+          <h3 class="feed-heading">
+            <a href={instagram.href} target="_blank" rel="noopener" aria-label={page.social.instagramLabel}>{instagram.name}</a>
+          </h3>
           <iframe
             title={instagram.name}
             class="instagram-profile"
@@ -329,7 +334,6 @@ const slideLabel = i18n(lang, 'carouselSlide');
             loading="lazy"
             referrerpolicy="strict-origin-when-cross-origin"
           ></iframe>
-          <CtaButton href={instagram.href} label={page.social.instagramLabel} external />
         </div>
       </div>
     </div>
@@ -351,7 +355,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
 <script>
   import { setupLoopingCarousel } from '../loopingCarousel';
 
-  // SNS欄に近づくまで外部への通信を始めない。直接リンクは常に使える。
+  // SNS欄に近づくまで外部への通信を始めない。見出しからも公式ページを開ける。
   function loadFeed(frame: HTMLIFrameElement) {
     const url = new URL(frame.dataset.feedSrc!);
     if (!frame.hasAttribute('data-facebook-feed')) {
@@ -935,18 +939,44 @@ const slideLabel = i18n(lang, 'carouselSlide');
 
   .social-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 500px));
+    grid-template-columns: repeat(2, minmax(0, 540px));
     justify-content: center;
-    gap: 48px;
-    margin-top: 48px;
+    gap: 40px;
+    margin-top: 60px;
   }
 
   .social-feed {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 32px;
+    position: relative;
     min-width: 0;
+    padding: 36px 19px 19px;
+    border: 1px solid color-mix(in srgb, var(--color-gold) 65%, var(--color-bg));
+    container-type: inline-size;
+  }
+
+  .feed-heading {
+    position: absolute;
+    inset: 0 0 auto;
+    transform: translateY(-50%);
+    margin: 0;
+    text-align: center;
+    font-family: var(--font-en-serif);
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.25;
+    color: var(--color-navy);
+  }
+
+  .feed-heading a {
+    padding-inline: 20px;
+    background: var(--color-bg-soft);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .feed-heading a:hover,
+  .feed-heading a:focus-visible {
+    color: var(--color-gold);
   }
 
   .social-feed iframe {
@@ -964,13 +994,21 @@ const slideLabel = i18n(lang, 'carouselSlide');
 
   @media (max-width: 899px) {
     .social-grid {
-      grid-template-columns: minmax(0, 500px);
-      margin-top: 30px;
+      grid-template-columns: minmax(0, 526px);
+      gap: 48px;
+      margin-top: 42px;
     }
 
     .social-feed {
-      gap: 24px;
-      container-type: inline-size;
+      padding: 28px 12px 12px;
+    }
+
+    .feed-heading {
+      font-size: 21px;
+    }
+
+    .feed-heading a {
+      padding-inline: 15px;
     }
 
     /* プロフィールと、正方形の投稿が3列で2段。 */
