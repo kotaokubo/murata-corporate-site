@@ -100,19 +100,10 @@ onlineShop:
   sp:
     body: “The Jewelry Concierge” is an online shop exclusively for jewelry retailers. Please note that general customers cannot make purchases.
 
-instagram:
-  eyebrow: INSTAGRAM
-  title: Instagram
-  ctaLabel: View Instagram >
-  images:
-    - src: ../../../assets/images/top/instagram-1.webp
-      alt: Diamond ring on champagne satin
-    - src: ../../../assets/images/top/instagram-2.webp
-      alt: Blue gemstone necklace on rock
-    - src: ../../../assets/images/top/instagram-3.webp
-      alt: Pair of diamond earrings on fabric
-    - src: ../../../assets/images/top/instagram-4.webp
-      alt: Stacked rings on a hand holding a cup
+social:
+  eyebrow: SNS TIMELINES
+  facebookLabel: View Facebook >
+  instagramLabel: View Instagram >
 
 faq:
   eyebrow: FAQ
