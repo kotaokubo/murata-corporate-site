@@ -291,7 +291,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
     <div class="inner">
       <div class="ig-head">
         <SectionHeading eyebrow={page.instagram.eyebrow} align="center" />
-        <h2 class="ig-title-sp">{page.instagram.title}</h2>
+        <h2 class={lang === 'ja' ? 'visually-hidden' : 'ig-title-sp'}>{page.instagram.title}</h2>
       </div>
       {page.instagram.images.length > 0 && (
         <ul class="ig-grid">
