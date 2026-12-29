@@ -1,3 +1,4 @@
+pyenv: cannot rehash: /Users/kotaokubo/.pyenv/shims isn't writable
 ---
 import { Image, getImage } from 'astro:assets';
 import { getCollection, getEntry } from 'astro:content';
@@ -308,7 +309,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
       </div>
       <div class="social-grid">
         <div class="social-feed">
-          <h3 class="feed-heading">
+          <h3 class="feed-heading heading-facebook">
             <a href={facebook.href} target="_blank" rel="noopener" aria-label={page.social.facebookLabel}>{facebook.name}</a>
           </h3>
           <iframe
@@ -322,7 +323,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
           ></iframe>
         </div>
         <div class="social-feed">
-          <h3 class="feed-heading">
+          <h3 class="feed-heading heading-instagram">
             <a href={instagram.href} target="_blank" rel="noopener" aria-label={page.social.instagramLabel}>{instagram.name}</a>
           </h3>
           <iframe
@@ -955,9 +956,6 @@ const slideLabel = i18n(lang, 'carouselSlide');
   }
 
   .feed-heading {
-    display: flex;
-    align-items: center;
-    gap: 10px;
     margin: 0 0 16px;
     font-family: var(--font-en-serif);
     font-size: 21px;
@@ -967,16 +965,31 @@ const slideLabel = i18n(lang, 'carouselSlide');
     color: var(--color-navy);
   }
 
-  .feed-heading::before {
-    content: '';
-    width: 18px;
-    height: 1px;
-    background: var(--color-gold);
+  .heading-facebook {
+    --feed-icon: url('../../assets/brand/icons/facebook.svg');
+  }
+
+  .heading-instagram {
+    --feed-icon: url('../../assets/brand/icons/instagram-menu.svg');
   }
 
   .feed-heading a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    vertical-align: top;
     color: inherit;
     text-decoration: none;
+  }
+
+  /* ヘッダーと同じSNSアイコンを、見出しの差し色で表示する。 */
+  .feed-heading a::before {
+    content: '';
+    width: 24px;
+    height: 24px;
+    background-color: var(--color-gold);
+    -webkit-mask: var(--feed-icon) center / contain no-repeat;
+    mask: var(--feed-icon) center / contain no-repeat;
   }
 
   .feed-heading a:hover,
