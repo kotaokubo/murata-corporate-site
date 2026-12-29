@@ -1031,10 +1031,63 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       width: min(100% - 80px, var(--content-width));
     }
 
-    .tokyo-top,
-    .tokyo-bottom,
-    .online-grid {
+    .tokyo-bottom {
       gap: 48px;
+    }
+  }
+
+  /* 横並びのときは見出しを1段目に置き、その下から本文と写真・地図を並べる。 */
+  @media (min-width: 900px) {
+    .craft-grid,
+    .repair-grid,
+    .tokyo-top {
+      align-items: start;
+      row-gap: 36px;
+    }
+
+    .craft-copy,
+    .repair-copy,
+    .tokyo-copy {
+      display: contents;
+    }
+
+    :is(.craft-grid, .repair-grid, .tokyo-top, .online-grid) :global(.section-heading) {
+      grid-column: 1 / -1;
+    }
+
+    .craft-steps,
+    .tokyo-address {
+      padding-block: 0;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .craft-grid,
+    .repair-grid,
+    .tokyo-top,
+    .online-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      /* 左右が最大520pxずつになるように、先に列間の余白を詰める。 */
+      column-gap: clamp(48px, 100% - 1040px, 80px);
+    }
+
+    .online-grid {
+      align-items: start;
+      row-gap: 36px;
+      grid-template-rows: auto auto 1fr;
+    }
+
+    .online-copy {
+      display: contents;
+    }
+
+    .online-visual {
+      grid-column: 2;
+      grid-row: 2 / 4;
+    }
+
+    .online-actions {
+      margin-top: 0;
     }
   }
 </style>
