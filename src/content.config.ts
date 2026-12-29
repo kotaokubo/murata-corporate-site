@@ -286,6 +286,12 @@ const businessPage = defineCollection({
         body: nonEmpty,
       }).optional(),
     }),
+    workshop: obj({
+      eyebrow: nonEmpty,
+      title: nonEmpty,
+      body: nonEmpty,
+      slides: z.array(captionSlide).length(2),
+    }),
     craft: obj({
       eyebrow: nonEmpty,
       title: nonEmpty,
@@ -297,7 +303,6 @@ const businessPage = defineCollection({
           }),
         )
         .length(8),
-      // 製作工程の写真は、使える写真が届くまで置かない（届いたら写真と見出しを足す）
     }),
     repair: obj({
       eyebrow: nonEmpty,
