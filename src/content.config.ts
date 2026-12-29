@@ -66,110 +66,100 @@ const subnavSchema = z
 
 const homePage = defineCollection({
   loader: glob({ pattern: '{home,en/home,zh/home}.yml', base: './src/content/pages' }),
-  schema: ({ image }) =>
-    obj({
-      meta: metaSchema,
-      concept: obj({
-        eyebrow: nonEmpty,
+  schema: obj({
+    meta: metaSchema,
+    concept: obj({
+      eyebrow: nonEmpty,
+      title: nonEmpty,
+      body: nonEmpty,
+      sp: obj({
         title: nonEmpty,
         body: nonEmpty,
-        sp: obj({
-          title: nonEmpty,
-          body: nonEmpty,
-        }).optional(),
-      }),
-      ourBusiness: obj({
-        eyebrow: nonEmpty,
-        title: nonEmpty,
-        body: nonEmpty,
-        ...ctaFields,
-        steps: z
-          .array(
-            obj({
-              en: nonEmpty,
-              ja: nonEmpty,
-            }),
-          )
-          .length(5),
-        sp: obj({
-          title: nonEmpty,
-          body: nonEmpty.optional(),
-        }).optional(),
-      }),
-      about: obj({
-        eyebrow: nonEmpty,
-        title: nonEmpty,
-        body: nonEmpty,
-        ...ctaFields,
-        sp: obj({
-          eyebrow: nonEmpty,
-          body: nonEmpty,
-        }).optional(),
-      }),
-      recruit: obj({
-        eyebrow: nonEmpty,
-        title: nonEmpty,
-        lead: nonEmpty,
-        ...ctaFields,
-        cards: z
-          .array(
-            obj({
-              title: nonEmpty,
-              linkLabel: nonEmpty,
-            }),
-          )
-          .min(1)
-          .max(6),
-        sp: obj({
-          lead: nonEmpty,
-          ctaLabel: nonEmpty.optional(),
-        }).optional(),
-      }),
-      news: obj({
-        eyebrow: nonEmpty,
-        title: nonEmpty,
-        ...ctaFields,
-      }),
-      onlineShop: obj({
-        eyebrow: nonEmpty,
-        title: nonEmpty,
-        overlay: nonEmpty,
-        body: nonEmpty,
-        ...ctaFields,
-        note: nonEmpty,
-        sp: obj({
-          body: nonEmpty,
-        }).optional(),
-      }),
-      instagram: obj({
-        eyebrow: nonEmpty,
-        title: nonEmpty,
-        ...ctaFields,
-        images: z
-          .array(
-            obj({
-              src: image(),
-              alt: nonEmpty,
-            }),
-          )
-          .max(8)
-          .default([]),
-      }),
-      faq: obj({
-        eyebrow: nonEmpty,
-        title: nonEmpty,
-        items: z
-          .array(
-            obj({
-              question: nonEmpty,
-              // 空答えはトップで非表示にする運用のため、空文字を許す
-              answer: z.string().trim(),
-            }),
-          )
-          .min(1)
-          .max(12),
-      }),
+      }).optional(),
     }),
+    ourBusiness: obj({
+      eyebrow: nonEmpty,
+      title: nonEmpty,
+      body: nonEmpty,
+      ...ctaFields,
+      steps: z
+        .array(
+          obj({
+            en: nonEmpty,
+            ja: nonEmpty,
+          }),
+        )
+        .length(5),
+      sp: obj({
+        title: nonEmpty,
+        body: nonEmpty.optional(),
+      }).optional(),
+    }),
+    about: obj({
+      eyebrow: nonEmpty,
+      title: nonEmpty,
+      body: nonEmpty,
+      ...ctaFields,
+      sp: obj({
+        eyebrow: nonEmpty,
+        body: nonEmpty,
+      }).optional(),
+    }),
+    recruit: obj({
+      eyebrow: nonEmpty,
+      title: nonEmpty,
+      lead: nonEmpty,
+      ...ctaFields,
+      cards: z
+        .array(
+          obj({
+            title: nonEmpty,
+            linkLabel: nonEmpty,
+          }),
+        )
+        .min(1)
+        .max(6),
+      sp: obj({
+        lead: nonEmpty,
+        ctaLabel: nonEmpty.optional(),
+      }).optional(),
+    }),
+    news: obj({
+      eyebrow: nonEmpty,
+      title: nonEmpty,
+      ...ctaFields,
+    }),
+    onlineShop: obj({
+      eyebrow: nonEmpty,
+      title: nonEmpty,
+      overlay: nonEmpty,
+      body: nonEmpty,
+      ...ctaFields,
+      note: nonEmpty,
+      sp: obj({
+        body: nonEmpty,
+      }).optional(),
+    }),
+    social: obj({
+      eyebrow: nonEmpty,
+      facebookLabel: nonEmpty,
+      instagramLabel: nonEmpty,
+    }),
+    faq: obj({
+      eyebrow: nonEmpty,
+      title: nonEmpty,
+      items: z
+        .array(
+          obj({
+            question: nonEmpty,
+            // 空答えはトップで非表示にする運用のため、空文字を許す
+            answer: z.string().trim(),
+          }),
+        )
+        .min(1)
+        .max(12),
+    }),
+  }),
 });
 
 const companyPage = defineCollection({

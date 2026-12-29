@@ -100,19 +100,10 @@ onlineShop:
   sp:
     body: 「The Jewelry Concierge」は宝飾小売店様専用のオンラインショップです。一般のお客様はご購入いただけない為、ご注意ください。
 
-instagram:
-  eyebrow: INSTAGRAM
-  title: インスタグラム
-  ctaLabel: View Instagram >
-  images:
-    - src: ../../assets/images/top/instagram-1.webp
-      alt: シャンパン色のサテンに置いたダイヤモンドリング
-    - src: ../../assets/images/top/instagram-2.webp
-      alt: 岩肌に映える青い宝石のネックレス
-    - src: ../../assets/images/top/instagram-3.webp
-      alt: 布の上に並べたダイヤモンドのイヤリング
-    - src: ../../assets/images/top/instagram-4.webp
-      alt: カップを手にした指に重ねたリング
+social:
+  eyebrow: SNS TIMELINES
+  facebookLabel: View Facebook >
+  instagramLabel: View Instagram >
 
 faq:
   eyebrow: FAQ
