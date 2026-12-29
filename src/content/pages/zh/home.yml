@@ -100,19 +100,10 @@ onlineShop:
   sp:
     body: “The Jewelry Concierge”是珠宝零售店专用的网上商店。一般顾客无法购买，敬请注意。
 
-instagram:
-  eyebrow: INSTAGRAM
-  title: Instagram
-  ctaLabel: 查看 Instagram >
-  images:
-    - src: ../../../assets/images/top/instagram-1.webp
-      alt: 香槟色缎面上的钻戒
-    - src: ../../../assets/images/top/instagram-2.webp
-      alt: 岩石上的蓝色宝石项链
-    - src: ../../../assets/images/top/instagram-3.webp
-      alt: 布面上的一对钻石耳饰
-    - src: ../../../assets/images/top/instagram-4.webp
-      alt: 手握杯子时佩戴的叠戴戒指
+social:
+  eyebrow: SNS TIMELINES
+  facebookLabel: 查看 Facebook >
+  instagramLabel: 查看 Instagram >
 
 faq:
   eyebrow: FAQ

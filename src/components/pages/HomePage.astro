@@ -43,7 +43,21 @@ const news = lang === 'ja'
 const fmt = (d: Date) => d.toISOString().slice(0, 10).replace(/-/g, '.');
 
 const shopUrl = nav.find((n) => n.label === 'オンラインショップ')?.href ?? '';
-const instagramUrl = sns.find((s) => s.name === 'Instagram')?.href ?? '';
+const facebook = sns.find((s) => s.name === 'Facebook');
+const instagram = sns.find((s) => s.name === 'Instagram');
+if (!facebook || !instagram) throw new Error('Facebook・Instagram の公式アカウントを設定してください');
+
+const facebookFeed = new URL('https://www.facebook.com/plugins/page.php');
+facebookFeed.search = new URLSearchParams({
+  href: facebook.href,
+  tabs: 'timeline',
+  width: '500',
+  height: '560',
+  small_header: 'true',
+  adapt_container_width: 'true',
+  hide_cover: 'false',
+  show_facepile: 'false',
+}).toString();
 
 const faqVisible = page.faq.items.filter((item) => item.answer.trim().length > 0);
 
@@ -286,26 +300,41 @@ const slideLabel = i18n(lang, 'carouselSlide');
     </div>
   </section>
 
-  <!-- INSTAGRAM -->
-  <section class="instagram" aria-label={page.instagram.title}>
+  <section class="social" aria-labelledby="social-heading">
     <div class="inner">
-      <div class="ig-head">
-        <SectionHeading eyebrow={page.instagram.eyebrow} align="center" />
-        <h2 class={lang === 'ja' ? 'visually-hidden' : 'ig-title-sp'}>{page.instagram.title}</h2>
+      <div class="social-head">
+        <SectionHeading eyebrow={page.social.eyebrow} align="center" />
+        <h2 id="social-heading" class="visually-hidden">{page.social.eyebrow}</h2>
       </div>
-      {page.instagram.images.length > 0 && (
-        <ul class="ig-grid">
-          {page.instagram.images.map((img) => (
-            <li>
-              <a href={instagramUrl} target="_blank" rel="noopener" class="ig-item">
-                <Image src={img.src} alt={img.alt} width={300} widths={[176, 340, 600]} sizes="(max-width: 899px) calc((100vw - 60px) / 2), 300px" quality={88} />
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-      <div class="ig-cta">
-        <CtaButton href={instagramUrl} label={page.instagram.ctaLabel} external />
+      <div class="social-grid">
+        <div class="social-feed">
+          <h3 class="feed-heading heading-facebook">
+            <a href={facebook.href} target="_blank" rel="noopener" aria-label={page.social.facebookLabel}>{facebook.name}</a>
+          </h3>
+          <iframe
+            title={facebook.name}
+            data-facebook-feed
+            data-feed-src={facebookFeed.href}
+            width="500"
+            height="560"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
+        <div class="social-feed">
+          <h3 class="feed-heading heading-instagram">
+            <a href={instagram.href} target="_blank" rel="noopener" aria-label={page.social.instagramLabel}>{instagram.name}</a>
+          </h3>
+          <iframe
+            title={instagram.name}
+            class="instagram-profile"
+            data-feed-src={new URL('embed/', instagram.href).href}
+            width="500"
+            height="560"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
       </div>
     </div>
   </section>
@@ -326,6 +355,45 @@ const slideLabel = i18n(lang, 'carouselSlide');
 <script>
   import { setupLoopingCarousel } from '../loopingCarousel';
 
+  // SNS欄に近づくまで外部への通信を始めない。見出しからも公式ページを開ける。
+  function loadFeed(frame: HTMLIFrameElement) {
+    const url = new URL(frame.dataset.feedSrc!);
+    if (!frame.hasAttribute('data-facebook-feed')) {
+      frame.src = url.href;
+      return;
+    }
+
+    // Facebook は読み込み時の幅で投稿を描画するため、端末の回転時も合わせ直す。
+    function updateWidth() {
+      const width = String(Math.min(500, Math.max(180, frame.clientWidth)));
+      if (frame.hasAttribute('src') && url.searchParams.get('width') === width) return;
+      url.searchParams.set('width', width);
+      frame.src = url.href;
+    }
+    updateWidth();
+    if ('ResizeObserver' in window) {
+      let timer: number;
+      new ResizeObserver(() => {
+        clearTimeout(timer);
+        timer = window.setTimeout(updateWidth, 150);
+      }).observe(frame);
+    }
+  }
+
+  const feeds = document.querySelectorAll<HTMLIFrameElement>('[data-feed-src]');
+  if ('IntersectionObserver' in window) {
+    const loader = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || !(entry.target instanceof HTMLIFrameElement)) continue;
+        loader.unobserve(entry.target);
+        loadFeed(entry.target);
+      }
+    }, { rootMargin: '300px 0px' });
+    feeds.forEach((frame) => loader.observe(frame));
+  } else {
+    feeds.forEach(loadFeed);
+  }
+
   if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
@@ -340,7 +408,7 @@ const slideLabel = i18n(lang, 'carouselSlide');
       .concept-copy, .concept-imgs,
       .ob-head, .ob-flow-pc, .ob-flow-sp, .ob-cta,
       .about-grid, .recruit-left, .recruit-right,
-      .news-grid, .online-grid, .ig-head, .ig-grid, .ig-cta, #faq .inner
+      .news-grid, .online-grid, .social-head, .social-grid, #faq .inner
     `);
     for (const group of groups) {
       if (group.getBoundingClientRect().top >= window.innerHeight) observer.observe(group);
@@ -863,68 +931,108 @@ const slideLabel = i18n(lang, 'carouselSlide');
     display: block;
   }
 
-  /* ===== INSTAGRAM ===== */
-  .instagram {
+  /* ===== SNS TIMELINES ===== */
+  .social {
     padding: var(--section-padding-top) 0 var(--section-padding-bottom);
     background: var(--color-bg-soft);
   }
 
-  .ig-head {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 48px;
-  }
-
-  .ig-grid + .ig-cta {
-    margin-top: 48px;
-  }
-
-  .ig-head + .ig-cta {
-    margin-top: 0;
-  }
-
-  .ig-title-sp {
-    display: none;
-  }
-
-  .ig-grid {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .social-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 920px;
+    margin: 30px auto 0;
   }
 
-  .ig-item {
+  .social-feed {
+    min-width: 0;
+    padding: 18px 12px 12px;
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    background: var(--color-white);
+    container-type: inline-size;
+  }
+
+  .feed-heading {
+    margin: 0 0 16px;
+    font-family: var(--font-en-serif);
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: 0.06em;
+    color: var(--color-navy);
+  }
+
+  .heading-facebook {
+    --feed-icon: url('../../assets/brand/icons/facebook.svg');
+  }
+
+  .heading-instagram {
+    --feed-icon: url('../../assets/brand/icons/instagram-menu.svg');
+  }
+
+  .feed-heading a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    vertical-align: top;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* ヘッダーと同じSNSアイコンを、見出しの差し色で表示する。 */
+  .feed-heading a::before {
+    content: '';
+    width: 24px;
+    height: 24px;
+    background-color: var(--color-gold);
+    -webkit-mask: var(--feed-icon) center / contain no-repeat;
+    mask: var(--feed-icon) center / contain no-repeat;
+  }
+
+  .feed-heading a:hover,
+  .feed-heading a:focus-visible {
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+  }
+
+  .social-feed iframe {
     display: block;
-    aspect-ratio: 1;
-    overflow: hidden;
-    background: var(--color-bg-soft);
-  }
-
-  .ig-item :global(img) {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+    border: 0;
+    border-radius: 4px;
+    background: var(--color-white);
   }
 
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .ig-item :global(img) {
-      transition: filter var(--interaction-duration) ease;
+  @media (scripting: none) {
+    .social-feed iframe {
+      display: none;
     }
 
-    .ig-item:hover :global(img) {
-      filter: brightness(0.92);
+    .feed-heading {
+      margin-bottom: 0;
     }
   }
 
-  .ig-cta {
-    display: flex;
-    justify-content: center;
+  /* Instagramのプロフィールと正方形の投稿2行を基準に、横並びでは両方の高さを合わせる。 */
+  .social-feed .instagram-profile {
+    height: calc(67cqw + 225px);
+  }
+
+  @media (min-width: 900px) {
+    .social-feed [data-facebook-feed] {
+      height: calc(67cqw + 225px);
+    }
+  }
+
+  @media (max-width: 899px) {
+    .social-grid {
+      grid-template-columns: minmax(0, 526px);
+      justify-content: center;
+    }
   }
 
   /* ===== FAQ ===== */
@@ -1303,36 +1411,9 @@ const slideLabel = i18n(lang, 'carouselSlide');
       gap: 30px;
     }
 
-    .instagram,
+    .social,
     .faq {
       padding-top: 80px;
-    }
-
-    .ig-head {
-      margin-bottom: 30px;
-    }
-
-    .ig-item {
-      border-radius: 4px;
-    }
-
-    .ig-title-sp {
-      display: block;
-      margin: 0;
-      font-family: var(--font-jp);
-      font-weight: var(--section-title-weight);
-      font-size: var(--section-title-size);
-      color: var(--color-navy-deep);
-      text-align: center;
-    }
-
-    .ig-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .ig-grid + .ig-cta {
-      margin-top: 30px;
     }
 
     .faq {
@@ -1379,10 +1460,6 @@ const slideLabel = i18n(lang, 'carouselSlide');
       grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: center;
       gap: 40px;
-    }
-
-    .ig-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
