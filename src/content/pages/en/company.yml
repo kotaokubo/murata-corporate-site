@@ -1,7 +1,7 @@
 # AI による翻訳。日本語（../company.yml）を直したら、この訳も直す
 meta:
   title: About Us
-  description: Corporate philosophy, a message from the president, and company overview of Murata Jewelry.
+  description: A message from the president and an overview of Murata Jewelry.
 
 hero:
   eyebrow: ABOUT COMPANY
@@ -10,14 +10,45 @@ hero:
 subnav:
   - label: About Us
     href: /company/
+  - label: Corporate Philosophy
+    href: /philosophy/
   - label: History
     href: /history/
 
 philosophy:
-  eyebrow: PHILOSOPHY
   title: Corporate Philosophy
-  headline: Connecting love through partnership
-  body: As the foremost partner for everyone—including our staff, partners, and customers—we connect craftsmanship and sincerity to our customers and contribute to the future of the industry.
+  description: Our vision and the Murata Way at Murata Jewelry.
+  vision: Our Vision
+  headline: People shine and soar on the world stage
+  body: We strive to shine ourselves and bring prosperity to our partners, clients, industry and society. We pursue the Japanese quality that will enable us to flourish worldwide.
+  way: The Murata Way
+  principles:
+    - label: Management Philosophy
+      headline: Connecting love through partnership
+      body: |-
+        As the first choice of our staff, partners and clients, we will contribute to the future of our industry.
+    - label: Our Mission
+      headline: We are Jewelry Concierge.
+      body: |-
+        Let us develop a feel for the market and an eye for beauty, and become guides who can speak about the future of our industry.
+    - label: Management Policy
+      headline: A company where we can fulfill our potential
+      body: |-
+        Let us align our personal growth with the growth of the company so that each can contribute to the other.
+    - label: Our Approach
+      headline: Kind to people, exacting in our craft
+      body: |-
+        Let us create an open workplace by supporting, appreciating and forgiving one another.
+        Uncompromising craftsmanship is our promise to our customers.
+        Let us make products that meet the needs of our times.
+    - label: Our Business
+      headline: Creating a brilliant future
+      body: |-
+        We aim to build a sustainable company by nurturing people who shine and making jewelry that passes from generation to generation.
+    - label: Our Promise
+      headline: Employee First
+      body: |-
+        We are committed to building a company where employees feel happy.
 
 message:
   eyebrow: MESSAGE
@@ -79,8 +110,7 @@ profile:
       value: "33"
     - label: Business
       value: |
-        Jewelry manufacturing and wholesale
-        Jewelry import and export
+        Jewelry import, export, manufacturing and wholesale
         Jewelry processing in general
     - label: Memberships
       value: |

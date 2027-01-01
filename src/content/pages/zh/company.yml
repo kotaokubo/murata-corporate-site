@@ -1,7 +1,7 @@
 # AI による翻訳。日本語（../company.yml）を直したら、この訳も直す
 meta:
   title: 关于村田宝饰
-  description: 村田宝饰的企业理念、代表致辞与公司概要。
+  description: 村田宝饰的代表致辞与公司概要。
 
 hero:
   eyebrow: ABOUT COMPANY
@@ -10,14 +10,45 @@ hero:
 subnav:
   - label: 关于村田宝饰
     href: /company/
+  - label: 企业理念
+    href: /philosophy/
   - label: 沿革
     href: /history/
 
 philosophy:
-  eyebrow: PHILOSOPHY
   title: 企业理念
-  headline: 以伙伴关系连接爱
-  body: 作为包括员工、合作方与客户在内的各位“最重要的伙伴”，我们将工匠技艺与真心传达给顾客，为行业的未来做出贡献。
+  description: 介绍村田宝饰的愿景与村田Way。
+  vision: 愿景
+  headline: 让人闪耀，展翅世界
+  body: 我们努力让自己发光，并为合作伙伴、客户、行业和社会创造丰足的未来。我们追求能在世界舞台上大放异彩的日本品质。
+  way: 村田Way
+  principles:
+    - label: 经营理念
+      headline: 以伙伴关系连接爱
+      body: |-
+        作为员工、合作伙伴和客户等各位的“首选伙伴”，我们将为行业的未来作出贡献。
+    - label: 我们的使命
+      headline: We are Jewelry Concierge.
+      body: |-
+        培养对市场行情的洞察力和审美眼光，成为能够讲述行业未来的引路人。
+    - label: 经营方针
+      headline: 共建能够实现自我价值的好公司
+      body: |-
+        让个人与公司的成长方向相互契合，建立彼此成就的关系。
+    - label: 我们的态度
+      headline: 待人以善，待物以严
+      body: |-
+        以爱相互支持、认可和包容，营造沟通顺畅的工作环境。
+        精益求精的制作，是我们对顾客的承诺。
+        让我们打造符合时代需求的产品。
+    - label: 业务领域
+      headline: 创造闪耀的未来
+      body: |-
+        我们致力于培养闪耀的人才，打造代代相传的产品，实现公司的可持续发展。
+    - label: 承诺
+      headline: Employee First
+      body: |-
+        我们将致力于建设一家让员工切身感受到幸福的公司。
 
 message:
   eyebrow: MESSAGE
@@ -82,8 +113,7 @@ profile:
       value: 33名
     - label: 业务内容
       value: |
-        珠宝制造批发
-        珠宝进出口业务
+        珠宝进出口、制造与批发
         珠宝加工综合业务
     - label: 所属团体
       value: |

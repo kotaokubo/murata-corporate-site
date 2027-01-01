@@ -89,8 +89,8 @@ craft:
       label: Polishing & completion
 
 repair:
-  eyebrow: REPAIR
-  title: Repair & Processing
+  eyebrow: Repair & Craft
+  title: Repair & Craft
   body: |
     Skilled artisans carefully repair and process each of your treasured pieces of jewelry one by one.
     “The shop where I bought it has closed.” “Another store turned me down.”

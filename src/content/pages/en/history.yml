@@ -10,6 +10,8 @@ hero:
 subnav:
   - label: About Us
     href: /company/
+  - label: Corporate Philosophy
+    href: /philosophy/
   - label: History
     href: /history/
 

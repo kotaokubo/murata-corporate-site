@@ -89,7 +89,7 @@ craft:
       label: 抛光・完成
 
 repair:
-  eyebrow: REPAIR
+  eyebrow: Repair & Craft
   title: 修理与加工
   body: |
     熟练工匠将顾客珍贵的珠宝一件一件精心修理与加工。

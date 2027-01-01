@@ -1,7 +1,7 @@
 # 村田宝飾について（区分 A：事務の方が承認なしで直せる）
 meta:
   title: 村田宝飾について
-  description: 村田宝飾の企業理念・代表挨拶・会社概要です。
+  description: 村田宝飾の代表挨拶・会社概要です。
 
 hero:
   eyebrow: ABOUT COMPANY
@@ -10,14 +10,45 @@ hero:
 subnav:
   - label: 村田宝飾について
     href: /company/
+  - label: 企業理念
+    href: /philosophy/
   - label: 沿革
     href: /history/
 
 philosophy:
-  eyebrow: PHILOSOPHY
   title: 企業理念
-  headline: パートナーシップで愛をつなぐ
-  body: スタッフ・協力先・得意先を含めた皆様にとって「一番のパートナー」として、職人の技と真心をお客様に繋ぎ、業界の未来に貢献していきます。
+  description: 村田宝飾のビジョンと村田Wayをご紹介します。
+  vision: ビジョン
+  headline: 人が輝く　世界で翔く
+  body: 私たちは自らが輝き、協力先、得意先、業界、社会の豊かさの実現に挑戦します。そして、世界で飛躍できるジャパンクオリティを追求します。
+  way: 村田Way
+  principles:
+    - label: 経営理念
+      headline: パートナーシップで愛をつなぐ
+      body: |-
+        スタッフ・協力先・得意先を含めた皆様にとって「一番のパートナー」として、業界の未来に貢献していきます。
+    - label: 私たちの使命
+      headline: We are Jewelry Concierge.
+      body: |-
+        相場観・審美眼を養い、明日の業界を語れる案内人になろう。
+    - label: 経営方針
+      headline: 自己実現できるいい会社にしよう
+      body: |-
+        個人と会社の成長の方向性を連動させることで、互いに貢献しあえる関係を構築しよう。
+    - label: 私たちの姿勢
+      headline: ヒトに優しく　モノに厳しく
+      body: |-
+        支え愛・認め愛・許し愛の実践を通して、風通しのよい職場にしよう。
+        妥協なきモノづくりは、お客様との約束。
+        時代が求める商品をつくろう。
+    - label: 事業領域
+      headline: 輝く未来創造業
+      body: |-
+        輝く人財を育て、代々引き継がれる商品をつくることで、持続可能な会社を目指します。
+    - label: 約束
+      headline: Employee First
+      body: |-
+        社員が幸せを実感できる会社づくりに精進します。
 
 message:
   eyebrow: MESSAGE
@@ -82,8 +113,7 @@ profile:
       value: 33名
     - label: 事業内容
       value: |
-        宝飾品製造卸
-        宝飾品輸出入業務
+        宝飾品輸出入製造卸
         宝飾品加工全般
     - label: 所属団体
       value: |
