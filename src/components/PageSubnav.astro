@@ -80,6 +80,18 @@ const currentKey = pageKeyFromPath(currentPath);
     border-bottom-color: var(--color-navy-12);
   }
 
+  @media (max-width: 599px) {
+    .page-subnav-list:has(> li:nth-child(3)) {
+      width: calc(100% - 16px);
+      justify-content: space-evenly;
+    }
+
+    .page-subnav-list:has(> li:nth-child(3)) .page-subnav-item {
+      padding-inline: clamp(3px, 2vw, 12px);
+      letter-spacing: 0;
+    }
+  }
+
   @media (max-width: 1099px) {
     .page-subnav-list {
       width: min(100% - 48px, var(--sp-content-width));

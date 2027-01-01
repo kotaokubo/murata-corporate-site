@@ -1,0 +1,202 @@
+---
+import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../PageHero.astro';
+import PageSubnav from '../PageSubnav.astro';
+import SectionHeading from '../SectionHeading.astro';
+import pageHeroImg from '../../assets/images/company/page-hero.png';
+import philosophyImage from '../../assets/images/top/about.jpg';
+import {
+  type Lang,
+  alternatesFor,
+  pageEntryId,
+  t as i18n,
+} from '../../lib/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'ja' } = Astro.props;
+
+const entry = await getEntry('companyPage', pageEntryId('company', lang));
+if (!entry) throw new Error(`src/content/pages/${pageEntryId('company', lang)}.yml が見つかりません`);
+const { philosophy: t, subnav } = entry.data;
+const alternates = alternatesFor('/philosophy/', Astro.site!);
+
+// ページ見出しの背景で、内容を伝えない飾りの写真
+const heroAlt = '';
+---
+<BaseLayout title={t.title} description={t.description} lang={lang} alternates={alternates}>
+  <PageHero
+    title={t.title}
+    eyebrow="PHILOSOPHY"
+    image={pageHeroImg}
+    imageAlt={heroAlt}
+  />
+  <PageSubnav items={subnav} currentPath={Astro.url.pathname} lang={lang} />
+
+
+  <section class="vision">
+    <div class="inner">
+      <div class="vision-copy">
+        <SectionHeading eyebrow="VISION" title={t.vision} />
+        <p class="headline">{t.headline}</p>
+        <p class="body">{t.body}</p>
+      </div>
+      <Image
+        src={philosophyImage}
+        alt={i18n(lang, 'altAbout')}
+        width={598}
+        widths={[342, 598, 1196]}
+        sizes="(max-width: 599px) calc(100vw - 48px), (max-width: 899px) 640px, 560px"
+      />
+    </div>
+  </section>
+
+  <section class="way">
+    <div class="inner">
+      <SectionHeading eyebrow="MURATA WAY" title={t.way} align="center" />
+      <div class="principles">
+        {t.principles.map((item) => (
+          <section class="principle">
+            <h3>{item.label}</h3>
+            <p class="headline">{item.headline}</p>
+            <p class="body">{item.body}</p>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .inner {
+    width: min(100% - 48px, var(--content-width));
+    margin-inline: auto;
+  }
+
+  .vision, .way {
+    padding-block: var(--section-padding-top) var(--section-padding-bottom);
+  }
+
+  .vision .inner {
+    display: grid;
+    grid-template-columns: 1fr 1.12fr;
+    align-items: center;
+    gap: clamp(44px, 6vw, 96px);
+  }
+
+  .vision img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .headline {
+    margin: 0;
+    color: var(--color-navy);
+    font: 500 22px/1.6 var(--font-jp);
+    letter-spacing: 0.04em;
+    text-wrap: balance;
+  }
+
+  .vision .headline {
+    margin-block: 32px 20px;
+    font-size: clamp(26px, 2.3vw, 34px);
+    letter-spacing: 0.08em;
+  }
+
+  .body {
+    margin: 0;
+    font: 400 16px/1.95 var(--font-jp);
+    color: var(--color-ink);
+    letter-spacing: 0.025em;
+    white-space: pre-line;
+    line-break: strict;
+  }
+
+  .way {
+    background: var(--color-bg-soft);
+  }
+
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 64px 8%;
+    margin-top: 72px;
+  }
+
+  .principle {
+    position: relative;
+    padding-top: 32px;
+    border-top: 1px solid var(--color-line);
+  }
+
+  /* 見出しの罫線に小さな宝石を留める */
+  .principle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translateY(-50%) rotate(45deg);
+    width: 11px;
+    height: 11px;
+    background: conic-gradient(from 45deg, #ddc191, var(--color-gold) 25%, #f5e2bd 50%, #ae7835 75%, #ddc191);
+    box-shadow: 0 0 0 5px var(--color-bg-soft);
+  }
+
+  .principle h3 {
+    margin: 0 0 12px;
+    font: 500 15px/1.5 var(--font-jp);
+    color: #86622e;
+    letter-spacing: 0.1em;
+  }
+
+  .principle .body {
+    margin-top: 16px;
+    font-size: 15px;
+  }
+
+  @media (max-width: 1099px) {
+    .inner {
+      width: min(100% - 48px, var(--sp-content-width));
+    }
+    .headline {
+      font-size: 18px;
+    }
+    .vision .headline {
+      font-size: clamp(19px, 5.3vw, 24px);
+      margin-block: 24px 16px;
+      letter-spacing: 0.04em;
+    }
+    .body, .principle .body {
+      font-size: 14px;
+      letter-spacing: 0;
+    }
+    .principles {
+      gap: 48px 6%;
+      margin-top: 48px;
+    }
+    .principle {
+      padding-top: 22px;
+    }
+    .principle h3 {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .principle .body {
+      margin-top: 12px;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .vision .inner, .principles {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .vision .inner {
+      max-width: 640px;
+    }
+  }
+</style>

@@ -90,7 +90,7 @@ craft:
       label: 磨き上げ・完成
 
 repair:
-  eyebrow: REPAIR
+  eyebrow: Repair & Craft
   title: 修理・加工
   body: |
     お客様の大切なジュエリーを、熟練の職人が一点一点丁寧に修理・加工いたします。

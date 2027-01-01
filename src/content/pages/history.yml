@@ -10,6 +10,8 @@ hero:
 subnav:
   - label: 村田宝飾について
     href: /company/
+  - label: 企業理念
+    href: /philosophy/
   - label: 沿革
     href: /history/
 

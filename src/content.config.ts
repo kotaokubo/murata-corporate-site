@@ -172,10 +172,17 @@ const companyPage = defineCollection({
     }),
     subnav: subnavSchema,
     philosophy: obj({
-      eyebrow: nonEmpty,
       title: nonEmpty,
+      description: nonEmpty,
+      vision: nonEmpty,
       headline: nonEmpty,
       body: nonEmpty,
+      way: nonEmpty,
+      principles: z.array(obj({
+        label: nonEmpty,
+        headline: nonEmpty,
+        body: nonEmpty,
+      })).min(1),
     }),
     message: obj({
       eyebrow: nonEmpty,

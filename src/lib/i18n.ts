@@ -8,15 +8,17 @@ export const langs: Lang[] = ['ja', 'en', 'zh'];
 export const translatedPages: readonly string[] = [
   '/',
   '/company/',
+  '/philosophy/',
   '/history/',
   '/business/',
   '/partners/',
 ];
 
-/** 将来訳す5ページ（ナビの言語切り替え・リンク方針の前提） */
+/** 翻訳対象のページ（ナビの言語切り替え・リンク方針の前提） */
 export const translatablePaths: readonly string[] = [
   '/',
   '/company/',
+  '/philosophy/',
   '/history/',
   '/business/',
   '/partners/',
@@ -176,7 +178,7 @@ const dictionaries: Record<Lang, Dict> = {
     timelineAria: 'Company history timeline',
     businessFlowAria: 'Business flow',
     wholesaleCarousel: 'Products',
-    repairCarousel: 'Repair & processing',
+    repairCarousel: 'Repair & Craft',
     tokyoMapAria: 'Map of Tokyo store (opens in a new tab)',
     tokyoGalleryCarousel: 'Store gallery',
     altWholesale1: 'Diamond ring displayed on a stand',
