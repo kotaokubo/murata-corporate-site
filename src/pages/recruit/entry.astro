@@ -3,7 +3,6 @@
 import { getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
-import pageHeroImg from '../../assets/images/recruit/page-hero.png';
 import { recruitEmail } from '../../lib/site';
 
 const entry = await getEntry('entryPage', 'entry');
@@ -11,15 +10,11 @@ if (!entry) throw new Error('src/content/pages/entry.yml が見つかりませ�
 const t = entry.data;
 
 const f = t.form.fields;
-// ページ見出しの背景で、内容を伝えない飾りの写真
-const heroAlt = '';
 ---
 <BaseLayout title={t.meta.title} description={t.meta.description} contactBg={{ pc: 'white', sp: 'white' }}>
   <PageHero
     title={t.hero.title}
     eyebrow={t.hero.eyebrow}
-    image={pageHeroImg}
-    imageAlt={heroAlt}
   />
 
   <section class="lead-section">

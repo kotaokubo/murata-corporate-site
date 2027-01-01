@@ -21,47 +21,44 @@ ourBusiness:
   eyebrow: OUR BUSINESS
   title: From purchase to aftercare, leave it all to us.
   body: |
-    Beyond selling high-quality jewelry, Murata Jewelry creates original pieces
-    and repairs and remodels our customers’ treasured jewelry—meeting every request.
+    We buy gemstones in Japan and overseas, then design and craft original jewelry in our workshops to bring out the character of each stone.
 
-    Our strength is handling everything in one place: sourcing quality materials, design and crafting in our own atelier, quality checks,
-    sales to customers in Japan and abroad, and repair and processing.
-    Drawing on these five strengths, we meet a wide range of needs. Please feel free to consult us.
+    After purchase, our jewelry concierges work with our craftspeople to resize rings, give treasured gems a new setting and meet your individual needs.
   ctaLabel: Learn more >
   steps:
     - en: 01 SOURCING
-      ja: Sourcing
-    - en: 02 PLANNING & CRAFTING
-      ja: Planning & crafting
+      ja: Gemstone sourcing
+    - en: 02 DESIGN & CRAFT
+      ja: Design & crafting
     - en: 03 INSPECTION
       ja: Inspection
     - en: 04 SALES
       ja: Sales
-    - en: 05 REPAIR & CRAFT
-      ja: Repair & Craft
+    - en: 05 AFTER SERVICE
+      ja: Repair & processing
+      remodel: Remodeling
   sp:
     title: |
       From purchase to aftercare,
       leave it all to us.
     body: |
-      Beyond selling high-quality jewelry, Murata Jewelry creates original pieces and repairs and remodels our customers’ treasured jewelry—meeting every request.
+      We buy gemstones in Japan and overseas, then design and craft original jewelry in our workshops to bring out the character of each stone.
 
-      Our strength is handling everything in one place: sourcing quality materials, design and crafting in our own atelier, quality checks, sales to customers in Japan and abroad, and repair and processing.
-      Drawing on these five strengths, we meet a wide range of needs. Please feel free to consult us.
+      After purchase, our jewelry concierges work with our craftspeople to resize rings, give treasured gems a new setting and meet your individual needs.
 
 about:
   eyebrow: ABOUT
   title: About Murata Jewelry
   body: |
     Since our founding in 1979, we have delivered high-quality jewelry from our base in Matsuyama, Ehime.
-    Today, we operate from four locations: our Matsuyama head office, Tokyo main store, Kofu branch, and Osaka sales office. With skilled craftsmanship and an eye for beauty as our foundation, we will continue to pursue brilliance that is treasured across generations.
+    Today, we operate from four locations: our Matsuyama head office, Tokyo head office, Kofu branch, and Osaka sales office. With skilled craftsmanship and an eye for beauty as our foundation, we will continue to pursue brilliance that is treasured across generations.
   ctaLabel: Learn more >
   sp:
     eyebrow: ABOUT
     body: |
       Since our founding in 1979, we have delivered high-quality jewelry from our base in Matsuyama, Ehime.
 
-      Today, we operate from four locations: our Matsuyama head office, Tokyo main store, Kofu branch, and Osaka sales office. With skilled craftsmanship and an eye for beauty as our foundation, we will continue to pursue brilliance that is treasured across generations.
+      Today, we operate from four locations: our Matsuyama head office, Tokyo head office, Kofu branch, and Osaka sales office. With skilled craftsmanship and an eye for beauty as our foundation, we will continue to pursue brilliance that is treasured across generations.
 
 recruit:
   eyebrow: RECRUIT

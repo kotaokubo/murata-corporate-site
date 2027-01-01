@@ -2,21 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { getEntry, render } from 'astro:content';
-import pageHeroImg from '../assets/images/company/page-hero.png';
 
 const entry = await getEntry('legal', 'privacy');
 if (!entry) throw new Error('src/content/legal/privacy.md がありません');
 const { Content } = await render(entry);
-
-// ページ見出しの背景で、内容を伝えない飾りの写真
-const heroAlt = '';
 ---
 <BaseLayout title={entry.data.title} description="村田宝飾株式会社の個人情報の取り扱いについて。">
   <PageHero
     title={entry.data.title}
     eyebrow="PRIVACY POLICY"
-    image={pageHeroImg}
-    imageAlt={heroAlt}
   />
   <section class="legal-section">
     <div class="inner">

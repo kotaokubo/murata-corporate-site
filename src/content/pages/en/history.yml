@@ -21,13 +21,13 @@ intro:
   body: |
     Since our founding in 1979, Murata Jewelry has continued as a jewelry manufacturer and wholesaler.
     From Matsuyama, Ehime—a land rich in nature and history—across Japan, and out into the world.
-    Trade that began with exhibitions in Shikoku has grown through milestones including our expansion into Okachimachi, Tokyo, the industry’s first ISO 9001 certification, and the opening of our own atelier and online shop. Here we introduce the path we have walked with the changing times.
+    Our business began with retailers in Shikoku and has grown through milestones including our expansion into Okachimachi, Tokyo, the industry’s first ISO 9001 certification, and the opening of our own atelier and online shop. Here we introduce the path we have walked with the changing times.
   sp:
     eyebrow: OUR HISTORY
     body: |
       Since our founding in 1979, Murata Jewelry has continued as a jewelry manufacturer and wholesaler.
       From Matsuyama, Ehime—a land rich in nature and history—across Japan, and out into the world.
-      Trade that began with exhibitions in Shikoku has grown through milestones including our expansion into Okachimachi, Tokyo, the industry’s first ISO 9001 certification, and the opening of our own atelier and online shop. Here we introduce the path we have walked with the changing times.
+      Our business began with retailers in Shikoku and has grown through milestones including our expansion into Okachimachi, Tokyo, the industry’s first ISO 9001 certification, and the opening of our own atelier and online shop. Here we introduce the path we have walked with the changing times.
 
 timeline:
   - date: "1979"
@@ -44,8 +44,6 @@ timeline:
     text: Established local subsidiary “Santamates Gem” in Bangkok
   - date: Apr 1999
     text: New head office building completed in Nakamura, Matsuyama
-  - date: Dec 1999
-    text: Held 20th anniversary founding party
   - date: Apr 2001
     text: Opened Tokyo Branch in Okachimachi; joined Jewelry Town Okachimachi and exhibited at JTO
   - date: Jul 2002
@@ -69,13 +67,13 @@ timeline:
   - date: Aug 2016
     text: Issued bank-guaranteed private placement bonds (issue amount ¥100 million)
   - date: Sep 2016
-    text: Built / relocated atelier building with expansion of the head office production division
+    text: Opened a new workshop and relocated operations as the processing department at headquarters expanded
   - date: Mar 2018
     text: Tokyo Head Office relocated to a new building in Okachimachi
   - date: Nov 2018
-    text: Established Murata Jewelry Hong Kong Limited
+    text: Established Hong Kong Murata Limited
   - date: Mar 2020
-    text: Closed Murata Jewelry Hong Kong Limited
+    text: Closed Hong Kong Murata Limited
   - date: Apr 2020
     text: Established membership online shop “The Jewelry Concierge” for jewelry retailers
     sp:
@@ -103,6 +101,8 @@ houseBrands:
       text: Launched “Quadrille × Italy”
     - date: "2014"
       text: Launched “minette”
+    - date: "2017"
+      text: Discontinued our house brands to shift from exhibitions to manufacturing and processing
   noteBefore: '* For details on each brand, see the “'
   noteLinkLabel: Our Business
   noteAfter: '” page.'

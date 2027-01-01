@@ -3,11 +3,7 @@ import { footerNavPc, footerNavSp, sns } from '../lib/site';
 import {
   type Lang,
   hrefForLang,
-  htmlLang,
-  hreflangCode,
   labelWithUntranslatedSuffix, untranslatedSuffix,
-  languageSwitchHref,
-  langs,
   localizedPath,
   t,
 } from '../lib/i18n';
@@ -23,7 +19,6 @@ const { lang = 'ja' } = Astro.props;
 const year = new Date().getFullYear();
 const logoAlt = `${t(lang, 'siteName')} ${t(lang, 'companyNameEn')}`;
 const homeHref = localizedPath('/', lang);
-const currentPath = Astro.url.pathname;
 
 const footerLabelKey: Record<string, string> = {
   '会社概要': 'footerCompany',
@@ -80,14 +75,6 @@ const linkAttrs = (item: { href: string; label: string; external?: boolean }) =>
 
 const isFaq = (label: string) => label === 'FAQ';
 
-const langItems = langs.map((code) => ({
-  code,
-  label: t(lang, code === 'ja' ? 'langJa' : code === 'en' ? 'langEn' : 'langZh'),
-  href: languageSwitchHref(currentPath, code),
-  current: code === lang,
-  hreflang: hreflangCode[code],
-  htmlLangAttr: htmlLang[code],
-}));
 ---
 <footer class="footer">
   <div class="footer-inner">
@@ -168,25 +155,6 @@ const langItems = langs.map((code) => ({
     </div>
 
     <hr class="footer-rule" />
-
-    <p class="lang lang--footer" aria-label={t(lang, 'langLabel')}>
-      {langItems.map((item, i) => (
-        <>
-          {i > 0 && <span class="lang-sep" aria-hidden="true">/</span>}
-          {item.current ? (
-            <span class="lang-current" aria-current="true">{item.label}</span>
-          ) : (
-            <a
-              class="lang-other"
-              href={item.href}
-              hreflang={item.hreflang}
-              lang={item.htmlLangAttr}
-            >{item.label}</a>
-          )}
-        </>
-      ))}
-    </p>
-
   </div>
   <div class="copyright-band">
     <p class="copyright">© {year} MURATA JEWELRY All Rights Reserved.</p>
@@ -197,7 +165,7 @@ const langItems = langs.map((code) => ({
   .footer {
     background: var(--gradient-navy);
     color: var(--color-white);
-    padding: 64px 0 0;
+    padding: 32px 0 0;
   }
 
   .footer-inner {
@@ -206,14 +174,14 @@ const langItems = langs.map((code) => ({
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 26px;
+    gap: 18px;
   }
 
   .footer-top--pc {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 40px;
+    gap: 20px;
     width: 100%;
   }
 
@@ -237,8 +205,8 @@ const langItems = langs.map((code) => ({
   }
 
   .footer-logo-img--pc {
-    width: 240px;
-    height: 54.545px;
+    width: 184px;
+    height: auto;
   }
 
   .footer-logo-img--sp {
@@ -256,7 +224,7 @@ const langItems = langs.map((code) => ({
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 26px;
+    gap: 18px;
   }
 
   .footer-nav a {
@@ -277,9 +245,10 @@ const langItems = langs.map((code) => ({
 
   .footer-nav--sp ul {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
-    gap: 12px;
+    gap: 6px 18px;
   }
 
   .footer-nav--sp li {
@@ -288,7 +257,7 @@ const langItems = langs.map((code) => ({
 
   .footer-nav--sp a {
     display: block;
-    padding: 0;
+    padding-block: 4px;
     min-height: 0;
     font-size: 13px;
     letter-spacing: 1.024px;
@@ -300,7 +269,7 @@ const langItems = langs.map((code) => ({
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 60px;
+    gap: 32px;
     margin: 0;
     padding: 0;
   }
@@ -324,49 +293,18 @@ const langItems = langs.map((code) => ({
     border-top: 1px solid rgba(181, 138, 74, 0.6);
   }
 
-  .lang {
-    display: flex;
-    align-items: center;
-    margin: 0;
-    font-family: var(--font-en-sans);
-    font-weight: 400;
-  }
-
-  .lang--footer {
-    align-self: flex-start;
-    height: 32px;
-    gap: 10px;
-    font-size: 14px;
-    letter-spacing: 3.84px;
-  }
-
-  .lang-current {
-    color: var(--color-white);
-  }
-
-  .lang-other {
-    color: var(--color-white-78);
-    text-decoration: none;
-  }
-
-  .lang-sep {
-    color: var(--color-gold);
-  }
-
   @media (hover: hover) and (pointer: fine) {
-    .footer-nav a:hover,
-    .lang--footer .lang-other:hover {
+    .footer-nav a:hover {
       color: var(--color-gold);
     }
   }
 
-  /* PC：最下部のコピーライト帯（Figma：高さ 52、#031655） */
   .copyright-band {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 52px;
-    margin-top: 26px;
+    min-height: 36px;
+    margin-top: 0;
     background: var(--color-navy);
   }
 
@@ -382,7 +320,7 @@ const langItems = langs.map((code) => ({
 
   @media (max-width: 1099px) {
     .footer {
-      padding: 60px 24px 40px;
+      padding: 28px 20px 20px;
     }
 
     .footer-inner {
@@ -396,6 +334,7 @@ const langItems = langs.map((code) => ({
 
     .footer-top--sp {
       display: flex;
+      gap: 16px;
     }
 
     .footer-nav--sp a {
@@ -403,25 +342,17 @@ const langItems = langs.map((code) => ({
     }
 
     .footer-sns {
-      gap: 40px;
+      gap: 20px;
     }
 
     .footer-rule {
       border-top-color: var(--color-white-45);
     }
 
-    .lang-other {
-      color: var(--color-white-70);
-    }
-
-    .lang-sep {
-      color: var(--color-white-45);
-    }
-
     .copyright-band {
       display: block;
       height: auto;
-      margin-top: 20px;
+      margin-top: 14px;
       background: none;
     }
 
@@ -430,14 +361,6 @@ const langItems = langs.map((code) => ({
       color: var(--color-white-45);
     }
 
-    .lang--footer {
-      align-self: center;
-      height: auto;
-      gap: 16px;
-      letter-spacing: normal;
-      line-height: 23px;
-      justify-content: center;
-    }
   }
   @media (min-width: 900px) and (max-width: 1099px) {
     .footer-inner {
@@ -445,9 +368,6 @@ const langItems = langs.map((code) => ({
     }
 
     .footer-nav--sp ul {
-      flex-direction: row;
-      flex-wrap: wrap;
-      justify-content: center;
       gap: 12px 24px;
     }
   }

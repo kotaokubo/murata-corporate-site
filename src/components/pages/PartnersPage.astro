@@ -13,7 +13,6 @@ import {
   pageEntryId,
 } from '../../lib/i18n';
 
-import heroImg from '../../assets/images/partners/hero.png';
 
 interface Props {
   lang?: Lang;
@@ -33,8 +32,6 @@ const faqVisible = t.faq.items.filter((item) => item.answer.trim().length > 0);
     title={t.pageHero.title}
     titleSp={t.pageHero.sp?.title}
     eyebrow={t.pageHero.eyebrow}
-    image={heroImg}
-    imageAlt=""
   />
 
   <!-- INTRO -->

@@ -88,6 +88,7 @@ const homePage = defineCollection({
             obj({
               en: nonEmpty,
               ja: nonEmpty,
+              remodel: nonEmpty.optional(),
             }),
           )
           .length(5),
@@ -314,12 +315,9 @@ const businessPage = defineCollection({
     repair: obj({
       eyebrow: nonEmpty,
       title: nonEmpty,
-      body: nonEmpty,
+      services: z.array(obj({ title: nonEmpty, body: nonEmpty })).length(2),
       slides: z.array(captionSlide).length(2),
       sp: obj({
-        lead: nonEmpty,
-        services: nonEmpty,
-        closing: nonEmpty,
         slides: z.array(captionSlide).length(2).optional(),
       }).optional(),
     }),
@@ -341,7 +339,7 @@ const businessPage = defineCollection({
             body: nonEmpty,
           }),
         )
-        .length(4),
+        .length(6),
     }),
     tokyo: obj({
       eyebrow: nonEmpty,
@@ -363,7 +361,7 @@ const businessPage = defineCollection({
             body: nonEmpty,
           }),
         )
-        .length(2),
+        .length(3),
     }),
     onlineShop: obj({
       eyebrow: nonEmpty,

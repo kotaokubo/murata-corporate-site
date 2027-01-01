@@ -9,15 +9,13 @@ hero:
 
 wholesale:
   eyebrow: BUSINESS FLOW
-  title: Jewelry Import & Wholesale
+  title: Gemstone Sourcing, Jewelry Making & Sales
   intro: |
     Discerning quality, selecting, and creating.
     Through integrated craftsmanship, we deliver jewelry passed down across generations.
   body: |
-    We offer a wide range of fine jewelry—diamonds, colored stones, pearls, and more carefully selected from Japan and abroad—and deliver them to jewelry retailers nationwide.
-    Drawing on a sourcing network built over many years and a discerning eye, we select products with a focus on quality and propose pieces of real value.
-    The appeal held in each piece of jewelry, on to the customers beyond.
-    We value delivering jewelry that is loved for years and passed down across generations.
+    We examine the color and brilliance of diamonds, colored stones and pearls sourced in Japan and abroad, then create designs that bring out the character of each stone.
+    Our craftspeople make each piece in our workshops. We inspect the settings and finish before delivering the jewelry to retailers in Japan and overseas.
   steps:
     - en: 01 SOURCING
       ja: Sourcing
@@ -51,21 +49,20 @@ wholesale:
       - en: "06  DELIVERY"
         ja: Delivery
     body: |
-      We offer a wide range of fine jewelry—diamonds, colored stones, pearls, and more carefully selected from Japan and abroad—and deliver them to jewelry retailers nationwide.
-      Drawing on a sourcing network built over many years and a discerning eye, we select products with a focus on quality and propose pieces of real value.
-      The appeal held in each piece of jewelry, on to the customers beyond.
-      We value delivering jewelry that is loved for years and passed down across generations.
+      We examine the color and brilliance of diamonds, colored stones and pearls sourced in Japan and abroad, then create designs that bring out the character of each stone.
+      Our craftspeople make each piece in our workshops. We inspect the settings and finish before delivering the jewelry to retailers in Japan and overseas.
 
 workshop:
   eyebrow: WORKSHOP
   title: From Custom Jewelry to Repairs
   body: |-
-    We have dedicated jewelry workshops at our Matsuyama headquarters and on the fifth floor of our Tokyo store.
+    We run our own jewelry workshops at our Matsuyama headquarters and on the fifth floor of our Tokyo head office.
 
-    Our craftspeople from Japan, India and the Philippines create one-of-a-kind jewelry and repair treasured pieces. They combine 3D CAD design and precision laser welding with careful hand finishing.
+    Craftspeople from Japan, India and the Philippines bring their skills together to create and repair jewelry.
+    We design each piece in 3D CAD. Our craftspeople then cast the metal, set the stones, polish and plate each piece by hand.
   slides:
     - caption: The workshop at our Matsuyama headquarters
-    - caption: The workshop on the fifth floor of our Tokyo store
+    - caption: The workshop on the fifth floor of our Tokyo head office
 
 craft:
   eyebrow: CRAFT
@@ -86,69 +83,60 @@ craft:
     - num: "07"
       label: Stone setting
     - num: "08"
-      label: Polishing & completion
+      label: Polishing, plating and completion
 
 repair:
-  eyebrow: Repair & Craft
-  title: Repair & Craft
-  body: |
-    Skilled artisans carefully repair and process each of your treasured pieces of jewelry one by one.
-    “The shop where I bought it has closed.” “Another store turned me down.”
-    Please feel free to consult us about such concerns as well.
-
-    Sizing / like-new finishing / stone setting / broken chains & bracelet repair / restringing / engraving & removing engraving / earring conversion / correcting ring deformation & distortion / remakes, and more
-
-    Passing jewelry filled with memories on to the next generation.
-    From intake to delivery, we take responsibility for every step.
+  eyebrow: AFTER SERVICE
+  title: Repairs & Remodeling
+  services:
+    - title: Repairs
+      body: Our craftspeople inspect each piece before resizing rings, repairing chains or resetting loose stones.
+    - title: Remodeling
+      body: We give cherished stones a new setting that suits your life today. A gemstone from an inherited ring, for example, can become a pendant.
   slides:
     - caption: Rhodium plating
     - caption: Laser welding
-  sp:
-    lead: Skilled artisans carefully repair and process each of your treasured pieces of jewelry one by one. “The shop where I bought it has closed.” “Another store turned me down.” Please feel free to consult us about such concerns as well.
-    services: Sizing / like-new finishing / stone setting / broken chains & bracelet repair / restringing / engraving & removing engraving / earring conversion / correcting ring deformation & distortion / remakes, and more
-    closing: |
-      Passing jewelry filled with memories on to the next generation.
-      From intake to delivery, we take responsibility for every step.
-    slides:
-      - caption: Rhodium plating
-      - caption: Laser welding
 
 endToEnd:
-  title: From purchase to aftercare, leave it all to us.
-  body: |
-    Centered on wholesale jewelry, Murata Jewelry supports you end to end—from original jewelry production to repair and remodeling.
-    Please feel free to consult us about anything related to treasured jewelry.
+  title: From Design and Development to Aftercare
+  body: Our jewelry concierges listen to your customers’ wishes and support you from the first design sketch to production, repairs and remodeling after purchase.
   sp:
     eyebrow: VALUE PROPOSITION
-    body: Centered on wholesale jewelry, Murata Jewelry supports you end to end—from original jewelry production to repair and remodeling. Please feel free to consult us about anything related to treasured jewelry.
+    body: Our jewelry concierges listen to your customers’ wishes and support you from the first design sketch to production, repairs and remodeling after purchase.
 
 strength:
   eyebrow: STRENGTH
   title: Strengths of Murata Jewelry
   cards:
-    - title: Product development
-      body: We develop products that anticipate the times, aligned with today’s lifestyles.
-    - title: Sourcing network
-      body: We have built strong networks with major markets in Japan and abroad, and procure high-quality materials.
-    - title: In-house atelier
-      body: In our own atelier, skilled artisans create and process each piece with careful handwork.
-    - title: Product freshness
-      body: Always looking ahead to trends of the times, we pursue quality and value.
+    - title: Our people
+      body: Our staff from Japan and China work with craftspeople from India and the Philippines. Our sales team listens to retailers and our showroom team welcomes visitors with care. We follow the Murata Way and hone our skills as jewelry concierges.
+    - title: A history of trust
+      body: Since our start with retailers in Shikoku in 1979, we have grown to serve around 600 clients in Japan and overseas. We present new pieces at four trade shows in Japan and four in Hong Kong each year.
+    - title: In-house craftsmanship
+      body: In Matsuyama and Tokyo, we make settings to suit each stone. We also resize rings and redesign heirloom jewelry.
+    - title: A wide selection
+      body: From diamonds and colored stones to pearls, we select everyday pieces and special occasion jewelry to suit your customers’ tastes and budgets.
+    - title: Sourcing expertise
+      body: Our longstanding relationships with suppliers in Japan and abroad help us find stones in the colors, brilliance and sizes you need.
+    - title: TJC
+      body: The Jewelry Concierge is our B2B shop exclusively for jewelry retailers. Browse and order from anywhere without waiting for a sales visit. Our team is available to answer product questions.
 
 tokyo:
   eyebrow: RETAIL STORE
   title: Tokyo Store
   company: Murata Jewelry Co., Ltd.
-  branch: Tokyo Head Office
+  branch: Tokyo Head Office, 1st Floor
   postal: 110-0005
   address: 5-7-5 Ueno, Taito-ku, Tokyo
-  building: Murata Jewelry Building 1F
+  building: Murata Jewelry Building
   telLabel: "TEL: 03-5817-4422"
   telHref: tel:0358174422
   mapLabel: MAP
   mapHref: https://maps.google.com/?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8F%B0%E6%9D%B1%E5%8C%BA%E4%B8%8A%E9%87%8E5-7-5+%E6%9D%91%E7%94%B0%E5%AE%9D%E9%A3%BE
   galleryLabel: GALLERY
   features:
+    - title: See our latest jewelry in person
+      body: Visit our store on the first floor of our Tokyo head office to hold our latest pieces, see the colors of the stones and examine the details of each finish.
     - title: Shopping in Chinese or English is available
       body: Staff who speak Chinese and English are always on hand. Customers who are not confident in Japanese can negotiate with peace of mind.
     - title: Live-selling space is also available
@@ -159,7 +147,7 @@ onlineShop:
   title: Online Shop
   overlay: The Jewelry Concierge
   body: |
-    “The Jewelry Concierge” is an online shop exclusively for jewelry retailers.
+    The Jewelry Concierge (TJC) is a B2B online shop exclusively for jewelry retailers.
     Please note that general customers cannot make purchases.
   ctaLabel: BtoB Online Shop >
   note: '* Account registration is required to use the BtoB shop'

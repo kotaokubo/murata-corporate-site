@@ -109,6 +109,26 @@ const langItems = langs.map((code) => ({
       <a href="#contact" class="contact-button" data-testid="header-contact">{t(lang, 'headerContact')}</a>
     </nav>
 
+    <details class="language">
+      <summary aria-label={t(lang, 'langLabel')} title={t(lang, 'langLabel')}>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <ellipse cx="12" cy="12" rx="4.5" ry="10" />
+          <path d="M2 12h20M4 6.5q8 3 16 0M4 17.5q8-3 16 0" />
+        </svg>
+      </summary>
+      <nav aria-label={t(lang, 'langLabel')}>
+        {langItems.map((item) => (
+          <a
+            href={item.href}
+            aria-current={item.current ? 'page' : undefined}
+            hreflang={item.hreflang}
+            lang={item.htmlLangAttr}
+          >{item.label}</a>
+        ))}
+      </nav>
+    </details>
+
     <button
       class="menu-button"
       type="button"
@@ -210,27 +230,26 @@ const langItems = langs.map((code) => ({
       ))}
     </ul>
 
-    <p class="lang lang--menu" aria-label={t(lang, 'langLabel')}>
-      {langItems.map((item, i) => (
-        <>
-          {i > 0 && <span class="lang-sep" aria-hidden="true">│</span>}
-          {item.current ? (
-            <span class="lang-current" aria-current="true">{item.label}</span>
-          ) : (
-            <a
-              class="lang-other"
-              href={item.href}
-              hreflang={item.hreflang}
-              lang={item.htmlLangAttr}
-            >{item.label}</a>
-          )}
-        </>
-      ))}
-    </p>
+
   </div>
 </div>
 
 <script>
+  const language = document.querySelector<HTMLDetailsElement>('.header .language');
+  if (language) {
+    const dismiss = (event: Event) => {
+      if (event.target instanceof Node && !language.contains(event.target)) language.open = false;
+    };
+    document.addEventListener('click', dismiss);
+    document.addEventListener('focusin', dismiss);
+    language.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && language.open) {
+        language.open = false;
+        language.querySelector('summary')?.focus();
+      }
+    });
+  }
+
   const button = document.querySelector<HTMLButtonElement>('.menu-button');
   const closeButton = document.querySelector<HTMLButtonElement>('.menu-close');
   const menu = document.getElementById('global-nav');
@@ -245,6 +264,7 @@ const langItems = langs.map((code) => ({
 
   const openMenu = () => {
     if (!button || !menu || !closeButton) return;
+    if (language) language.open = false;
     menu.hidden = false;
     menu.classList.add('is-open');
     button.setAttribute('aria-expanded', 'true');
@@ -313,17 +333,60 @@ const langItems = langs.map((code) => ({
     position: sticky;
     top: 0;
     z-index: 20;
-    opacity: 0.95;
     color: var(--color-white);
+    background: linear-gradient(180deg, #142561, var(--color-navy));
+    box-shadow: inset 0 -1px var(--color-gold);
   }
 
-  .header::before {
-    content: '';
+  .language {
+    position: relative;
+    margin-left: 14px;
+    flex: none;
+  }
+
+  .language summary {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 44px;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .language summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .language summary:hover,
+  .language[open] summary {
+    color: #e7c999;
+  }
+
+  .language nav {
     position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--gradient-navy-sp);
-    opacity: 0.95;
+    inset: 100% 0 auto auto;
+    min-width: 138px;
+    padding: 5px;
+    background: var(--color-white);
+    box-shadow: 0 6px 20px rgb(3 22 85 / 16%);
+    border-top: 2px solid var(--color-gold);
+  }
+
+  .language a {
+    display: block;
+    padding: 11px 18px;
+    color: var(--color-navy);
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .language a:hover,
+  .language a[aria-current] {
+    background: var(--color-bg-soft);
+  }
+
+  .language a[aria-current] {
+    font-weight: 600;
   }
 
   .header-inner {
@@ -359,16 +422,17 @@ const langItems = langs.map((code) => ({
   }
 
   .pc-nav {
+    margin-left: auto;
     display: flex;
     align-items: center;
-    gap: 40px;
+    gap: 22px;
   }
 
   .pc-nav-list {
     list-style: none;
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: clamp(13px, 1.75vw, 28px);
     margin: 0;
     padding: 0;
   }
@@ -396,7 +460,7 @@ const langItems = langs.map((code) => ({
     font-size: 14px;
     line-height: normal;
     color: var(--color-white);
-    letter-spacing: 1.5px;
+    letter-spacing: 1px;
     white-space: nowrap;
   }
 
@@ -423,6 +487,7 @@ const langItems = langs.map((code) => ({
     gap: 7px;
     width: 24px;
     height: 24px;
+    margin-inline: auto;
   }
 
   .menu-button-bars span {
@@ -462,7 +527,6 @@ const langItems = langs.map((code) => ({
   }
 
   .mobile-menu-bar > * {
-    opacity: 0.95;
   }
 
   .menu-close {
@@ -686,51 +750,22 @@ const langItems = langs.map((code) => ({
     max-width: none;
   }
 
-  .lang {
-    display: flex;
-    align-items: center;
-    margin: 0;
-    font-family: var(--font-en-sans);
-    font-weight: 400;
-  }
-
-  .lang--menu {
-    gap: 20px;
-    padding-top: 16px;
-    font-size: 13px;
-    letter-spacing: 0.04em;
-  }
-
-  .lang-current {
-    color: var(--color-white);
-  }
-
-  .lang--menu .lang-other {
-    color: var(--color-white);
-    text-decoration: none;
-  }
-
-  .lang-sep {
-    color: var(--color-white-45);
-  }
-
   @media (hover: hover) and (pointer: fine) {
     .pc-nav-list a:hover,
-    .mobile-nav-link:hover .mobile-nav-jp,
-    .lang--menu .lang-other:hover {
+    .mobile-nav-link:hover .mobile-nav-jp {
       color: var(--color-gold);
     }
   }
 
   @media (max-width: 1099px) {
-    .header::before {
-      border-bottom: 1px solid var(--color-gold);
+    .language {
+      margin-inline: auto 4px;
     }
 
     .header-inner {
       height: var(--header-height-sp);
       width: 100%;
-      padding: 20px 20px 16px;
+      padding: 0 14px 0 20px;
       box-sizing: border-box;
     }
 
@@ -754,10 +789,25 @@ const langItems = langs.map((code) => ({
 
     .menu-button {
       display: block;
+      width: 40px;
+      height: 44px;
     }
   }
 
   /* 英語はナビの文言が長く、狭い PC の幅で収まらないので、その幅だけ詰める */
+  @media (min-width: 1100px) and (max-width: 1279px) {
+    .pc-nav-list a {
+      font-size: 14px;
+    }
+    .pc-nav-list {
+      gap: 12px;
+    }
+    .logo-img--pc {
+      width: 176px;
+      height: auto;
+    }
+  }
+
   @media (min-width: 1100px) and (max-width: 1365px) {
     :global(html[lang='en']) .pc-nav {
       gap: 24px;
@@ -768,7 +818,7 @@ const langItems = langs.map((code) => ({
     }
 
     :global(html[lang='en']) .pc-nav-list a {
-      font-size: 14px;
+      font-size: 13px;
     }
   }
 

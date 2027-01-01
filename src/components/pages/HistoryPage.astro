@@ -4,7 +4,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../PageHero.astro';
 import PageSubnav from '../PageSubnav.astro';
 import SectionHeading from '../SectionHeading.astro';
-import pageHeroImg from '../../assets/images/company/page-hero.png';
 import {
   type Lang,
   alternatesFor,
@@ -22,8 +21,6 @@ if (!entry) throw new Error(`src/content/pages/${pageEntryId('history', lang)}.y
 const t = entry.data;
 const alternates = alternatesFor('/history/', Astro.site!);
 
-// ページ見出しの背景で、内容を伝えない飾りの写真
-const heroAlt = '';
 
 // 「1983年4月」を年と月に分ける（SP で2行にするため）。形が違う日付はそのまま返す
 const splitDate = (date: string): [string, string | undefined] => {
@@ -35,8 +32,6 @@ const splitDate = (date: string): [string, string | undefined] => {
   <PageHero
     title={t.hero.title}
     eyebrow={t.hero.eyebrow}
-    image={pageHeroImg}
-    imageAlt={heroAlt}
   />
   <PageSubnav items={t.subnav} currentPath={Astro.url.pathname} lang={lang} />
 

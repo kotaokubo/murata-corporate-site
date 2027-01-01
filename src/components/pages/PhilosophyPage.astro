@@ -5,7 +5,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../PageHero.astro';
 import PageSubnav from '../PageSubnav.astro';
 import SectionHeading from '../SectionHeading.astro';
-import pageHeroImg from '../../assets/images/company/page-hero.png';
 import philosophyImage from '../../assets/images/top/about.jpg';
 import {
   type Lang,
@@ -23,16 +22,11 @@ const entry = await getEntry('companyPage', pageEntryId('company', lang));
 if (!entry) throw new Error(`src/content/pages/${pageEntryId('company', lang)}.yml が見つかりません`);
 const { philosophy: t, subnav } = entry.data;
 const alternates = alternatesFor('/philosophy/', Astro.site!);
-
-// ページ見出しの背景で、内容を伝えない飾りの写真
-const heroAlt = '';
 ---
 <BaseLayout title={t.title} description={t.description} lang={lang} alternates={alternates}>
   <PageHero
     title={t.title}
     eyebrow="PHILOSOPHY"
-    image={pageHeroImg}
-    imageAlt={heroAlt}
   />
   <PageSubnav items={subnav} currentPath={Astro.url.pathname} lang={lang} />
 

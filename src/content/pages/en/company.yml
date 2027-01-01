@@ -96,6 +96,10 @@ profile:
         value: |
           Tanaka Building 2F
           3-3-30 Satoyoshi, Kofu, Yamanashi 400-0822
+    - label: Osaka Sales Office
+      value: |
+        The Parkhouse Shinsaibashi Tower 1904
+        3-4-7 Bakuro-machi, Chuo-ku, Osaka 541-0059
     - label: Representative
       value: President and Representative Director　Koichiro Murata
       sp:

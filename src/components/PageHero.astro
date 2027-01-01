@@ -1,30 +1,25 @@
 ---
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
+import banner from '../assets/images/company/pearl-hero.webp';
 
 interface Props {
   title: string;
   // SP だけ見出しの文言が違うとき
   titleSp?: string;
   eyebrow: string;
-  image?: ImageMetadata;
-  imageAlt?: string;
 }
-const { title, titleSp, eyebrow, image, imageAlt = '' } = Astro.props;
+const { title, titleSp, eyebrow } = Astro.props;
 ---
 <section class="page-hero">
-  {image && (
-    <Image
-      src={image}
-      alt={imageAlt}
-      class="page-hero-bg"
-      widths={[390, 780, 1440, 1920]}
-      sizes="100vw"
-      loading="eager"
-      fetchpriority="high"
-    />
-  )}
-  {image && <div class="page-hero-overlay" aria-hidden="true"></div>}
+  <Image
+    src={banner}
+    alt=""
+    class="page-hero-bg"
+    widths={[540, 780, 1100, 1440, 1920]}
+    sizes="(max-width: 479px) 480px, 100vw"
+    loading="eager"
+    fetchpriority="high"
+  />
   <div class="page-hero-inner">
     <p class="page-hero-eyebrow">{eyebrow}</p>
     <span class="page-hero-line" aria-hidden="true"></span>
@@ -46,12 +41,10 @@ const { title, titleSp, eyebrow, image, imageAlt = '' } = Astro.props;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    /* Figma ではヘッダーがページタイトルの上に重なる（高さにヘッダー分を含む） */
-    min-height: 340px;
-    margin-top: calc(-1 * var(--header-height-pc));
-    padding: calc(var(--header-height-pc) + 32px) 24px 32px;
+    min-height: clamp(240px, 20vw, 360px);
+    padding: 32px 24px;
     overflow: hidden;
-    background: var(--color-navy);
+    background: #faf6f1;
     box-sizing: border-box;
   }
 
@@ -63,13 +56,6 @@ const { title, titleSp, eyebrow, image, imageAlt = '' } = Astro.props;
     object-fit: cover;
     object-position: center;
     display: block;
-  }
-
-  .page-hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(3, 22, 85, 0.2);
-    pointer-events: none;
   }
 
   .page-hero-inner {
@@ -89,7 +75,7 @@ const { title, titleSp, eyebrow, image, imageAlt = '' } = Astro.props;
     font-size: 20px;
     line-height: 1.08;
     letter-spacing: 3.84px;
-    color: var(--color-gold);
+    color: #87612f;
   }
 
   .page-hero-line {
@@ -106,11 +92,24 @@ const { title, titleSp, eyebrow, image, imageAlt = '' } = Astro.props;
     font-size: 28px;
     line-height: 42px;
     letter-spacing: 3px;
-    color: var(--color-white);
+    color: var(--color-navy);
   }
 
   .page-hero-title-sp {
     display: none;
+  }
+
+  @media (max-width: 599px) {
+    .page-hero-bg {
+      object-position: 58% center;
+    }
+
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgb(255 252 249 / 78%) 30% 70%, transparent);
+    }
   }
 
   @media (max-width: 1099px) {
@@ -123,21 +122,14 @@ const { title, titleSp, eyebrow, image, imageAlt = '' } = Astro.props;
     }
 
     .page-hero {
-      justify-content: flex-end;
-      height: 200px;
+      justify-content: center;
+      height: clamp(146px, 25vw, 220px);
       min-height: 0;
-      margin-top: calc(-1 * var(--header-height-sp));
-      /* Figma は上 125px・下 59px の中で中央寄せ。文字の下端は下から 34px */
-      padding: 0 24px 34px;
-      opacity: 0.95;
+      padding: 12px 20px;
     }
 
     .page-hero-inner {
       gap: 6px;
-    }
-
-    .page-hero-overlay {
-      background: rgba(3, 22, 85, 0.15);
     }
 
     .page-hero-eyebrow {
@@ -157,7 +149,7 @@ const { title, titleSp, eyebrow, image, imageAlt = '' } = Astro.props;
       justify-content: center;
       height: auto;
       min-height: 260px;
-      padding-block: calc(var(--header-height-sp) + 24px) 24px;
+      padding-block: 24px;
     }
 
     .page-hero-inner {

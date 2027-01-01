@@ -29,7 +29,7 @@ export const nav = [
   { href: '/company/', label: '村田宝飾について', en: 'About Us' },
   { href: '/business/', label: '事業内容', en: 'Our Business' },
   // 【要確認】TJC の URL。HTTPS 化（DSplit 作業）が済んだら https に変える
-  { href: 'http://mns.murata-ibrain.jp/', label: 'オンラインショップ', en: 'Online Shop', external: true },
+  { href: 'http://mns.murata-ibrain.jp/', label: 'オンラインショップ', en: 'BtoB Online Shop', external: true },
   { href: '/news/', label: 'お知らせ', en: 'News & Topics' },
   { href: '/recruit/', label: '採用情報', en: 'Recruit' },
 ];

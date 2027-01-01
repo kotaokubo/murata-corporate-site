@@ -6,7 +6,6 @@ import PageHero from '../../components/PageHero.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import CtaButton from '../../components/CtaButton.astro';
 
-import pageHeroImg from '../../assets/images/recruit/hero-proposal.jpg';
 import staffOmoto from '../../assets/images/recruit/staff-omoto.jpg';
 import staffSakamoto from '../../assets/images/recruit/staff-sakamoto.jpg';
 import staffMandal from '../../assets/images/recruit/staff-mandal.jpg';
@@ -20,8 +19,6 @@ const entry = await getEntry('recruitPage', 'recruit');
 if (!entry) throw new Error('src/content/pages/recruit.yml が見つかりません');
 const t = entry.data;
 
-// ページ見出しの背景で、内容を伝えない飾りの写真
-const heroAlt = '';
 const staffPortraits = { omoto: staffOmoto, sakamoto: staffSakamoto, mandal: staffMandal };
 const statIcons = [statEmployees, statOvertime, statTenure, statAge, statVacation];
 ---
@@ -29,8 +26,6 @@ const statIcons = [statEmployees, statOvertime, statTenure, statAge, statVacatio
   <PageHero
     title={t.hero.title}
     eyebrow={t.hero.eyebrow}
-    image={pageHeroImg}
-    imageAlt={heroAlt}
   />
 
   <!-- MESSAGE -->

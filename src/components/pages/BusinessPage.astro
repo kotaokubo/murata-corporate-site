@@ -18,7 +18,6 @@ import {
   untranslatedSuffix,
 } from '../../lib/i18n';
 
-import heroImg from '../../assets/images/business/hero.png';
 import workshopMatsuyama from '../../assets/images/business/workshop-matsuyama.jpg';
 import workshopTokyo from '../../assets/images/business/workshop-tokyo.jpg';
 import craftStep1 from '../../assets/images/business/craft-step-1.jpg';
@@ -74,8 +73,6 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
   <PageHero
     title={t.hero.title}
     eyebrow={t.hero.eyebrow}
-    image={heroImg}
-    imageAlt=""
   />
 
   <div class="divider" aria-hidden="true"><span></span></div>
@@ -160,11 +157,12 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     <div class="inner repair-grid">
       <div class="repair-copy">
         <SectionHeading eyebrow={t.repair.eyebrow} title={t.repair.title} />
-        <p class="body repair-body-pc">{t.repair.body}</p>
-        <div class="repair-body-sp">
-          <p class="body">{t.repair.sp?.lead ?? t.repair.body}</p>
-          <p class="body repair-services">{t.repair.sp?.services}</p>
-        </div>
+        {t.repair.services.map((service) => (
+          <div class="aftercare">
+            <h3>{service.title}</h3>
+            <p class="body">{service.body}</p>
+          </div>
+        ))}
       </div>
       <ImageCarousel label={i18n(lang, 'repairCarousel')} class="repair-carousel" lang={lang}>
         {repairSlidesPc.map((slide: { caption: string }, i: number) => (
@@ -183,7 +181,6 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
           </figure>
         ))}
       </ImageCarousel>
-      {t.repair.sp?.closing && <p class="body repair-closing-sp">{t.repair.sp.closing}</p>}
     </div>
   </section>
 
@@ -464,9 +461,17 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
     gap: 20px;
   }
 
-  .repair-body-sp,
-  .repair-closing-sp {
-    display: none;
+  .aftercare h3 {
+    font-family: var(--font-jp);
+    color: var(--color-navy);
+    font-size: 18px;
+    font-weight: 500;
+    margin: 0 0 8px;
+  }
+
+  .aftercare + .aftercare {
+    padding-top: 20px;
+    border-top: 1px solid rgba(181, 138, 74, 0.35);
   }
 
   /* ===== END TO END ===== */
@@ -829,24 +834,7 @@ const repairSlidesSp = t.repair.sp?.slides ?? t.repair.slides;
       letter-spacing: 0;
     }
 
-    .repair-body-pc {
-      display: none;
-    }
-
-    .repair-body-sp {
-      display: flex;
-      flex-direction: column;
-      gap: 30px;
-    }
-
     /* Figma の SP では、締めの文は写真の下 */
-    .repair-closing-sp {
-      display: block;
-    }
-
-    .repair-services {
-      color: var(--color-ink);
-    }
 
     .caption-pc {
       display: none;

@@ -5,7 +5,7 @@ import iconStar from '../assets/brand/icons/star.svg';
 import iconPackage from '../assets/brand/icons/package.svg';
 import iconWrench from '../assets/brand/icons/wrench.svg';
 interface Props {
-  steps: { en: string; ja: string }[];
+  steps: { en: string; ja: string; remodel?: string }[];
   label: string;
 }
 
@@ -22,7 +22,9 @@ const stepIcons = [iconGlobe, iconStar, iconSearch, iconPackage, iconWrench];
         </span>
         <span class="ob-labels">
           <span class="ob-en">{step.en}</span>
-          <span class="ob-ja">{step.ja}</span>
+          <span class:list={['ob-ja', { 'service-branches': step.remodel }]}>
+            {step.remodel ? [step.ja, step.remodel].map((name) => <span>{name}</span>) : step.ja}
+          </span>
         </span>
       </div>
     </li>
@@ -42,7 +44,9 @@ const stepIcons = [iconGlobe, iconStar, iconSearch, iconPackage, iconWrench];
       </span>
       <div class="ob-step-sp-text">
         <span class="ob-en">{step.en}</span>
-        <span class="ob-ja">{step.ja}</span>
+        <span class:list={['ob-ja', { 'service-branches': step.remodel }]}>
+          {step.remodel ? [step.ja, step.remodel].map((name) => <span>{name}</span>) : step.ja}
+        </span>
       </div>
     </li>
   ))}
@@ -128,6 +132,39 @@ const stepIcons = [iconGlobe, iconStar, iconSearch, iconPackage, iconWrench];
 
   .ob-step:first-child .ob-connector {
     display: none;
+  }
+
+  .service-branches {
+    display: grid;
+    gap: 6px;
+    text-align: start;
+    margin-top: 5px;
+  }
+
+  .service-branches span {
+    position: relative;
+    padding-inline-start: 22px;
+  }
+
+  .service-branches span::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    width: 14px;
+    height: calc(50% + 3px);
+    border-inline-start: 1px solid var(--color-gold);
+  }
+
+  .service-branches span:first-child::before {
+    top: 50%;
+    border-top: 1px solid var(--color-gold);
+    border-top-left-radius: 6px;
+  }
+
+  .service-branches span:last-child::before {
+    bottom: 50%;
+    border-bottom: 1px solid var(--color-gold);
+    border-bottom-left-radius: 6px;
   }
 
   @media (max-width: 1099px) {
